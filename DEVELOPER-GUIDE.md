@@ -129,7 +129,7 @@ For each device, `fetch_device()` performs, in order:
    show-config command, and returns the written backup path (or undef on
    failure). On `debug=on`, the session is captured to `<dev_id>.debug`.
 8. **SNMP inventory** (only when enabled for the device -- a community/user, and
-   `snmp_inventory` not off; see [SNMPInventory.pm](#the-module-map)). First the
+   `snmp_inventory` not off; see [SNMPInventory.pm](#module-map)). First the
    `snmp_inventory_interval` gate: if set and the last successful inventory (read
    from this device's `.status` via `_status_inventory`, keyed on `inventory_at`)
    is younger than the interval, the SNMP read is skipped and the prior result is
@@ -604,7 +604,7 @@ The **SNMP inventory** options (`snmp_community`/`snmp_write_community`/`snmp_us
 the v3 `snmp_level`/`snmp_authproto`/`snmp_authpass`/`snmp_privproto`/`snmp_privpass`,
 and `snmp_inventory`/`snmp_inventory_level`/`snmp_inventory_history`/`snmp_fatal`/`snmp_inventory_interval`) are
 also model-independent -- the collector reads them through `dev_option` on any model
-(see [SNMPInventory.pm](#the-module-map) and the per-device pipeline). **Exception:**
+(see [SNMPInventory.pm](#module-map) and the per-device pipeline). **Exception:**
 `snmp_profile_file` is read through `default_option`, so it is **`default:`-only** --
 the only device-table option restricted to `default:` lines (a device-line value is
 ignored, with a warning), because the parsed vendor/model file is cached process-wide. `procurve-snmp` additionally consumes

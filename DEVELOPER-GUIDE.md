@@ -18,7 +18,7 @@ remain authoritative for their topics and are referenced from here:
   inventory probe: it drives `SNMPInventory::collect` so its output matches what
   the inventory feature stores, and shows which `snmp-profiles.conf` directive
   matched -- the tool for onboarding a device or vendor the inventory does not
-  yet recognise.
+  yet recognize.
 - `DEPENDENCIES` -- the Perl module dependency matrix.
 
 Where this guide found those documents lacking a detail an extender needs,
@@ -85,7 +85,7 @@ deliberate design rule -- understand it before adding per-device behaviour.
 `fetchconfig.pl` loads every `-devices=` file and every `-line=` argument and
 calls `Detector::parse()` on each line. `parse()`:
 
-1. recognises the line type (`email:`, `directory:`, `default:`, or a device
+1. recognizes the line type (`email:`, `directory:`, `default:`, or a device
    line -- see [The device table format](#the-device-table-format)),
 2. for a device line, resolves the model, merges `default:` options with the
    device's own options into a fresh `$dev_opt_tab`, validates (`dev_id`
@@ -491,7 +491,7 @@ option "exists" as soon as something reads it.
 
 The device table is a line-oriented text file (one or more, via `-devices=`;
 individual lines can also be injected with `-line=`). Blank lines and `#`
-comment lines are ignored. There are four line types, recognised by prefix.
+comment lines are ignored. There are four line types, recognized by prefix.
 
 ### Device line
 
@@ -567,7 +567,7 @@ pw:  pass  $Alias  <secret>
 
 A `pw:` line registers a named credential alias, the same way a `directory:` line
 registers a `$TAG`. `parse_pw_line` validates the `kind` (`user` or `pass`), the
-alias name (`^\$[A-Za-z_][A-Za-z0-9_]*$` — `$` then a letter or `_`, never a
+alias name (`^\$[A-Za-z_][A-Za-z0-9_]*$` -- `$` then a letter or `_`, never a
 leading digit), rejects duplicates and any clash with a `directory:` `$TAG`, and
 dequotes the value through `Abstract::dequote_value`; `pass` values are masked in
 logs.
@@ -575,7 +575,7 @@ logs.
 A credential-slot value is interpreted by the **first character of its raw token**
 (`Abstract::_expand_pw_alias`, reached via `_resolve_alias`): a leading `"` is a
 quoted, fully-verbatim literal (dequoted, **never** an alias); a leading `$`
-matching the name grammar is an **alias reference** (resolved, **kind-checked** —
+matching the name grammar is an **alias reference** (resolved, **kind-checked** -- 
 `user`/`snmp_user` take `user` aliases; `pass`/`enable`/`snmp_community`/
 `snmp_write_community`/`snmp_authpass`/`snmp_privpass` take `pass` aliases; an
 undefined or wrong-kind alias logs an error and yields `undef`); anything else is a
@@ -583,14 +583,14 @@ verbatim literal with a **first-character-only** de-escape (`_deescape_first`:
 leading `\$`→`$`, leading `\\`→`\`, interior untouched). So the two ways to write a
 `$`-leading literal are `\$value` or `"$value"`. To keep the quoted-ness available
 to the resolver, `parse_options` stores credential slots' **raw token** (quotes
-intact) — it skips `dequote_value` for the `%PW_SLOT_KIND` options and the resolver
+intact) -- it skips `dequote_value` for the `%PW_SLOT_KIND` options and the resolver
 does the dequote.
 
 Malformed `pw:` lines accumulate in `@pw_errors` (accessors `pw_errors` /
 `pw_present` / `pw_alias` / `pw_rows`); like `directory:` errors they abort the run
 (`exit 2`) before any fetch. `--list-credentials` lists the defined aliases (values
-masked) and lints them — malformed lines plus a cross-table check that every
-credential reference resolves to a defined alias of the right kind — exiting `2` on
+masked) and lints them -- malformed lines plus a cross-table check that every
+credential reference resolves to a defined alias of the right kind -- exiting `2` on
 any problem, so `fetchconfig-web`'s `validate_table_with_fetchconfig` can gate saves
 on it.
 

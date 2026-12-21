@@ -345,7 +345,7 @@ footer { color: var(--muted); font-size: .85em; border-top: 1px solid var(--line
 
 MERMAID_HEAD = (
     '<script type="module">\n'
-    'import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.6.0/dist/mermaid.esm.min.mjs";\n'
+    'import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.16.1/dist/mermaid.esm.min.mjs";\n'
     'mermaid.initialize({ startOnLoad: true, securityLevel: "strict" });\n'
     '</script>\n')
 
@@ -420,14 +420,14 @@ def convert(md_text, source_name, title=None, help_subtitle=None):
         h1text = re.sub(r'[`*]', '', h1[0]) if h1 else source_name
         # Help-menu title convention: an H1 written "fetchconfig -- <Subtitle>"
         # (ASCII double hyphen - the single source of the title, shared with the
-        # plain-text render) becomes <title>fetchconfig &mdash; <Subtitle></title>.
+        # plain-text render) becomes <title>fetchconfig -- <Subtitle></title>.
         # An explicit --help-subtitle still overrides. The RAW marker keeps the
-        # literal &mdash; entity through escape() and _ascii_entities().
+        # literal em-dash entity through escape() and _ascii_entities().
         m = re.match(r'^\s*fetchconfig\s*--\s*(.+?)\s*$', h1text)
         if help_subtitle is not None:
-            title = "\x00RAW\x00fetchconfig &mdash; " + help_subtitle
+            title = "\x00RAW\x00fetchconfig -- " + help_subtitle
         elif m:
-            title = "\x00RAW\x00fetchconfig &mdash; " + escape(m.group(1))
+            title = "\x00RAW\x00fetchconfig -- " + escape(m.group(1))
         else:
             title = h1text
     return build_page(title, '\n'.join(r.out), build_toc(r.headings), source_name, r.uses_mermaid)

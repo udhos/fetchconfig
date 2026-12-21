@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fetchconfig &mdash; SNMP Inventory Probe (`fc-snmp-inventory.pl`)</title>
+<title>fetchconfig -- SNMP Inventory Probe (`fc-snmp-inventory.pl`)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -101,8 +101,11 @@
   .layout{
     display:flex;
     align-items:flex-start;
-    max-width:1600px;
-    margin:0 auto;
+    /* Full-width: the sidebar sits flush against the left window edge; the
+       content column keeps its own max-width and centres in the space that
+       remains to the sidebar's right. */
+    max-width:none;
+    margin:0;
   }
 
   .sidebar{
@@ -186,7 +189,7 @@
   }
 
   .content{
-    max-width:1200px;
+    max-width:1600px;
     margin:0 auto;
     padding:0 48px;
   }
@@ -211,7 +214,7 @@
   /* ---------- Hero ---------- */
   .hero{
     padding:64px 48px 48px;
-    max-width:1200px;
+    max-width:1600px;
     margin:0 auto;
     border-bottom:1px solid var(--border);
   }
@@ -470,7 +473,7 @@
 
   /* ---------- Footer ---------- */
   .page-footer{
-    max-width:1200px;margin:0 auto;padding:40px 48px 60px;
+    max-width:1600px;margin:0 auto;padding:40px 48px 60px;
     color:var(--text-faint);font-size:0.82rem;
   }
   .page-footer a{color:var(--text-muted);}
@@ -549,7 +552,7 @@
 <div class="nav-group"><div class="nav-group-label">Overview</div><a href="#what-it-is-for">What it is for</a><a href="#requirements">Requirements</a></div>
 <div class="nav-group"><div class="nav-group-label">Usage</div><a href="#usage">Usage</a></div>
 <div class="nav-group"><div class="nav-group-label">Output</div><a href="#output-sections">Output sections</a></div>
-<div class="nav-group"><div class="nav-group-label">Onboarding</div><a href="#onboarding-a-device-the-inventory-does-not-recognise-yet">Onboarding a device the inventory does not recognise yet</a></div>
+<div class="nav-group"><div class="nav-group-label">Onboarding</div><a href="#onboarding-a-device-the-inventory-does-not-recognize-yet">Onboarding a device the inventory does not recognize yet</a></div>
 <div class="nav-group"><div class="nav-group-label">Syntax</div><a href="#directive-syntax">Directive syntax</a></div>
     </nav>
   </aside>
@@ -557,8 +560,8 @@
   <div class="main-col">
 
     <div class="hero">
-      <h1 class="hero-title">fetchconfig &#8212; SNMP Inventory Probe (`fc-snmp-inventory.pl`)</h1>
-      <p class="lede"><code>tools/fc-snmp-inventory.pl</code> is a read-only command-line probe for a device&#x27;s SNMP inventory data. It drives fetchconfig&#x27;s <strong>own</strong> collector (<code>fetchconfig::SNMPInventory</code>), so the result it prints is exactly what the SNMP inventory feature would store for the device &#8212; the same vendor registry, the same model/serial/OS derivation, the same <code>snmp-profiles.conf</code> directives, stack-entity promotion and <code>sysName</code>/<code>sysLocation</code>/<code>sysContact</code>. It also prints the raw system group and ENTITY-MIB table it reads, so you can compare <em>what is on the wire</em> against <em>what the engine makes of it</em>.</p>
+      <h1 class="hero-title">fetchconfig -- SNMP Inventory Probe (`fc-snmp-inventory.pl`)</h1>
+      <p class="lede"><code>tools/fc-snmp-inventory.pl</code> is a read-only command-line probe for a device&#x27;s SNMP inventory data. It drives fetchconfig&#x27;s <strong>own</strong> collector (<code>fetchconfig::SNMPInventory</code>), so the result it prints is exactly what the SNMP inventory feature would store for the device -- the same vendor registry, the same model/serial/OS derivation, the same <code>snmp-profiles.conf</code> directives, stack-entity promotion and <code>sysName</code>/<code>sysLocation</code>/<code>sysContact</code>. It also prints the raw system group and ENTITY-MIB table it reads, so you can compare <em>what is on the wire</em> against <em>what the engine makes of it</em>.</p>
       
       
     </div>
@@ -571,7 +574,7 @@
 <h2>What it is for</h2>
 <p>The SNMP inventory feature (see the inventory section of the main <code>README</code>) runs during a backup and records make / model / serial / OS version, the device&#x27;s own <code>sysName</code>/<code>sysLocation</code>/<code>sysContact</code>, and the physical component (stack member / FRU) list into the fetchconfig-web dashboard. Most devices are covered out of the box by the ENTITY-MIB; some need a one-line <code>snmp-profiles.conf</code> directive to fill or correct a value.</p>
 <p>This probe is the tool for working that out. Because it calls the real collector rather than re-implementing the logic, its <code>derived</code> output can never drift from what fetchconfig actually stores.</p>
-<div class="callout note"><div class="callout-title">Read-only</div><p>The probe only issues SNMP GET / GET-NEXT / GET-BULK requests. It never writes to the device, and &#8212; unlike a backup run &#8212; it never spools to the dashboard database. Secrets (the community string, SNMPv3 passphrases) are never printed.</p></div>
+<div class="callout note"><div class="callout-title">Read-only</div><p>The probe only issues SNMP GET / GET-NEXT / GET-BULK requests. It never writes to the device, and -- unlike a backup run -- it never spools to the dashboard database. Secrets (the community string, SNMPv3 passphrases) are never printed.</p></div>
 </section>
 <section id="requirements">
 <div class="section-kicker">02</div>
@@ -582,10 +585,498 @@
 <div class="section-kicker">03</div>
 <h2>Usage</h2>
 <pre><code>tools/fc-snmp-inventory.pl [options] HOST</code></pre>
-<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>-c, --community STR</code></td><td><code>public</code></td><td>SNMPv1/v2c community</td></tr><tr><td><code>-v, --version VER</code></td><td><code>2c</code></td><td>SNMP version: <code>1</code>, <code>2c</code> or <code>3</code></td></tr><tr><td><code>-p, --port N</code></td><td><code>161</code></td><td>UDP port</td></tr><tr><td><code>-t, --timeout SEC</code></td><td><code>5</code></td><td>per-request timeout</td></tr><tr><td><code>-r, --retries N</code></td><td><code>1</code></td><td>retries</td></tr><tr><td><code>-i, --inventory</code></td><td>off</td><td>also list every physical component from the ENTITY-MIB (can be long)</td></tr><tr><td><code>-b, --brief</code></td><td>off</td><td>with <code>-i</code>: only components that carry a model or serial (drops containers / sensors / fans / bare ports)</td></tr><tr><td><code>-P, --profile FILE</code></td><td>shipped</td><td>path to the <code>snmp-profiles.conf</code> to use (default: the one beside <code>fetchconfig.pl</code>)</td></tr><tr><td><code>-V, --script-version</code></td><td></td><td>print the probe and engine versions and exit</td></tr><tr><td><code>-h, --help</code></td><td></td><td>usage</td></tr></tbody></table></div>
+<figure class="diagram railroad"><div class="diagram-svg"><svg class="railroad-diagram" height="290" viewBox="0 0 1813.5 290" width="1813.5" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g transform="translate(.5 .5)">
+<g class="start">
+<path d="M20 81v20m10 -20v20m-10 -10h20" />
+</g>
+<path d="M40 91h10" />
+<g class="terminal">
+<path d="M50 91h0" />
+<path d="M240 91h0" />
+<rect height="22" rx="10" ry="10" width="190" x="50" y="80" />
+<text x="145" y="95">fc-snmp-inventory.pl</text>
+</g>
+<path d="M240 91h10" />
+<g class="choice">
+<path d="M250 91h0" />
+<path d="M1773.5 91h0" />
+<path d="M250 91a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<g class="terminal">
+<path d="M270 61h685" />
+<path d="M1068.5 61h685" />
+<rect height="22" rx="10" ry="10" width="113.5" x="955" y="50" />
+<text x="1011.75" y="65">-h | --help</text>
+</g>
+<path d="M1753.5 61a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<path d="M250 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+<g class="terminal">
+<path d="M270 31h672.25" />
+<path d="M1081.25 31h672.25" />
+<rect height="22" rx="10" ry="10" width="139" x="942.25" y="20" />
+<text x="1011.75" y="35">-V | --version</text>
+</g>
+<path d="M1753.5 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<path d="M250 91h20" />
+<g class="sequence">
+<path d="M270 91h0" />
+<path d="M1753.5 91h0" />
+<g class="choice">
+<path d="M270 91h0" />
+<path d="M506.5 91h0" />
+<path d="M270 91h20" />
+<g class="skip">
+<path d="M290 91h196.5" />
+</g>
+<path d="M486.5 91h20" />
+<path d="M270 91a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="one-or-more">
+<path d="M290 111h0" />
+<path d="M486.5 111h0" />
+<path d="M290 111h10" />
+<g class="choice">
+<path d="M300 111h0" />
+<path d="M476.5 111h0" />
+<path d="M300 111h20" />
+<g class="sequence">
+<path d="M320 111h12.75" />
+<path d="M443.75 111h12.75" />
+<g class="terminal">
+<path d="M332.75 111h0" />
+<path d="M369.75 111h0" />
+<rect height="22" rx="10" ry="10" width="37" x="332.75" y="100" />
+<text x="351.25" y="115">-p</text>
+</g>
+<path d="M369.75 111h10" />
+<path d="M379.75 111h10" />
+<g class="non-terminal">
+<path d="M389.75 111h0" />
+<path d="M443.75 111h0" />
+<rect height="22" width="54" x="389.75" y="100" />
+<text x="416.75" y="115">port</text>
+</g>
+</g>
+<path d="M456.5 111h20" />
+<path d="M300 111a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M320 141h0" />
+<path d="M456.5 141h0" />
+<g class="terminal">
+<path d="M320 141h0" />
+<path d="M357 141h0" />
+<rect height="22" rx="10" ry="10" width="37" x="320" y="130" />
+<text x="338.5" y="145">-t</text>
+</g>
+<path d="M357 141h10" />
+<path d="M367 141h10" />
+<g class="non-terminal">
+<path d="M377 141h0" />
+<path d="M456.5 141h0" />
+<rect height="22" width="79.5" x="377" y="130" />
+<text x="416.75" y="145">timeout</text>
+</g>
+</g>
+<path d="M456.5 141a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<path d="M300 111a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M320 171h0" />
+<path d="M456.5 171h0" />
+<g class="terminal">
+<path d="M320 171h0" />
+<path d="M357 171h0" />
+<rect height="22" rx="10" ry="10" width="37" x="320" y="160" />
+<text x="338.5" y="175">-r</text>
+</g>
+<path d="M357 171h10" />
+<path d="M367 171h10" />
+<g class="non-terminal">
+<path d="M377 171h0" />
+<path d="M456.5 171h0" />
+<rect height="22" width="79.5" x="377" y="160" />
+<text x="416.75" y="175">retries</text>
+</g>
+</g>
+<path d="M456.5 171a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+<path d="M300 111a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M320 201h0" />
+<path d="M456.5 201h0" />
+<g class="terminal">
+<path d="M320 201h0" />
+<path d="M357 201h0" />
+<rect height="22" rx="10" ry="10" width="37" x="320" y="190" />
+<text x="338.5" y="205">-P</text>
+</g>
+<path d="M357 201h10" />
+<path d="M367 201h10" />
+<g class="non-terminal">
+<path d="M377 201h0" />
+<path d="M456.5 201h0" />
+<rect height="22" width="79.5" x="377" y="190" />
+<text x="416.75" y="205">profile</text>
+</g>
+</g>
+<path d="M456.5 201a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10" />
+<path d="M300 111a10 10 0 0 1 10 10v100a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M320 231h6.25" />
+<path d="M450.25 231h6.25" />
+<g class="terminal">
+<path d="M326.25 231h0" />
+<path d="M363.25 231h0" />
+<rect height="22" rx="10" ry="10" width="37" x="326.25" y="220" />
+<text x="344.75" y="235">-i</text>
+</g>
+<path d="M363.25 231h10" />
+<g class="choice">
+<path d="M373.25 231h0" />
+<path d="M450.25 231h0" />
+<path d="M373.25 231h20" />
+<g class="skip">
+<path d="M393.25 231h37" />
+</g>
+<path d="M430.25 231h20" />
+<path d="M373.25 231a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M393.25 251h0" />
+<path d="M430.25 251h0" />
+<rect height="22" rx="10" ry="10" width="37" x="393.25" y="240" />
+<text x="411.75" y="255">-b</text>
+</g>
+<path d="M430.25 251a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+</g>
+<path d="M456.5 231a10 10 0 0 0 10 -10v-100a10 10 0 0 1 10 -10" />
+</g>
+<path d="M476.5 111h10" />
+<path d="M300 111a10 10 0 0 0 -10 10v139a10 10 0 0 0 10 10" />
+<g class="skip">
+<path d="M300 270h176.5" />
+</g>
+<path d="M476.5 270a10 10 0 0 0 10 -10v-139a10 10 0 0 0 -10 -10" />
+</g>
+<path d="M486.5 111a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M506.5 91h0" />
+<path d="M1689.5 91h0" />
+<path d="M506.5 91h20" />
+<g class="sequence">
+<path d="M526.5 91h390.75" />
+<path d="M1278.75 91h390.75" />
+<g class="choice">
+<path d="M917.25 91h0" />
+<path d="M1085.25 91h0" />
+<path d="M917.25 91h20" />
+<g class="skip">
+<path d="M937.25 91h128" />
+</g>
+<path d="M1065.25 91h20" />
+<path d="M917.25 91a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M937.25 111h0" />
+<path d="M1065.25 111h0" />
+<g class="terminal">
+<path d="M937.25 111h0" />
+<path d="M974.25 111h0" />
+<rect height="22" rx="10" ry="10" width="37" x="937.25" y="100" />
+<text x="955.75" y="115">-v</text>
+</g>
+<path d="M974.25 111h10" />
+<path d="M984.25 111h10" />
+<g class="non-terminal">
+<path d="M994.25 111h0" />
+<path d="M1065.25 111h0" />
+<rect height="22" width="71" x="994.25" y="100" />
+<text x="1029.75" y="115">1 | 2c</text>
+</g>
+</g>
+<path d="M1065.25 111a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M1085.25 91h0" />
+<path d="M1278.75 91h0" />
+<path d="M1085.25 91h20" />
+<g class="skip">
+<path d="M1105.25 91h153.5" />
+</g>
+<path d="M1258.75 91h20" />
+<path d="M1085.25 91a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M1105.25 111h0" />
+<path d="M1258.75 111h0" />
+<g class="terminal">
+<path d="M1105.25 111h0" />
+<path d="M1142.25 111h0" />
+<rect height="22" rx="10" ry="10" width="37" x="1105.25" y="100" />
+<text x="1123.75" y="115">-c</text>
+</g>
+<path d="M1142.25 111h10" />
+<path d="M1152.25 111h10" />
+<g class="non-terminal">
+<path d="M1162.25 111h0" />
+<path d="M1258.75 111h0" />
+<rect height="22" width="96.5" x="1162.25" y="100" />
+<text x="1210.5" y="115">community</text>
+</g>
+</g>
+<path d="M1258.75 111a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+</g>
+<path d="M1669.5 91h20" />
+<path d="M506.5 91a10 10 0 0 1 10 10v30a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M526.5 141h0" />
+<path d="M1669.5 141h0" />
+<g class="terminal">
+<path d="M526.5 141h0" />
+<path d="M563.5 141h0" />
+<rect height="22" rx="10" ry="10" width="37" x="526.5" y="130" />
+<text x="545" y="145">-v</text>
+</g>
+<path d="M563.5 141h10" />
+<path d="M573.5 141h10" />
+<g class="terminal">
+<path d="M583.5 141h0" />
+<path d="M612 141h0" />
+<rect height="22" rx="10" ry="10" width="28.5" x="583.5" y="130" />
+<text x="597.75" y="145">3</text>
+</g>
+<path d="M612 141h10" />
+<path d="M622 141h10" />
+<g class="terminal">
+<path d="M632 141h0" />
+<path d="M669 141h0" />
+<rect height="22" rx="10" ry="10" width="37" x="632" y="130" />
+<text x="650.5" y="145">-u</text>
+</g>
+<path d="M669 141h10" />
+<path d="M679 141h10" />
+<g class="non-terminal">
+<path d="M689 141h0" />
+<path d="M743 141h0" />
+<rect height="22" width="54" x="689" y="130" />
+<text x="716" y="145">user</text>
+</g>
+<path d="M743 141h10" />
+<g class="choice">
+<path d="M753 141h0" />
+<path d="M912.5 141h0" />
+<path d="M753 141h20" />
+<g class="skip">
+<path d="M773 141h119.5" />
+</g>
+<path d="M892.5 141h20" />
+<path d="M753 141a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M773 161h0" />
+<path d="M892.5 161h0" />
+<g class="terminal">
+<path d="M773 161h0" />
+<path d="M810 161h0" />
+<rect height="22" rx="10" ry="10" width="37" x="773" y="150" />
+<text x="791.5" y="165">-l</text>
+</g>
+<path d="M810 161h10" />
+<path d="M820 161h10" />
+<g class="non-terminal">
+<path d="M830 161h0" />
+<path d="M892.5 161h0" />
+<rect height="22" width="62.5" x="830" y="150" />
+<text x="861.25" y="165">level</text>
+</g>
+</g>
+<path d="M892.5 161a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M912.5 141h0" />
+<path d="M1106 141h0" />
+<path d="M912.5 141h20" />
+<g class="skip">
+<path d="M932.5 141h153.5" />
+</g>
+<path d="M1086 141h20" />
+<path d="M912.5 141a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M932.5 161h0" />
+<path d="M1086 161h0" />
+<g class="terminal">
+<path d="M932.5 161h0" />
+<path d="M969.5 161h0" />
+<rect height="22" rx="10" ry="10" width="37" x="932.5" y="150" />
+<text x="951" y="165">-a</text>
+</g>
+<path d="M969.5 161h10" />
+<path d="M979.5 161h10" />
+<g class="non-terminal">
+<path d="M989.5 161h0" />
+<path d="M1086 161h0" />
+<rect height="22" width="96.5" x="989.5" y="150" />
+<text x="1037.75" y="165">md5 | sha</text>
+</g>
+</g>
+<path d="M1086 161a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M1106 141h0" />
+<path d="M1291 141h0" />
+<path d="M1106 141h20" />
+<g class="skip">
+<path d="M1126 141h145" />
+</g>
+<path d="M1271 141h20" />
+<path d="M1106 141a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M1126 161h0" />
+<path d="M1271 161h0" />
+<g class="terminal">
+<path d="M1126 161h0" />
+<path d="M1163 161h0" />
+<rect height="22" rx="10" ry="10" width="37" x="1126" y="150" />
+<text x="1144.5" y="165">-A</text>
+</g>
+<path d="M1163 161h10" />
+<path d="M1173 161h10" />
+<g class="non-terminal">
+<path d="M1183 161h0" />
+<path d="M1271 161h0" />
+<rect height="22" width="88" x="1183" y="150" />
+<text x="1227" y="165">authpass</text>
+</g>
+</g>
+<path d="M1271 161a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M1291 141h0" />
+<path d="M1484.5 141h0" />
+<path d="M1291 141h20" />
+<g class="skip">
+<path d="M1311 141h153.5" />
+</g>
+<path d="M1464.5 141h20" />
+<path d="M1291 141a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M1311 161h0" />
+<path d="M1464.5 161h0" />
+<g class="terminal">
+<path d="M1311 161h0" />
+<path d="M1348 161h0" />
+<rect height="22" rx="10" ry="10" width="37" x="1311" y="150" />
+<text x="1329.5" y="165">-x</text>
+</g>
+<path d="M1348 161h10" />
+<path d="M1358 161h10" />
+<g class="non-terminal">
+<path d="M1368 161h0" />
+<path d="M1464.5 161h0" />
+<rect height="22" width="96.5" x="1368" y="150" />
+<text x="1416.25" y="165">des | aes</text>
+</g>
+</g>
+<path d="M1464.5 161a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M1484.5 141h0" />
+<path d="M1669.5 141h0" />
+<path d="M1484.5 141h20" />
+<g class="skip">
+<path d="M1504.5 141h145" />
+</g>
+<path d="M1649.5 141h20" />
+<path d="M1484.5 141a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M1504.5 161h0" />
+<path d="M1649.5 161h0" />
+<g class="terminal">
+<path d="M1504.5 161h0" />
+<path d="M1541.5 161h0" />
+<rect height="22" rx="10" ry="10" width="37" x="1504.5" y="150" />
+<text x="1523" y="165">-X</text>
+</g>
+<path d="M1541.5 161h10" />
+<path d="M1551.5 161h10" />
+<g class="non-terminal">
+<path d="M1561.5 161h0" />
+<path d="M1649.5 161h0" />
+<rect height="22" width="88" x="1561.5" y="150" />
+<text x="1605.5" y="165">privpass</text>
+</g>
+</g>
+<path d="M1649.5 161a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+</g>
+<path d="M1669.5 141a10 10 0 0 0 10 -10v-30a10 10 0 0 1 10 -10" />
+</g>
+<path d="M1689.5 91h10" />
+<g class="non-terminal">
+<path d="M1699.5 91h0" />
+<path d="M1753.5 91h0" />
+<rect height="22" width="54" x="1699.5" y="80" />
+<text x="1726.5" y="95">HOST</text>
+</g>
+</g>
+<path d="M1753.5 91h20" />
+</g>
+<path class="end" d="M 1773.5 91 h 20 m -10 -10 v 20 m 10 -20 v 20" />
+</g>
+<style>/* <![CDATA[ */
+svg.railroad-diagram {
+	background-color: hsl(30,20%,95%);
+}
+svg.railroad-diagram path {
+	stroke-width: 3;
+	stroke: black;
+	fill: rgba(0,0,0,0);
+}
+svg.railroad-diagram text {
+	font: bold 14px monospace;
+	text-anchor: middle;
+	white-space: pre;
+}
+svg.railroad-diagram text.diagram-text {
+	font-size: 12px;
+}
+svg.railroad-diagram text.diagram-arrow {
+	font-size: 16px;
+}
+svg.railroad-diagram text.label {
+	text-anchor: start;
+}
+svg.railroad-diagram text.comment {
+	font: italic 12px monospace;
+}
+svg.railroad-diagram g.non-terminal text {
+	/*font-style: italic;*/
+}
+svg.railroad-diagram rect {
+	stroke-width: 3;
+	stroke: black;
+	fill: hsl(120,100%,90%);
+}
+svg.railroad-diagram rect.group-box {
+	stroke: gray;
+	stroke-dasharray: 10 5;
+	fill: none;
+}
+svg.railroad-diagram path.diagram-text {
+	stroke-width: 3;
+	stroke: black;
+	fill: white;
+	cursor: help;
+}
+svg.railroad-diagram g.diagram-text:hover path.diagram-text {
+	fill: #eee;
+}
+
+/* ]]> */
+</style>
+</svg>
+</div><figcaption>Pick one path: <code>-V</code> / <code>--version</code> or <code>-h</code> / <code>--help</code> alone, or a probe run. On a probe run the common options combine freely, then the credentials fork chooses either <code>-c</code> (SNMP v1/v2c) or the v3 set (<code>-u</code> plus the auth/priv options), then <code>HOST</code>. <code>-b</code> applies only with <code>-i</code>.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>-c, --community STR</code></td><td><code>public</code></td><td>SNMPv1/v2c community</td></tr><tr><td><code>-v, --snmp-version VER</code></td><td><code>2c</code></td><td>SNMP version: <code>1</code>, <code>2c</code> or <code>3</code></td></tr><tr><td><code>-p, --port N</code></td><td><code>161</code></td><td>UDP port</td></tr><tr><td><code>-t, --timeout SEC</code></td><td><code>5</code></td><td>per-request timeout</td></tr><tr><td><code>-r, --retries N</code></td><td><code>1</code></td><td>retries</td></tr><tr><td><code>-i, --inventory</code></td><td>off</td><td>also list every physical component from the ENTITY-MIB (can be long)</td></tr><tr><td><code>-b, --brief</code></td><td>off</td><td>with <code>-i</code>: only components that carry a model or serial (drops containers / sensors / fans / bare ports)</td></tr><tr><td><code>-P, --profile FILE</code></td><td>shipped</td><td>path to the <code>snmp-profiles.conf</code> to use (default: the one beside <code>fetchconfig.pl</code>)</td></tr><tr><td><code>-V, --version</code></td><td></td><td>print the probe and engine versions and exit (alias: <code>--script-version</code>)</td></tr><tr><td><code>-h, --help</code></td><td></td><td>usage</td></tr></tbody></table></div>
 <p>For SNMPv3 (<code>-v 3</code>):</p>
 <div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>-u, --user NAME</code></td><td></td><td>security name (required)</td></tr><tr><td><code>-l, --level LEVEL</code></td><td><code>authNoPriv</code></td><td><code>noAuthNoPriv</code> / <code>authNoPriv</code> / <code>authPriv</code></td></tr><tr><td><code>-a, --authproto P</code></td><td><code>sha</code></td><td><code>md5</code> / <code>sha</code></td></tr><tr><td><code>-A, --authpass STR</code></td><td></td><td>auth passphrase</td></tr><tr><td><code>-x, --privproto P</code></td><td><code>aes</code></td><td><code>des</code> / <code>aes</code></td></tr><tr><td><code>-X, --privpass STR</code></td><td></td><td>privacy passphrase</td></tr></tbody></table></div>
 <p>Exit status: <code>0</code> ok, <code>2</code> usage error, <code>1</code> SNMP session error.</p>
+<div class="callout note"><div class="callout-title"><code>--version</code> changed in 9.80</div><p><code>--version</code> now prints the probe and engine versions, consistent with <code>-V</code> and with the other fetchconfig tools. The SNMP protocol version is selected with <code>-v</code> or the new long name <code>--snmp-version</code> -- previously the long name was <code>--version</code>. <code>--script-version</code> stays as an alias for printing the version, so invocations that used it keep working. A script that passed <code>--version 2c</code> to choose SNMPv2c must switch to <code>-v 2c</code> or <code>--snmp-version 2c</code>.</p></div>
 <h3 id="examples">Examples</h3>
 <pre><code><span class="c"># v2c, default community</span>
 tools/fc-snmp-inventory.pl -v 2c -c public 10.0.0.1
@@ -601,10 +1092,10 @@ tools/fc-snmp-inventory.pl -v 3 -u monitor -l authPriv -a sha -A s3cret \
 <div class="section-kicker">04</div>
 <h2>Output sections</h2>
 <p>Output is <code>key = value</code> lines, grouped. The first three sections are the <strong>raw</strong> device view; the last two are the <strong>engine</strong> view.</p>
-<ul><li><strong><code>system</code></strong> &#8212; the SNMPv2-MIB system group as read (<code>sysDescr</code>, <code>sysObjectID</code> with its decoded enterprise number and the vendor name <em>from the engine registry</em>, <code>sysUpTime</code>, <code>sysName</code>, <code>sysContact</code>, <code>sysLocation</code>).</li><li><strong><code>entity</code></strong> &#8212; the ENTITY-MIB <code>entPhysicalTable</code>: whether it is implemented, the row count, and a summary of each chassis. With <code>-i</code> (optionally <code>-b</code>) a full per-component listing follows in its own section.</li><li><strong><code>profile</code></strong> &#8212; which <code>snmp-profiles.conf</code> directives match this device&#x27;s <code>sysObjectID</code> / enterprise: the resolved <code>vendor</code>, any <code>model</code> map, and for each of <code>model</code> / <code>serial</code> / <code>os_version</code> any <code>override</code> or <code>oid</code> directive (noting a <code>.*</code> column walk), plus any <code>members</code> directive and its columns. This is the onboarding view &#8212; it tells you what config is producing the result, and where a blank means &quot;no directive matched&quot;.</li><li><strong><code>derived</code></strong> &#8212; the engine&#x27;s result: <code>status</code>, <code>manufacturer</code>, <code>model</code>, <code>serial</code>, <code>os_version</code>, <code>sysname</code> / <code>syslocation</code> / <code>syscontact</code>, <code>member_count</code>, <code>member_serials</code> and <code>hw_set</code>. This is exactly what the inventory feature stores.</li><li><strong><code>components</code></strong> &#8212; the per-member / per-part list the engine builds (member index, class, position/name, model, serial, software / firmware / hardware revision, and which one is primary) &#8212; the same rows the dashboard&#x27;s <em>Components</em> table shows.</li></ul>
+<ul><li><strong><code>system</code></strong> -- the SNMPv2-MIB system group as read (<code>sysDescr</code>, <code>sysObjectID</code> with its decoded enterprise number and the vendor name <em>from the engine registry</em>, <code>sysUpTime</code>, <code>sysName</code>, <code>sysContact</code>, <code>sysLocation</code>).</li><li><strong><code>entity</code></strong> -- the ENTITY-MIB <code>entPhysicalTable</code>: whether it is implemented, the row count, and a summary of each chassis. With <code>-i</code> (optionally <code>-b</code>) a full per-component listing follows in its own section.</li><li><strong><code>profile</code></strong> -- which <code>snmp-profiles.conf</code> directives match this device&#x27;s <code>sysObjectID</code> / enterprise: the resolved <code>vendor</code>, any <code>model</code> map, and for each of <code>model</code> / <code>serial</code> / <code>os_version</code> any <code>override</code> or <code>oid</code> directive (noting a <code>.*</code> column walk), plus any <code>members</code> directive and its columns. This is the onboarding view -- it tells you what config is producing the result, and where a blank means &quot;no directive matched&quot;.</li><li><strong><code>derived</code></strong> -- the engine&#x27;s result: <code>status</code>, <code>manufacturer</code>, <code>model</code>, <code>serial</code>, <code>os_version</code>, <code>sysname</code> / <code>syslocation</code> / <code>syscontact</code>, <code>member_count</code>, <code>member_serials</code> and <code>hw_set</code>. This is exactly what the inventory feature stores.</li><li><strong><code>components</code></strong> -- the per-member / per-part list the engine builds (member index, class, position/name, model, serial, software / firmware / hardware revision, and which one is primary) -- the same rows the dashboard&#x27;s <em>Components</em> table shows.</li></ul>
 <div class="callout note"><div class="callout-title">Provenance</div><p>The <code>derived</code> values are authoritative (straight from the collector); read the <code>profile</code>, <code>entity</code> and (with <code>-i</code>) the component listing above them to see where each value came from.</p></div>
-<h3 id="worked-example--an-aruba-virtual-controller">Worked example &#8212; an Aruba virtual controller</h3>
-<p>An Aruba Instant AP acting as the virtual controller implements no ENTITY-MIB, so the raw <code>entity</code> section reports it absent &#8212; yet the engine still resolves a full inventory from the system group and the vendor profile:</p>
+<h3 id="worked-example----an-aruba-virtual-controller">Worked example -- an Aruba virtual controller</h3>
+<p>An Aruba Instant AP acting as the virtual controller implements no ENTITY-MIB, so the raw <code>entity</code> section reports it absent -- yet the engine still resolves a full inventory from the system group and the vendor profile:</p>
 <pre><code><span class="c"># --- system ---</span>
 system.sysDescr = AOS-8 (MODEL: 515), Version 8.13.3.1-8.13.3.1 LSR
 system.sysObjectID = 1.3.6.1.4.1.14823.1.2.71
@@ -634,268 +1125,801 @@ component.3.comp_position = apgmg10 E3 Stern GF
 component.3.model = AP-515
 component.3.serial = CNT0KD504G
 component.3.primary = yes</code></pre>
-<p>The model came from the <code>override model 14823 sysdescr</code> rule, the OS from the built-in <code>sysDescr</code> &quot;Version ...&quot; heuristic, and each member AP from the <code>members 14823 ...</code> rule that walks the <code>AI-AP-MIB</code> table &#8212; one chassis member per AP, with the controller&#x27;s own entry (its name matches <code>sysName</code>) marked primary.</p>
+<p>The model came from the <code>override model 14823 sysdescr</code> rule, the OS from the built-in <code>sysDescr</code> &quot;Version ...&quot; heuristic, and each member AP from the <code>members 14823 ...</code> rule that walks the <code>AI-AP-MIB</code> table -- one chassis member per AP, with the controller&#x27;s own entry (its name matches <code>sysName</code>) marked primary.</p>
 </section>
-<section id="onboarding-a-device-the-inventory-does-not-recognise-yet">
+<section id="onboarding-a-device-the-inventory-does-not-recognize-yet">
 <div class="section-kicker">05</div>
-<h2>Onboarding a device the inventory does not recognise yet</h2>
+<h2>Onboarding a device the inventory does not recognize yet</h2>
 <p>When a value comes back <code>(unavailable)</code> or <code>unknown</code>, the <code>profile</code> section shows whether a directive matched. Add the matching directive to <code>snmp-profiles.conf</code> (see its header comments for the full grammar), then re-run the probe to confirm. The common cases:</p>
-<ul><li><strong>Vendor is <code>unknown</code></strong> &#8212; add <code>vendor &lt;enterprise&gt; &lt;name&gt;</code> (the probe prints the enterprise number in the <code>system</code> section).</li><li><strong>Model / serial / OS is wrong</strong> (a device has an ENTITY-MIB but reports a placeholder, e.g. a chipset codename) &#8212; add <code>override &lt;field&gt; &lt;enterprise&gt; &lt;source&gt; [&lt;regex&gt;]</code> to replace it from <code>sysDescr</code>, another ENTITY field, or a numeric OID.</li><li><strong>Model / serial / OS is blank on an ENTITY-less device</strong> &#8212; add <code>override &lt;field&gt; &lt;enterprise&gt; sysdescr [&lt;regex&gt;]</code> (value is in <code>sysDescr</code>) or <code>oid &lt;field&gt; &lt;enterprise&gt; &lt;OID&gt; [&lt;regex&gt;]</code> (value is in a vendor private MIB). If the value lives in a table column whose index is per-device (e.g. a MAC-indexed serial), end the OID with <code>.*</code> and the engine walks the column to its first row.</li><li><strong>The device aggregates others</strong> (a controller listing member units, like an Aruba virtual controller or a stack that does not expose ENTITY) &#8212; add <code>members &lt;enterprise&gt; serial=&lt;col&gt; [model=&lt;col&gt;] [name=&lt;col&gt;] [os=&lt;col&gt;]</code> and each table row becomes a chassis member.</li></ul>
+<ul><li><strong>Vendor is <code>unknown</code></strong> -- add <code>vendor &lt;enterprise&gt; &lt;name&gt;</code> (the probe prints the enterprise number in the <code>system</code> section).</li><li><strong>Model / serial / OS is wrong</strong> (a device has an ENTITY-MIB but reports a placeholder, e.g. a chipset codename) -- add <code>override &lt;field&gt; &lt;enterprise&gt; &lt;source&gt; [&lt;regex&gt;]</code> to replace it from <code>sysDescr</code>, another ENTITY field, or a numeric OID.</li><li><strong>Model / serial / OS is blank on an ENTITY-less device</strong> -- add <code>override &lt;field&gt; &lt;enterprise&gt; sysdescr [&lt;regex&gt;]</code> (value is in <code>sysDescr</code>) or <code>oid &lt;field&gt; &lt;enterprise&gt; &lt;OID&gt; [&lt;regex&gt;]</code> (value is in a vendor private MIB). If the value lives in a table column whose index is per-device (e.g. a MAC-indexed serial), end the OID with <code>.*</code> and the engine walks the column to its first row.</li><li><strong>The device aggregates others</strong> (a controller listing member units, like an Aruba virtual controller or a stack that does not expose ENTITY) -- add <code>members &lt;enterprise&gt; serial=&lt;col&gt; [model=&lt;col&gt;] [name=&lt;col&gt;] [os=&lt;col&gt;]</code> and each table row becomes a chassis member.</li></ul>
 <p>All of these are keyed by enterprise number or <code>sysObjectID</code>, so a directive only affects the devices it matches; no other model is touched.</p>
 <div class="callout note"><div class="callout-title">Not everything is exposed</div><p>Some devices simply do not publish a value over SNMP. For example, Aruba Instant APs expose no per-AP software, firmware or hardware-revision object (only a single cluster-wide <code>aiVirtualControllerVersion</code>), so those columns stay blank for the member APs however the profile is written.</p></div>
 </section>
 <section id="directive-syntax">
 <div class="section-kicker">06</div>
 <h2>Directive syntax</h2>
-<p>The five <code>snmp-profiles.conf</code> directives as syntax (railroad) diagrams: follow each path left&#8594;right; a branch is an alternative, and an item a line can skip past is optional. See the file&#x27;s own header for the matching tiers and the lexical rules (comments, whitespace, and the silent-skip of a malformed line).</p>
-<figure class="diagram railroad"><div class="diagram-svg"><svg class="railroad-diagram" height="122" viewBox="0 0 543.0 122" width="543.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<p>The five <code>snmp-profiles.conf</code> directives as syntax (railroad) diagrams: follow each path left to right; a branch is an alternative, and an item a line can skip past is optional. See the file&#x27;s own header for the matching tiers and the lexical rules (comments, whitespace, and the silent-skip of a malformed line).</p>
+<figure class="diagram railroad"><div class="diagram-svg"><svg class="railroad-diagram" height="122" viewBox="0 0 543 122" width="543" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g transform="translate(.5 .5)">
-<g>
-<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><path d="M40 31h10" /><g class="terminal ">
-<path d="M50 31h0.0" /><path d="M121.0 31h0.0" /><rect height="22" rx="10" ry="10" width="71" x="50" y="20"></rect><text x="85.5" y="35">vendor</text></g><path d="M121.0 31h10" /><g>
-<path d="M131.0 31h0.0" /><path d="M344.0 31h0.0" /><path d="M131.0 31h20" /><g class="non-terminal ">
-<path d="M151.0 31h4.25" /><path d="M319.75 31h4.25" /><rect height="22" width="164.5" x="155.25" y="20"></rect><text x="237.5" y="35">enterprise number</text></g><path d="M324.0 31h20" /><path d="M131.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M151.0 61h29.75" /><path d="M294.25 61h29.75" /><rect height="22" width="113.5" x="180.75" y="50"></rect><text x="237.5" y="65">sysObjectID</text></g><path d="M324.0 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M131.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M151.0 91h0.0" /><path d="M324.0 91h0.0" /><rect height="22" width="173" x="151" y="80"></rect><text x="237.5" y="95">sysObjectID prefix</text></g><path d="M324.0 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><path d="M344.0 31h10" /><g class="non-terminal ">
-<path d="M354.0 31h0.0" /><path d="M493.0 31h0.0" /><rect height="22" width="139" x="354" y="20"></rect><text x="423.5" y="35">canonical name</text></g><path d="M493.0 31h10" /><path d="M 503.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g><style>/* <![CDATA[ */
-	svg.railroad-diagram {
-		background-color:hsl(30,20%,95%);
-	}
-	svg.railroad-diagram path {
-		stroke-width:3;
-		stroke:black;
-		fill:rgba(0,0,0,0);
-	}
-	svg.railroad-diagram text {
-		font:bold 14px monospace;
-		text-anchor:middle;
-	}
-	svg.railroad-diagram text.label{
-		text-anchor:start;
-	}
-	svg.railroad-diagram text.comment{
-		font:italic 12px monospace;
-	}
-	svg.railroad-diagram rect{
-		stroke-width:3;
-		stroke:black;
-		fill:hsl(120,100%,90%);
-	}
-	svg.railroad-diagram rect.group-box {
-		stroke: gray;
-		stroke-dasharray: 10 5;
-		fill: none;
-	}
+<g class="start">
+<path d="M20 21v20m10 -20v20m-10 -10h20" />
+</g>
+<path d="M40 31h10" />
+<g class="terminal">
+<path d="M50 31h0" />
+<path d="M121 31h0" />
+<rect height="22" rx="10" ry="10" width="71" x="50" y="20" />
+<text x="85.5" y="35">vendor</text>
+</g>
+<path d="M121 31h10" />
+<g class="choice">
+<path d="M131 31h0" />
+<path d="M344 31h0" />
+<path d="M131 31h20" />
+<g class="non-terminal">
+<path d="M151 31h4.25" />
+<path d="M319.75 31h4.25" />
+<rect height="22" width="164.5" x="155.25" y="20" />
+<text x="237.5" y="35">enterprise number</text>
+</g>
+<path d="M324 31h20" />
+<path d="M131 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M151 61h29.75" />
+<path d="M294.25 61h29.75" />
+<rect height="22" width="113.5" x="180.75" y="50" />
+<text x="237.5" y="65">sysObjectID</text>
+</g>
+<path d="M324 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<path d="M131 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M151 91h0" />
+<path d="M324 91h0" />
+<rect height="22" width="173" x="151" y="80" />
+<text x="237.5" y="95">sysObjectID prefix</text>
+</g>
+<path d="M324 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+</g>
+<path d="M344 31h10" />
+<g class="non-terminal">
+<path d="M354 31h0" />
+<path d="M493 31h0" />
+<rect height="22" width="139" x="354" y="20" />
+<text x="423.5" y="35">canonical name</text>
+</g>
+<path d="M493 31h10" />
+<path class="end" d="M 503 31 h 20 m -10 -10 v 20 m 10 -20 v 20" />
+</g>
+<style>/* <![CDATA[ */
+svg.railroad-diagram {
+	background-color: hsl(30,20%,95%);
+}
+svg.railroad-diagram path {
+	stroke-width: 3;
+	stroke: black;
+	fill: rgba(0,0,0,0);
+}
+svg.railroad-diagram text {
+	font: bold 14px monospace;
+	text-anchor: middle;
+	white-space: pre;
+}
+svg.railroad-diagram text.diagram-text {
+	font-size: 12px;
+}
+svg.railroad-diagram text.diagram-arrow {
+	font-size: 16px;
+}
+svg.railroad-diagram text.label {
+	text-anchor: start;
+}
+svg.railroad-diagram text.comment {
+	font: italic 12px monospace;
+}
+svg.railroad-diagram g.non-terminal text {
+	/*font-style: italic;*/
+}
+svg.railroad-diagram rect {
+	stroke-width: 3;
+	stroke: black;
+	fill: hsl(120,100%,90%);
+}
+svg.railroad-diagram rect.group-box {
+	stroke: gray;
+	stroke-dasharray: 10 5;
+	fill: none;
+}
+svg.railroad-diagram path.diagram-text {
+	stroke-width: 3;
+	stroke: black;
+	fill: white;
+	cursor: help;
+}
+svg.railroad-diagram g.diagram-text:hover path.diagram-text {
+	fill: #eee;
+}
 
 /* ]]> */
-</style></svg></div><figcaption><code>vendor</code> &#8212; the canonical vendor name for an enterprise number or <code>sysObjectID</code>; used when ENTITY <code>entPhysicalMfgName</code> is empty.</figcaption></figure>
+</style>
+</svg>
+</div><figcaption><code>vendor</code> -- the canonical vendor name for an enterprise number or <code>sysObjectID</code>; used when ENTITY <code>entPhysicalMfgName</code> is empty.</figcaption></figure>
 <figure class="diagram railroad"><div class="diagram-svg"><svg class="railroad-diagram" height="92" viewBox="0 0 500.5 92" width="500.5" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g transform="translate(.5 .5)">
-<g>
-<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><path d="M40 31h10" /><g class="terminal ">
-<path d="M50 31h0.0" /><path d="M112.5 31h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="50" y="20"></rect><text x="81.25" y="35">model</text></g><path d="M112.5 31h10" /><g>
-<path d="M122.5 31h0.0" /><path d="M335.5 31h0.0" /><path d="M122.5 31h20" /><g class="non-terminal ">
-<path d="M142.5 31h29.75" /><path d="M285.75 31h29.75" /><rect height="22" width="113.5" x="172.25" y="20"></rect><text x="229" y="35">sysObjectID</text></g><path d="M315.5 31h20" /><path d="M122.5 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M142.5 61h0.0" /><path d="M315.5 61h0.0" /><rect height="22" width="173" x="142.5" y="50"></rect><text x="229" y="65">sysObjectID prefix</text></g><path d="M315.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /></g><path d="M335.5 31h10" /><g class="non-terminal ">
-<path d="M345.5 31h0.0" /><path d="M450.5 31h0.0" /><rect height="22" width="105" x="345.5" y="20"></rect><text x="398" y="35">model name</text></g><path d="M450.5 31h10" /><path d="M 460.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g><style>/* <![CDATA[ */
-	svg.railroad-diagram {
-		background-color:hsl(30,20%,95%);
-	}
-	svg.railroad-diagram path {
-		stroke-width:3;
-		stroke:black;
-		fill:rgba(0,0,0,0);
-	}
-	svg.railroad-diagram text {
-		font:bold 14px monospace;
-		text-anchor:middle;
-	}
-	svg.railroad-diagram text.label{
-		text-anchor:start;
-	}
-	svg.railroad-diagram text.comment{
-		font:italic 12px monospace;
-	}
-	svg.railroad-diagram rect{
-		stroke-width:3;
-		stroke:black;
-		fill:hsl(120,100%,90%);
-	}
-	svg.railroad-diagram rect.group-box {
-		stroke: gray;
-		stroke-dasharray: 10 5;
-		fill: none;
-	}
+<g class="start">
+<path d="M20 21v20m10 -20v20m-10 -10h20" />
+</g>
+<path d="M40 31h10" />
+<g class="terminal">
+<path d="M50 31h0" />
+<path d="M112.5 31h0" />
+<rect height="22" rx="10" ry="10" width="62.5" x="50" y="20" />
+<text x="81.25" y="35">model</text>
+</g>
+<path d="M112.5 31h10" />
+<g class="choice">
+<path d="M122.5 31h0" />
+<path d="M335.5 31h0" />
+<path d="M122.5 31h20" />
+<g class="non-terminal">
+<path d="M142.5 31h29.75" />
+<path d="M285.75 31h29.75" />
+<rect height="22" width="113.5" x="172.25" y="20" />
+<text x="229" y="35">sysObjectID</text>
+</g>
+<path d="M315.5 31h20" />
+<path d="M122.5 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M142.5 61h0" />
+<path d="M315.5 61h0" />
+<rect height="22" width="173" x="142.5" y="50" />
+<text x="229" y="65">sysObjectID prefix</text>
+</g>
+<path d="M315.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+</g>
+<path d="M335.5 31h10" />
+<g class="non-terminal">
+<path d="M345.5 31h0" />
+<path d="M450.5 31h0" />
+<rect height="22" width="105" x="345.5" y="20" />
+<text x="398" y="35">model name</text>
+</g>
+<path d="M450.5 31h10" />
+<path class="end" d="M 460.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20" />
+</g>
+<style>/* <![CDATA[ */
+svg.railroad-diagram {
+	background-color: hsl(30,20%,95%);
+}
+svg.railroad-diagram path {
+	stroke-width: 3;
+	stroke: black;
+	fill: rgba(0,0,0,0);
+}
+svg.railroad-diagram text {
+	font: bold 14px monospace;
+	text-anchor: middle;
+	white-space: pre;
+}
+svg.railroad-diagram text.diagram-text {
+	font-size: 12px;
+}
+svg.railroad-diagram text.diagram-arrow {
+	font-size: 16px;
+}
+svg.railroad-diagram text.label {
+	text-anchor: start;
+}
+svg.railroad-diagram text.comment {
+	font: italic 12px monospace;
+}
+svg.railroad-diagram g.non-terminal text {
+	/*font-style: italic;*/
+}
+svg.railroad-diagram rect {
+	stroke-width: 3;
+	stroke: black;
+	fill: hsl(120,100%,90%);
+}
+svg.railroad-diagram rect.group-box {
+	stroke: gray;
+	stroke-dasharray: 10 5;
+	fill: none;
+}
+svg.railroad-diagram path.diagram-text {
+	stroke-width: 3;
+	stroke: black;
+	fill: white;
+	cursor: help;
+}
+svg.railroad-diagram g.diagram-text:hover path.diagram-text {
+	fill: #eee;
+}
 
 /* ]]> */
-</style></svg></div><figcaption><code>model</code> &#8212; a last-resort model name by <code>sysObjectID</code>, used only when ENTITY carries neither a model nor a descr.</figcaption></figure>
+</style>
+</svg>
+</div><figcaption><code>model</code> -- a last-resort model name by <code>sysObjectID</code>, used only when ENTITY carries neither a model nor a descr.</figcaption></figure>
 <figure class="diagram railroad"><div class="diagram-svg"><svg class="railroad-diagram" height="122" viewBox="0 0 894.5 122" width="894.5" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g transform="translate(.5 .5)">
-<g>
-<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><path d="M40 31h10" /><g class="terminal ">
-<path d="M50 31h0.0" /><path d="M95.5 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="50" y="20"></rect><text x="72.75" y="35">oid</text></g><path d="M95.5 31h10" /><g>
-<path d="M105.5 31h0.0" /><path d="M250.5 31h0.0" /><path d="M105.5 31h20" /><g class="terminal ">
-<path d="M125.5 31h21.25" /><path d="M209.25 31h21.25" /><rect height="22" rx="10" ry="10" width="62.5" x="146.75" y="20"></rect><text x="178" y="35">model</text></g><path d="M230.5 31h20" /><path d="M105.5 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="terminal ">
-<path d="M125.5 61h17.0" /><path d="M213.5 61h17.0" /><rect height="22" rx="10" ry="10" width="71" x="142.5" y="50"></rect><text x="178" y="65">serial</text></g><path d="M230.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M105.5 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="terminal ">
-<path d="M125.5 91h0.0" /><path d="M230.5 91h0.0" /><rect height="22" rx="10" ry="10" width="105" x="125.5" y="80"></rect><text x="178" y="95">os_version</text></g><path d="M230.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><g>
-<path d="M250.5 31h0.0" /><path d="M463.5 31h0.0" /><path d="M250.5 31h20" /><g class="non-terminal ">
-<path d="M270.5 31h4.25" /><path d="M439.25 31h4.25" /><rect height="22" width="164.5" x="274.75" y="20"></rect><text x="357" y="35">enterprise number</text></g><path d="M443.5 31h20" /><path d="M250.5 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M270.5 61h29.75" /><path d="M413.75 61h29.75" /><rect height="22" width="113.5" x="300.25" y="50"></rect><text x="357" y="65">sysObjectID</text></g><path d="M443.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M250.5 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M270.5 91h0.0" /><path d="M443.5 91h0.0" /><rect height="22" width="173" x="270.5" y="80"></rect><text x="357" y="95">sysObjectID prefix</text></g><path d="M443.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><path d="M463.5 31h10" /><g>
-<path d="M473.5 31h0.0" /><path d="M674.0 31h0.0" /><g class="non-terminal ">
-<path d="M473.5 31h0.0" /><path d="M587.0 31h0.0" /><rect height="22" width="113.5" x="473.5" y="20"></rect><text x="530.25" y="35">numeric OID</text></g><path d="M587.0 31h10" /><g>
-<path d="M597.0 31h0.0" /><path d="M674.0 31h0.0" /><path d="M597.0 31h20" /><g>
-<path d="M617.0 31h37.0" /></g><path d="M654.0 31h20" /><path d="M597.0 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g class="terminal ">
-<path d="M617.0 51h0.0" /><path d="M654.0 51h0.0" /><rect height="22" rx="10" ry="10" width="37" x="617" y="40"></rect><text x="635.5" y="55">.*</text></g><path d="M654.0 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g></g><path d="M674.0 31h10" /><g>
-<path d="M684.0 31h0.0" /><path d="M854.5 31h0.0" /><path d="M684.0 31h20" /><g>
-<path d="M704.0 31h130.5" /></g><path d="M834.5 31h20" /><path d="M684.0 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M704.0 51h0.0" /><path d="M834.5 51h0.0" /><rect height="22" width="130.5" x="704" y="40"></rect><text x="769.25" y="55">extract regex</text></g><path d="M834.5 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><path d="M 854.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g><style>/* <![CDATA[ */
-	svg.railroad-diagram {
-		background-color:hsl(30,20%,95%);
-	}
-	svg.railroad-diagram path {
-		stroke-width:3;
-		stroke:black;
-		fill:rgba(0,0,0,0);
-	}
-	svg.railroad-diagram text {
-		font:bold 14px monospace;
-		text-anchor:middle;
-	}
-	svg.railroad-diagram text.label{
-		text-anchor:start;
-	}
-	svg.railroad-diagram text.comment{
-		font:italic 12px monospace;
-	}
-	svg.railroad-diagram rect{
-		stroke-width:3;
-		stroke:black;
-		fill:hsl(120,100%,90%);
-	}
-	svg.railroad-diagram rect.group-box {
-		stroke: gray;
-		stroke-dasharray: 10 5;
-		fill: none;
-	}
+<g class="start">
+<path d="M20 21v20m10 -20v20m-10 -10h20" />
+</g>
+<path d="M40 31h10" />
+<g class="terminal">
+<path d="M50 31h0" />
+<path d="M95.5 31h0" />
+<rect height="22" rx="10" ry="10" width="45.5" x="50" y="20" />
+<text x="72.75" y="35">oid</text>
+</g>
+<path d="M95.5 31h10" />
+<g class="choice">
+<path d="M105.5 31h0" />
+<path d="M250.5 31h0" />
+<path d="M105.5 31h20" />
+<g class="terminal">
+<path d="M125.5 31h21.25" />
+<path d="M209.25 31h21.25" />
+<rect height="22" rx="10" ry="10" width="62.5" x="146.75" y="20" />
+<text x="178" y="35">model</text>
+</g>
+<path d="M230.5 31h20" />
+<path d="M105.5 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M125.5 61h17" />
+<path d="M213.5 61h17" />
+<rect height="22" rx="10" ry="10" width="71" x="142.5" y="50" />
+<text x="178" y="65">serial</text>
+</g>
+<path d="M230.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<path d="M105.5 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M125.5 91h0" />
+<path d="M230.5 91h0" />
+<rect height="22" rx="10" ry="10" width="105" x="125.5" y="80" />
+<text x="178" y="95">os_version</text>
+</g>
+<path d="M230.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M250.5 31h0" />
+<path d="M463.5 31h0" />
+<path d="M250.5 31h20" />
+<g class="non-terminal">
+<path d="M270.5 31h4.25" />
+<path d="M439.25 31h4.25" />
+<rect height="22" width="164.5" x="274.75" y="20" />
+<text x="357" y="35">enterprise number</text>
+</g>
+<path d="M443.5 31h20" />
+<path d="M250.5 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M270.5 61h29.75" />
+<path d="M413.75 61h29.75" />
+<rect height="22" width="113.5" x="300.25" y="50" />
+<text x="357" y="65">sysObjectID</text>
+</g>
+<path d="M443.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<path d="M250.5 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M270.5 91h0" />
+<path d="M443.5 91h0" />
+<rect height="22" width="173" x="270.5" y="80" />
+<text x="357" y="95">sysObjectID prefix</text>
+</g>
+<path d="M443.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+</g>
+<path d="M463.5 31h10" />
+<g class="sequence">
+<path d="M473.5 31h0" />
+<path d="M674 31h0" />
+<g class="non-terminal">
+<path d="M473.5 31h0" />
+<path d="M587 31h0" />
+<rect height="22" width="113.5" x="473.5" y="20" />
+<text x="530.25" y="35">numeric OID</text>
+</g>
+<path d="M587 31h10" />
+<g class="choice">
+<path d="M597 31h0" />
+<path d="M674 31h0" />
+<path d="M597 31h20" />
+<g class="skip">
+<path d="M617 31h37" />
+</g>
+<path d="M654 31h20" />
+<path d="M597 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M617 51h0" />
+<path d="M654 51h0" />
+<rect height="22" rx="10" ry="10" width="37" x="617" y="40" />
+<text x="635.5" y="55">.*</text>
+</g>
+<path d="M654 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+</g>
+<path d="M674 31h10" />
+<g class="choice">
+<path d="M684 31h0" />
+<path d="M854.5 31h0" />
+<path d="M684 31h20" />
+<g class="skip">
+<path d="M704 31h130.5" />
+</g>
+<path d="M834.5 31h20" />
+<path d="M684 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M704 51h0" />
+<path d="M834.5 51h0" />
+<rect height="22" width="130.5" x="704" y="40" />
+<text x="769.25" y="55">extract regex</text>
+</g>
+<path d="M834.5 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<path class="end" d="M 854.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20" />
+</g>
+<style>/* <![CDATA[ */
+svg.railroad-diagram {
+	background-color: hsl(30,20%,95%);
+}
+svg.railroad-diagram path {
+	stroke-width: 3;
+	stroke: black;
+	fill: rgba(0,0,0,0);
+}
+svg.railroad-diagram text {
+	font: bold 14px monospace;
+	text-anchor: middle;
+	white-space: pre;
+}
+svg.railroad-diagram text.diagram-text {
+	font-size: 12px;
+}
+svg.railroad-diagram text.diagram-arrow {
+	font-size: 16px;
+}
+svg.railroad-diagram text.label {
+	text-anchor: start;
+}
+svg.railroad-diagram text.comment {
+	font: italic 12px monospace;
+}
+svg.railroad-diagram g.non-terminal text {
+	/*font-style: italic;*/
+}
+svg.railroad-diagram rect {
+	stroke-width: 3;
+	stroke: black;
+	fill: hsl(120,100%,90%);
+}
+svg.railroad-diagram rect.group-box {
+	stroke: gray;
+	stroke-dasharray: 10 5;
+	fill: none;
+}
+svg.railroad-diagram path.diagram-text {
+	stroke-width: 3;
+	stroke: black;
+	fill: white;
+	cursor: help;
+}
+svg.railroad-diagram g.diagram-text:hover path.diagram-text {
+	fill: #eee;
+}
 
 /* ]]> */
-</style></svg></div><figcaption><code>oid</code> &#8212; fill an <em>empty</em> headline field from a vendor private-MIB OID on an ENTITY-less device. A trailing <code>.*</code> marks a table-column base, walked (GETNEXT) to its first row.</figcaption></figure>
-<figure class="diagram railroad"><div class="diagram-svg"><svg class="railroad-diagram" height="202" viewBox="0 0 957.0 202" width="957.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+</style>
+</svg>
+</div><figcaption><code>oid</code> -- fill an <em>empty</em> headline field from a vendor private-MIB OID on an ENTITY-less device. A trailing <code>.*</code> marks a table-column base, walked (GETNEXT) to its first row.</figcaption></figure>
+<figure class="diagram railroad"><div class="diagram-svg"><svg class="railroad-diagram" height="202" viewBox="0 0 957 202" width="957" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g transform="translate(.5 .5)">
-<g>
-<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><path d="M40 31h10" /><g class="terminal ">
-<path d="M50 31h0.0" /><path d="M138.0 31h0.0" /><rect height="22" rx="10" ry="10" width="88" x="50" y="20"></rect><text x="94" y="35">override</text></g><path d="M138.0 31h10" /><g>
-<path d="M148.0 31h0.0" /><path d="M293.0 31h0.0" /><path d="M148.0 31h20" /><g class="terminal ">
-<path d="M168.0 31h21.25" /><path d="M251.75 31h21.25" /><rect height="22" rx="10" ry="10" width="62.5" x="189.25" y="20"></rect><text x="220.5" y="35">model</text></g><path d="M273.0 31h20" /><path d="M148.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="terminal ">
-<path d="M168.0 61h17.0" /><path d="M256.0 61h17.0" /><rect height="22" rx="10" ry="10" width="71" x="185" y="50"></rect><text x="220.5" y="65">serial</text></g><path d="M273.0 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M148.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="terminal ">
-<path d="M168.0 91h0.0" /><path d="M273.0 91h0.0" /><rect height="22" rx="10" ry="10" width="105" x="168" y="80"></rect><text x="220.5" y="95">os_version</text></g><path d="M273.0 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><g>
-<path d="M293.0 31h0.0" /><path d="M506.0 31h0.0" /><path d="M293.0 31h20" /><g class="non-terminal ">
-<path d="M313.0 31h4.25" /><path d="M481.75 31h4.25" /><rect height="22" width="164.5" x="317.25" y="20"></rect><text x="399.5" y="35">enterprise number</text></g><path d="M486.0 31h20" /><path d="M293.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M313.0 61h29.75" /><path d="M456.25 61h29.75" /><rect height="22" width="113.5" x="342.75" y="50"></rect><text x="399.5" y="65">sysObjectID</text></g><path d="M486.0 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M293.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M313.0 91h0.0" /><path d="M486.0 91h0.0" /><rect height="22" width="173" x="313" y="80"></rect><text x="399.5" y="95">sysObjectID prefix</text></g><path d="M486.0 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><g>
-<path d="M506.0 31h0.0" /><path d="M746.5 31h0.0" /><path d="M506.0 31h20" /><g class="terminal ">
-<path d="M526.0 31h56.25" /><path d="M670.25 31h56.25" /><rect height="22" rx="10" ry="10" width="88" x="582.25" y="20"></rect><text x="626.25" y="35">sysdescr</text></g><path d="M726.5 31h20" /><path d="M506.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="terminal ">
-<path d="M526.0 61h56.25" /><path d="M670.25 61h56.25" /><rect height="22" rx="10" ry="10" width="88" x="582.25" y="50"></rect><text x="626.25" y="65">entdescr</text></g><path d="M726.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M506.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="terminal ">
-<path d="M526.0 91h56.25" /><path d="M670.25 91h56.25" /><rect height="22" rx="10" ry="10" width="88" x="582.25" y="80"></rect><text x="626.25" y="95">entmodel</text></g><path d="M726.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /><path d="M506.0 31a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10" /><g class="terminal ">
-<path d="M526.0 121h52.0" /><path d="M674.5 121h52.0" /><rect height="22" rx="10" ry="10" width="96.5" x="578" y="110"></rect><text x="626.25" y="125">entserial</text></g><path d="M726.5 121a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10" /><path d="M506.0 31a10 10 0 0 1 10 10v100a10 10 0 0 0 10 10" /><g>
-<path d="M526.0 151h0.0" /><path d="M726.5 151h0.0" /><g class="non-terminal ">
-<path d="M526.0 151h0.0" /><path d="M639.5 151h0.0" /><rect height="22" width="113.5" x="526" y="140"></rect><text x="582.75" y="155">numeric OID</text></g><path d="M639.5 151h10" /><g>
-<path d="M649.5 151h0.0" /><path d="M726.5 151h0.0" /><path d="M649.5 151h20" /><g>
-<path d="M669.5 151h37.0" /></g><path d="M706.5 151h20" /><path d="M649.5 151a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g class="terminal ">
-<path d="M669.5 171h0.0" /><path d="M706.5 171h0.0" /><rect height="22" rx="10" ry="10" width="37" x="669.5" y="160"></rect><text x="688" y="175">.*</text></g><path d="M706.5 171a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g></g><path d="M726.5 151a10 10 0 0 0 10 -10v-100a10 10 0 0 1 10 -10" /></g><g>
-<path d="M746.5 31h0.0" /><path d="M917.0 31h0.0" /><path d="M746.5 31h20" /><g>
-<path d="M766.5 31h130.5" /></g><path d="M897.0 31h20" /><path d="M746.5 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M766.5 51h0.0" /><path d="M897.0 51h0.0" /><rect height="22" width="130.5" x="766.5" y="40"></rect><text x="831.75" y="55">extract regex</text></g><path d="M897.0 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><path d="M 917.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g><style>/* <![CDATA[ */
-	svg.railroad-diagram {
-		background-color:hsl(30,20%,95%);
-	}
-	svg.railroad-diagram path {
-		stroke-width:3;
-		stroke:black;
-		fill:rgba(0,0,0,0);
-	}
-	svg.railroad-diagram text {
-		font:bold 14px monospace;
-		text-anchor:middle;
-	}
-	svg.railroad-diagram text.label{
-		text-anchor:start;
-	}
-	svg.railroad-diagram text.comment{
-		font:italic 12px monospace;
-	}
-	svg.railroad-diagram rect{
-		stroke-width:3;
-		stroke:black;
-		fill:hsl(120,100%,90%);
-	}
-	svg.railroad-diagram rect.group-box {
-		stroke: gray;
-		stroke-dasharray: 10 5;
-		fill: none;
-	}
+<g class="start">
+<path d="M20 21v20m10 -20v20m-10 -10h20" />
+</g>
+<path d="M40 31h10" />
+<g class="terminal">
+<path d="M50 31h0" />
+<path d="M138 31h0" />
+<rect height="22" rx="10" ry="10" width="88" x="50" y="20" />
+<text x="94" y="35">override</text>
+</g>
+<path d="M138 31h10" />
+<g class="choice">
+<path d="M148 31h0" />
+<path d="M293 31h0" />
+<path d="M148 31h20" />
+<g class="terminal">
+<path d="M168 31h21.25" />
+<path d="M251.75 31h21.25" />
+<rect height="22" rx="10" ry="10" width="62.5" x="189.25" y="20" />
+<text x="220.5" y="35">model</text>
+</g>
+<path d="M273 31h20" />
+<path d="M148 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M168 61h17" />
+<path d="M256 61h17" />
+<rect height="22" rx="10" ry="10" width="71" x="185" y="50" />
+<text x="220.5" y="65">serial</text>
+</g>
+<path d="M273 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<path d="M148 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M168 91h0" />
+<path d="M273 91h0" />
+<rect height="22" rx="10" ry="10" width="105" x="168" y="80" />
+<text x="220.5" y="95">os_version</text>
+</g>
+<path d="M273 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M293 31h0" />
+<path d="M506 31h0" />
+<path d="M293 31h20" />
+<g class="non-terminal">
+<path d="M313 31h4.25" />
+<path d="M481.75 31h4.25" />
+<rect height="22" width="164.5" x="317.25" y="20" />
+<text x="399.5" y="35">enterprise number</text>
+</g>
+<path d="M486 31h20" />
+<path d="M293 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M313 61h29.75" />
+<path d="M456.25 61h29.75" />
+<rect height="22" width="113.5" x="342.75" y="50" />
+<text x="399.5" y="65">sysObjectID</text>
+</g>
+<path d="M486 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<path d="M293 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M313 91h0" />
+<path d="M486 91h0" />
+<rect height="22" width="173" x="313" y="80" />
+<text x="399.5" y="95">sysObjectID prefix</text>
+</g>
+<path d="M486 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M506 31h0" />
+<path d="M746.5 31h0" />
+<path d="M506 31h20" />
+<g class="terminal">
+<path d="M526 31h56.25" />
+<path d="M670.25 31h56.25" />
+<rect height="22" rx="10" ry="10" width="88" x="582.25" y="20" />
+<text x="626.25" y="35">sysdescr</text>
+</g>
+<path d="M726.5 31h20" />
+<path d="M506 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M526 61h56.25" />
+<path d="M670.25 61h56.25" />
+<rect height="22" rx="10" ry="10" width="88" x="582.25" y="50" />
+<text x="626.25" y="65">entdescr</text>
+</g>
+<path d="M726.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<path d="M506 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M526 91h56.25" />
+<path d="M670.25 91h56.25" />
+<rect height="22" rx="10" ry="10" width="88" x="582.25" y="80" />
+<text x="626.25" y="95">entmodel</text>
+</g>
+<path d="M726.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+<path d="M506 31a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M526 121h52" />
+<path d="M674.5 121h52" />
+<rect height="22" rx="10" ry="10" width="96.5" x="578" y="110" />
+<text x="626.25" y="125">entserial</text>
+</g>
+<path d="M726.5 121a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10" />
+<path d="M506 31a10 10 0 0 1 10 10v100a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M526 151h0" />
+<path d="M726.5 151h0" />
+<g class="non-terminal">
+<path d="M526 151h0" />
+<path d="M639.5 151h0" />
+<rect height="22" width="113.5" x="526" y="140" />
+<text x="582.75" y="155">numeric OID</text>
+</g>
+<path d="M639.5 151h10" />
+<g class="choice">
+<path d="M649.5 151h0" />
+<path d="M726.5 151h0" />
+<path d="M649.5 151h20" />
+<g class="skip">
+<path d="M669.5 151h37" />
+</g>
+<path d="M706.5 151h20" />
+<path d="M649.5 151a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M669.5 171h0" />
+<path d="M706.5 171h0" />
+<rect height="22" rx="10" ry="10" width="37" x="669.5" y="160" />
+<text x="688" y="175">.*</text>
+</g>
+<path d="M706.5 171a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+</g>
+<path d="M726.5 151a10 10 0 0 0 10 -10v-100a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M746.5 31h0" />
+<path d="M917 31h0" />
+<path d="M746.5 31h20" />
+<g class="skip">
+<path d="M766.5 31h130.5" />
+</g>
+<path d="M897 31h20" />
+<path d="M746.5 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M766.5 51h0" />
+<path d="M897 51h0" />
+<rect height="22" width="130.5" x="766.5" y="40" />
+<text x="831.75" y="55">extract regex</text>
+</g>
+<path d="M897 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<path class="end" d="M 917 31 h 20 m -10 -10 v 20 m 10 -20 v 20" />
+</g>
+<style>/* <![CDATA[ */
+svg.railroad-diagram {
+	background-color: hsl(30,20%,95%);
+}
+svg.railroad-diagram path {
+	stroke-width: 3;
+	stroke: black;
+	fill: rgba(0,0,0,0);
+}
+svg.railroad-diagram text {
+	font: bold 14px monospace;
+	text-anchor: middle;
+	white-space: pre;
+}
+svg.railroad-diagram text.diagram-text {
+	font-size: 12px;
+}
+svg.railroad-diagram text.diagram-arrow {
+	font-size: 16px;
+}
+svg.railroad-diagram text.label {
+	text-anchor: start;
+}
+svg.railroad-diagram text.comment {
+	font: italic 12px monospace;
+}
+svg.railroad-diagram g.non-terminal text {
+	/*font-style: italic;*/
+}
+svg.railroad-diagram rect {
+	stroke-width: 3;
+	stroke: black;
+	fill: hsl(120,100%,90%);
+}
+svg.railroad-diagram rect.group-box {
+	stroke: gray;
+	stroke-dasharray: 10 5;
+	fill: none;
+}
+svg.railroad-diagram path.diagram-text {
+	stroke-width: 3;
+	stroke: black;
+	fill: white;
+	cursor: help;
+}
+svg.railroad-diagram g.diagram-text:hover path.diagram-text {
+	fill: #eee;
+}
 
 /* ]]> */
-</style></svg></div><figcaption><code>override</code> &#8212; <em>replace</em> a present-but-wrong (or missing) headline field, from <code>sysDescr</code>, an ENTITY field, or a numeric OID (a <code>.*</code> suffix walks a column). Consulted before the ENTITY value.</figcaption></figure>
-<figure class="diagram railroad"><div class="diagram-svg"><svg class="railroad-diagram" height="122" viewBox="0 0 1291.0 122" width="1291.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+</style>
+</svg>
+</div><figcaption><code>override</code> -- <em>replace</em> a present-but-wrong (or missing) headline field, from <code>sysDescr</code>, an ENTITY field, or a numeric OID (a <code>.*</code> suffix walks a column). Consulted before the ENTITY value.</figcaption></figure>
+<figure class="diagram railroad"><div class="diagram-svg"><svg class="railroad-diagram" height="122" viewBox="0 0 1291 122" width="1291" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g transform="translate(.5 .5)">
-<g>
-<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><path d="M40 31h10" /><g class="terminal ">
-<path d="M50 31h0.0" /><path d="M129.5 31h0.0" /><rect height="22" rx="10" ry="10" width="79.5" x="50" y="20"></rect><text x="89.75" y="35">members</text></g><path d="M129.5 31h10" /><g>
-<path d="M139.5 31h0.0" /><path d="M352.5 31h0.0" /><path d="M139.5 31h20" /><g class="non-terminal ">
-<path d="M159.5 31h4.25" /><path d="M328.25 31h4.25" /><rect height="22" width="164.5" x="163.75" y="20"></rect><text x="246" y="35">enterprise number</text></g><path d="M332.5 31h20" /><path d="M139.5 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M159.5 61h29.75" /><path d="M302.75 61h29.75" /><rect height="22" width="113.5" x="189.25" y="50"></rect><text x="246" y="65">sysObjectID</text></g><path d="M332.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M139.5 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M159.5 91h0.0" /><path d="M332.5 91h0.0" /><rect height="22" width="173" x="159.5" y="80"></rect><text x="246" y="95">sysObjectID prefix</text></g><path d="M332.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><path d="M352.5 31h10" /><g>
-<path d="M362.5 31h0.0" /><path d="M567.0 31h0.0" /><g class="terminal ">
-<path d="M362.5 31h0.0" /><path d="M442.0 31h0.0" /><rect height="22" rx="10" ry="10" width="79.5" x="362.5" y="20"></rect><text x="402.25" y="35">serial=</text></g><path d="M442.0 31h10" /><path d="M452.0 31h10" /><g class="non-terminal ">
-<path d="M462.0 31h0.0" /><path d="M567.0 31h0.0" /><rect height="22" width="105" x="462" y="20"></rect><text x="514.5" y="35">column OID</text></g></g><path d="M567.0 31h10" /><g>
-<path d="M577.0 31h0.0" /><path d="M813.0 31h0.0" /><path d="M577.0 31h20" /><g>
-<path d="M597.0 31h196.0" /></g><path d="M793.0 31h20" /><path d="M577.0 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g>
-<path d="M597.0 51h0.0" /><path d="M793.0 51h0.0" /><g class="terminal ">
-<path d="M597.0 51h0.0" /><path d="M668.0 51h0.0" /><rect height="22" rx="10" ry="10" width="71" x="597" y="40"></rect><text x="632.5" y="55">model=</text></g><path d="M668.0 51h10" /><path d="M678.0 51h10" /><g class="non-terminal ">
-<path d="M688.0 51h0.0" /><path d="M793.0 51h0.0" /><rect height="22" width="105" x="688" y="40"></rect><text x="740.5" y="55">column OID</text></g></g><path d="M793.0 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><g>
-<path d="M813.0 31h0.0" /><path d="M1040.5 31h0.0" /><path d="M813.0 31h20" /><g>
-<path d="M833.0 31h187.5" /></g><path d="M1020.5 31h20" /><path d="M813.0 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g>
-<path d="M833.0 51h0.0" /><path d="M1020.5 51h0.0" /><g class="terminal ">
-<path d="M833.0 51h0.0" /><path d="M895.5 51h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="833" y="40"></rect><text x="864.25" y="55">name=</text></g><path d="M895.5 51h10" /><path d="M905.5 51h10" /><g class="non-terminal ">
-<path d="M915.5 51h0.0" /><path d="M1020.5 51h0.0" /><rect height="22" width="105" x="915.5" y="40"></rect><text x="968" y="55">column OID</text></g></g><path d="M1020.5 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><g>
-<path d="M1040.5 31h0.0" /><path d="M1251.0 31h0.0" /><path d="M1040.5 31h20" /><g>
-<path d="M1060.5 31h170.5" /></g><path d="M1231.0 31h20" /><path d="M1040.5 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g>
-<path d="M1060.5 51h0.0" /><path d="M1231.0 51h0.0" /><g class="terminal ">
-<path d="M1060.5 51h0.0" /><path d="M1106.0 51h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="1060.5" y="40"></rect><text x="1083.25" y="55">os=</text></g><path d="M1106.0 51h10" /><path d="M1116.0 51h10" /><g class="non-terminal ">
-<path d="M1126.0 51h0.0" /><path d="M1231.0 51h0.0" /><rect height="22" width="105" x="1126" y="40"></rect><text x="1178.5" y="55">column OID</text></g></g><path d="M1231.0 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><path d="M 1251.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g><style>/* <![CDATA[ */
-	svg.railroad-diagram {
-		background-color:hsl(30,20%,95%);
-	}
-	svg.railroad-diagram path {
-		stroke-width:3;
-		stroke:black;
-		fill:rgba(0,0,0,0);
-	}
-	svg.railroad-diagram text {
-		font:bold 14px monospace;
-		text-anchor:middle;
-	}
-	svg.railroad-diagram text.label{
-		text-anchor:start;
-	}
-	svg.railroad-diagram text.comment{
-		font:italic 12px monospace;
-	}
-	svg.railroad-diagram rect{
-		stroke-width:3;
-		stroke:black;
-		fill:hsl(120,100%,90%);
-	}
-	svg.railroad-diagram rect.group-box {
-		stroke: gray;
-		stroke-dasharray: 10 5;
-		fill: none;
-	}
+<g class="start">
+<path d="M20 21v20m10 -20v20m-10 -10h20" />
+</g>
+<path d="M40 31h10" />
+<g class="terminal">
+<path d="M50 31h0" />
+<path d="M129.5 31h0" />
+<rect height="22" rx="10" ry="10" width="79.5" x="50" y="20" />
+<text x="89.75" y="35">members</text>
+</g>
+<path d="M129.5 31h10" />
+<g class="choice">
+<path d="M139.5 31h0" />
+<path d="M352.5 31h0" />
+<path d="M139.5 31h20" />
+<g class="non-terminal">
+<path d="M159.5 31h4.25" />
+<path d="M328.25 31h4.25" />
+<rect height="22" width="164.5" x="163.75" y="20" />
+<text x="246" y="35">enterprise number</text>
+</g>
+<path d="M332.5 31h20" />
+<path d="M139.5 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M159.5 61h29.75" />
+<path d="M302.75 61h29.75" />
+<rect height="22" width="113.5" x="189.25" y="50" />
+<text x="246" y="65">sysObjectID</text>
+</g>
+<path d="M332.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<path d="M139.5 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M159.5 91h0" />
+<path d="M332.5 91h0" />
+<rect height="22" width="173" x="159.5" y="80" />
+<text x="246" y="95">sysObjectID prefix</text>
+</g>
+<path d="M332.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+</g>
+<path d="M352.5 31h10" />
+<g class="sequence">
+<path d="M362.5 31h0" />
+<path d="M567 31h0" />
+<g class="terminal">
+<path d="M362.5 31h0" />
+<path d="M442 31h0" />
+<rect height="22" rx="10" ry="10" width="79.5" x="362.5" y="20" />
+<text x="402.25" y="35">serial=</text>
+</g>
+<path d="M442 31h10" />
+<path d="M452 31h10" />
+<g class="non-terminal">
+<path d="M462 31h0" />
+<path d="M567 31h0" />
+<rect height="22" width="105" x="462" y="20" />
+<text x="514.5" y="35">column OID</text>
+</g>
+</g>
+<path d="M567 31h10" />
+<g class="choice">
+<path d="M577 31h0" />
+<path d="M813 31h0" />
+<path d="M577 31h20" />
+<g class="skip">
+<path d="M597 31h196" />
+</g>
+<path d="M793 31h20" />
+<path d="M577 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M597 51h0" />
+<path d="M793 51h0" />
+<g class="terminal">
+<path d="M597 51h0" />
+<path d="M668 51h0" />
+<rect height="22" rx="10" ry="10" width="71" x="597" y="40" />
+<text x="632.5" y="55">model=</text>
+</g>
+<path d="M668 51h10" />
+<path d="M678 51h10" />
+<g class="non-terminal">
+<path d="M688 51h0" />
+<path d="M793 51h0" />
+<rect height="22" width="105" x="688" y="40" />
+<text x="740.5" y="55">column OID</text>
+</g>
+</g>
+<path d="M793 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M813 31h0" />
+<path d="M1040.5 31h0" />
+<path d="M813 31h20" />
+<g class="skip">
+<path d="M833 31h187.5" />
+</g>
+<path d="M1020.5 31h20" />
+<path d="M813 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M833 51h0" />
+<path d="M1020.5 51h0" />
+<g class="terminal">
+<path d="M833 51h0" />
+<path d="M895.5 51h0" />
+<rect height="22" rx="10" ry="10" width="62.5" x="833" y="40" />
+<text x="864.25" y="55">name=</text>
+</g>
+<path d="M895.5 51h10" />
+<path d="M905.5 51h10" />
+<g class="non-terminal">
+<path d="M915.5 51h0" />
+<path d="M1020.5 51h0" />
+<rect height="22" width="105" x="915.5" y="40" />
+<text x="968" y="55">column OID</text>
+</g>
+</g>
+<path d="M1020.5 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M1040.5 31h0" />
+<path d="M1251 31h0" />
+<path d="M1040.5 31h20" />
+<g class="skip">
+<path d="M1060.5 31h170.5" />
+</g>
+<path d="M1231 31h20" />
+<path d="M1040.5 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M1060.5 51h0" />
+<path d="M1231 51h0" />
+<g class="terminal">
+<path d="M1060.5 51h0" />
+<path d="M1106 51h0" />
+<rect height="22" rx="10" ry="10" width="45.5" x="1060.5" y="40" />
+<text x="1083.25" y="55">os=</text>
+</g>
+<path d="M1106 51h10" />
+<path d="M1116 51h10" />
+<g class="non-terminal">
+<path d="M1126 51h0" />
+<path d="M1231 51h0" />
+<rect height="22" width="105" x="1126" y="40" />
+<text x="1178.5" y="55">column OID</text>
+</g>
+</g>
+<path d="M1231 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<path class="end" d="M 1251 31 h 20 m -10 -10 v 20 m 10 -20 v 20" />
+</g>
+<style>/* <![CDATA[ */
+svg.railroad-diagram {
+	background-color: hsl(30,20%,95%);
+}
+svg.railroad-diagram path {
+	stroke-width: 3;
+	stroke: black;
+	fill: rgba(0,0,0,0);
+}
+svg.railroad-diagram text {
+	font: bold 14px monospace;
+	text-anchor: middle;
+	white-space: pre;
+}
+svg.railroad-diagram text.diagram-text {
+	font-size: 12px;
+}
+svg.railroad-diagram text.diagram-arrow {
+	font-size: 16px;
+}
+svg.railroad-diagram text.label {
+	text-anchor: start;
+}
+svg.railroad-diagram text.comment {
+	font: italic 12px monospace;
+}
+svg.railroad-diagram g.non-terminal text {
+	/*font-style: italic;*/
+}
+svg.railroad-diagram rect {
+	stroke-width: 3;
+	stroke: black;
+	fill: hsl(120,100%,90%);
+}
+svg.railroad-diagram rect.group-box {
+	stroke: gray;
+	stroke-dasharray: 10 5;
+	fill: none;
+}
+svg.railroad-diagram path.diagram-text {
+	stroke-width: 3;
+	stroke: black;
+	fill: white;
+	cursor: help;
+}
+svg.railroad-diagram g.diagram-text:hover path.diagram-text {
+	fill: #eee;
+}
 
 /* ]]> */
-</style></svg></div><figcaption><code>members</code> &#8212; record one chassis member per row of a vendor member table (e.g. an Aruba virtual controller&#x27;s AP list); the <code>serial=</code> column enumerates the members, the others join by the per-row index.</figcaption></figure>
+</style>
+</svg>
+</div><figcaption><code>members</code> -- record one chassis member per row of a vendor member table (e.g. an Aruba virtual controller&#x27;s AP list); the <code>serial=</code> column enumerates the members, the others join by the per-row index.</figcaption></figure>
 <h3 id="how-a-field-is-resolved">How a field is resolved</h3>
 <p>Where each headline field (<code>model</code> / <code>serial</code> / <code>os_version</code>) comes from, and when the profile directives are consulted:</p>
 <figure class="diagram"><pre class="mermaid">flowchart TD
@@ -957,7 +1981,7 @@ component.3.primary = yes</code></pre>
   })();
 </script>
 <script type="module">
-  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.16.1/dist/mermaid.esm.min.mjs";
   mermaid.initialize({ startOnLoad: true, theme: "neutral", themeVariables: { fontFamily: "'IBM Plex Sans', ui-sans-serif, sans-serif", fontSize: "14px" } });
 </script>
 </body>

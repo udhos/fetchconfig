@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fetchconfig &mdash; Generic Model &amp; Template Engine</title>
+<title>fetchconfig -- Generic Model &amp; Template Engine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -101,8 +101,11 @@
   .layout{
     display:flex;
     align-items:flex-start;
-    max-width:1600px;
-    margin:0 auto;
+    /* Full-width: the sidebar sits flush against the left window edge; the
+       content column keeps its own max-width and centres in the space that
+       remains to the sidebar's right. */
+    max-width:none;
+    margin:0;
   }
 
   .sidebar{
@@ -186,7 +189,7 @@
   }
 
   .content{
-    max-width:1200px;
+    max-width:1600px;
     margin:0 auto;
     padding:0 48px;
   }
@@ -211,7 +214,7 @@
   /* ---------- Hero ---------- */
   .hero{
     padding:64px 48px 48px;
-    max-width:1200px;
+    max-width:1600px;
     margin:0 auto;
     border-bottom:1px solid var(--border);
   }
@@ -470,7 +473,7 @@
 
   /* ---------- Footer ---------- */
   .page-footer{
-    max-width:1200px;margin:0 auto;padding:40px 48px 60px;
+    max-width:1600px;margin:0 auto;padding:40px 48px 60px;
     color:var(--text-faint);font-size:0.82rem;
   }
   .page-footer a{color:var(--text-muted);}
@@ -546,7 +549,7 @@
     </div>
 
     <nav>
-<div class="nav-group"><div class="nav-group-label">Overview</div><a href="#generic-model--overview">Generic model &#8212; overview</a><a href="#selecting-the-generic-model">Selecting the generic model</a></div>
+<div class="nav-group"><div class="nav-group-label">Overview</div><a href="#generic-model----overview">Generic model -- overview</a><a href="#selecting-the-generic-model">Selecting the generic model</a></div>
 <div class="nav-group"><div class="nav-group-label">Capture tool</div><a href="#session-capture-tool-record-sessionpl">Session capture tool (record-session.pl)</a></div>
 <div class="nav-group"><div class="nav-group-label">Reference</div><a href="#architecture">Architecture</a><a href="#template-grammar">Template grammar</a><a href="#execution-semantics">Execution semantics</a><a href="#model-state-machines">Model state machines</a></div>
 <div class="nav-group"><div class="nav-group-label">Templates</div><a href="#writing-a-template">Writing a template</a><a href="#generating-a-template">Generating a template</a></div>
@@ -557,8 +560,8 @@
   <div class="main-col">
 
     <div class="hero">
-      <h1 class="hero-title">fetchconfig &#8212; Generic Model &amp; Template Engine</h1>
-      <p class="lede">This document covers the template-driven <strong>generic model</strong> for fetchconfig: what it is and how to select it, the <code>record-session.pl</code> tool for capturing a device session, and the full engineering reference &#8212; architecture, template grammar, execution semantics, and how to write, test and generate templates. It is written both as a quick start and as the reference for a software engineer who will author templates or work on the engine itself.</p>
+      <h1 class="hero-title">fetchconfig -- Generic Model &amp; Template Engine</h1>
+      <p class="lede">This document covers the template-driven <strong>generic model</strong> for fetchconfig: what it is and how to select it, the <code>record-session.pl</code> tool for capturing a device session, and the full engineering reference -- architecture, template grammar, execution semantics, and how to write, test and generate templates. It is written both as a quick start and as the reference for a software engineer who will author templates or work on the engine itself.</p>
       
       
     </div>
@@ -566,11 +569,11 @@
     <div class="content">
 
 
-<section id="generic-model--overview">
+<section id="generic-model----overview">
 <div class="section-kicker">01</div>
-<h2>Generic model &#8212; overview</h2>
+<h2>Generic model -- overview</h2>
 <p>The &quot;generic&quot; model lets a device be backed up from a TEMPLATE file instead of a hand-written Perl model. The template describes the login/enable/show/logout interaction as a small state machine; the generic model interprets it. For a clean-CLI device (Cisco IOS and similar) a template is a short data file rather than ~200 lines of Perl, and a family of similar devices can share or clone one.</p>
-<p>Historically each device family in fetchconfig is a Perl module under <code>fetchconfig/model/</code> (about 150-300 lines) implementing a fixed interaction: log in, enter enable mode, disable the pager, send a show command, capture the output, log out. The models differ mostly in <em>data</em> &#8212; prompt strings, the show command, which lines are volatile &#8212; not in <em>logic</em>. The generic model factors that interaction out as data: a device is described by a template (<code>templates/&lt;name&gt;.tmpl</code>) and the model <code>fetchconfig::model::GenericTemplate</code> interprets it.</p>
+<p>Historically each device family in fetchconfig is a Perl module under <code>fetchconfig/model/</code> (about 150-300 lines) implementing a fixed interaction: log in, enter enable mode, disable the pager, send a show command, capture the output, log out. The models differ mostly in <em>data</em> -- prompt strings, the show command, which lines are volatile -- not in <em>logic</em>. The generic model factors that interaction out as data: a device is described by a template (<code>templates/&lt;name&gt;.tmpl</code>) and the model <code>fetchconfig::model::GenericTemplate</code> interprets it.</p>
 <div class="callout note"><div class="callout-title">Status</div><p>The template parser/validator is production-ready and unit tested (<code>t/40-template-parser.t</code>). The execution engine has been verified against a real Cisco IOS-XE over both telnet and SSH, and against an HP ProCurve menu/VT100 switch. Menu/VT100 devices are supported by the format (<code>strip_ansi</code>, interrupt screens, multi-expect branches) but each needs its own template and real-device testing. The engine is not a full terminal emulator and does not aim to replace every hand-written model; a device whose behaviour the state machine cannot express still needs Perl (see <a href="#limitations">Limitations</a>).</p></div>
 <p>The rest of this document is the session-capture tool, then the full reference: <a href="#selecting-the-generic-model">selecting the model</a>, the <a href="#template-grammar">template grammar</a>, <a href="#execution-semantics">execution semantics</a>, the per-model <a href="#model-state-machines">state machines</a>, and <a href="#writing-a-template">writing</a> / <a href="#generating-a-template">generating</a> templates.</p>
 </section>
@@ -587,15 +590,321 @@
 <div class="section-kicker">03</div>
 <h2>Session capture tool (record-session.pl)</h2>
 <p><code>tools/record-session.pl</code> is a standalone helper for capturing a telnet or SSH session with a network device as a byte-accurate log. Use it when writing a new fetchconfig model or template, and to gather fixtures for the test suite: it records exactly what a device sends and what you type, so you can see the prompts, escape sequences and command output a model has to handle.</p>
-<p>It connects the way a model does &#8212; <code>Net::Telnet</code> for telnet, <code>Net::OpenSSH</code> wrapped in <code>Net::Telnet</code> for SSH &#8212; then hands you a live interactive session and writes two files.</p>
+<p>It connects the way a model does -- <code>Net::Telnet</code> for telnet, <code>Net::OpenSSH</code> wrapped in <code>Net::Telnet</code> for SSH -- then hands you a live interactive session and writes two files.</p>
 <h3 id="output-files">Output files</h3>
-<ul><li><strong><code>&lt;base&gt;.hex</code></strong> &#8212; an offset + hex + ASCII dump of the EXACT bytes, both directions, in the PuTTY &quot;all session output&quot; style. This is the authoritative record you build a model from. Direction is marked <code>&lt;</code> (device -&gt; you) and <code>&gt;</code> (you -&gt; device).</li><li><strong><code>&lt;base&gt;.txt</code></strong> &#8212; a human-readable render. Device output is replayed through a small ANSI/VT100 screen emulator, so a menu-driven, cursor-addressed device (e.g. HP ProCurve) is shown as the SCREENS you saw &#8212; not as an unreadable stream of escape codes. A screen snapshot is written when the device clears the screen AND before each command you type, so every prompt state is captured (e.g. ProCurve privileged <code>#</code> -&gt; operator <code>&gt;</code> -&gt; logout <code>[y/n]?</code>). A line-oriented device (Cisco IOS) renders as a normal scrolling transcript. Typed input appears as <code>&gt; ...</code> lines.</li></ul>
+<ul><li><strong><code>&lt;base&gt;.hex</code></strong> -- an offset + hex + ASCII dump of the EXACT bytes, both directions, in the PuTTY &quot;all session output&quot; style. This is the authoritative record you build a model from. Direction is marked <code>&lt;</code> (device -&gt; you) and <code>&gt;</code> (you -&gt; device).</li><li><strong><code>&lt;base&gt;.txt</code></strong> -- a human-readable render. Device output is replayed through a small ANSI/VT100 screen emulator, so a menu-driven, cursor-addressed device (e.g. HP ProCurve) is shown as the SCREENS you saw -- not as an unreadable stream of escape codes. A screen snapshot is written when the device clears the screen AND before each command you type, so every prompt state is captured (e.g. ProCurve privileged <code>#</code> -&gt; operator <code>&gt;</code> -&gt; logout <code>[y/n]?</code>). A line-oriented device (Cisco IOS) renders as a normal scrolling transcript. Typed input appears as <code>&gt; ...</code> lines.</li></ul>
 <p>The <code>.hex</code> is the truth; the <code>.txt</code> is a readability aid, and its header says so.</p>
 <h3 id="usage">Usage</h3>
 <pre><code>record-session.pl -h HOST [-t ssh|telnet] [-u USER] [-p PASS]
                   [-o BASE] [-m SECRET]... [--no-auto-secrets]
                   [--timeout N]</code></pre>
-<ul><li><code>-h, --host HOST</code> &#8212; device hostname or IP (HOST:PORT allowed)</li><li><code>-t, --transport T</code> &#8212; ssh (default) or telnet</li><li><code>-u, --user USER</code> &#8212; SSH login username (SSH only; telnet logs in live at the device prompts)</li><li><code>-p, --password PASS</code> &#8212; SSH login password (SSH only; prompted, no echo, if <code>-p</code> is given with no value)</li><li><code>-o, --output BASE</code> &#8212; output basename -&gt; <code>BASE.txt</code> and <code>BASE.hex</code> (default: <code>session-&lt;host&gt;-&lt;timestamp&gt;</code>)</li><li><code>-m, --mask SECRET</code> &#8212; an exact string to mask, repeatable; matched literally so a value may contain commas or semicolons. Use for SNMP communities, the enable password, and any other known secret.</li><li><code>--no-auto-secrets</code> &#8212; do not apply the built-in output patterns</li><li><code>--timeout N</code> &#8212; per-read timeout in seconds (default 30)</li><li><code>--help</code> &#8212; show help</li><li><code>-V, --version</code> &#8212; print version and copyright, then exit</li></ul>
+<figure class="diagram railroad"><div class="diagram-svg"><svg class="railroad-diagram" height="240" viewBox="0 0 1207 240" width="1207" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g transform="translate(.5 .5)">
+<g class="start">
+<path d="M20 81v20m10 -20v20m-10 -10h20" />
+</g>
+<path d="M40 91h10" />
+<g class="terminal">
+<path d="M50 91h0" />
+<path d="M214.5 91h0" />
+<rect height="22" rx="10" ry="10" width="164.5" x="50" y="80" />
+<text x="132.25" y="95">record-session.pl</text>
+</g>
+<path d="M214.5 91h10" />
+<g class="choice">
+<path d="M224.5 91h0" />
+<path d="M1167 91h0" />
+<path d="M224.5 91a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<g class="terminal">
+<path d="M244.5 61h381.75" />
+<path d="M765.25 61h381.75" />
+<rect height="22" rx="10" ry="10" width="139" x="626.25" y="50" />
+<text x="695.75" y="65">-V | --version</text>
+</g>
+<path d="M1147 61a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<path d="M224.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+<g class="terminal">
+<path d="M244.5 31h415.75" />
+<path d="M731.25 31h415.75" />
+<rect height="22" rx="10" ry="10" width="71" x="660.25" y="20" />
+<text x="695.75" y="35">--help</text>
+</g>
+<path d="M1147 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<path d="M224.5 91h20" />
+<g class="sequence">
+<path d="M244.5 91h0" />
+<path d="M1147 91h0" />
+<g class="terminal">
+<path d="M244.5 91h0" />
+<path d="M281.5 91h0" />
+<rect height="22" rx="10" ry="10" width="37" x="244.5" y="80" />
+<text x="263" y="95">-h</text>
+</g>
+<path d="M281.5 91h10" />
+<path d="M291.5 91h10" />
+<g class="non-terminal">
+<path d="M301.5 91h0" />
+<path d="M355.5 91h0" />
+<rect height="22" width="54" x="301.5" y="80" />
+<text x="328.5" y="95">host</text>
+</g>
+<path d="M355.5 91h10" />
+<g class="choice">
+<path d="M365.5 91h0" />
+<path d="M630 91h0" />
+<path d="M365.5 91h20" />
+<g class="skip">
+<path d="M385.5 91h224.5" />
+</g>
+<path d="M610 91h20" />
+<path d="M365.5 91a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="one-or-more">
+<path d="M385.5 111h0" />
+<path d="M610 111h0" />
+<path d="M385.5 111h10" />
+<g class="choice">
+<path d="M395.5 111h0" />
+<path d="M600 111h0" />
+<path d="M395.5 111h20" />
+<g class="sequence">
+<path d="M415.5 111h26.75" />
+<path d="M553.25 111h26.75" />
+<g class="terminal">
+<path d="M442.25 111h0" />
+<path d="M479.25 111h0" />
+<rect height="22" rx="10" ry="10" width="37" x="442.25" y="100" />
+<text x="460.75" y="115">-o</text>
+</g>
+<path d="M479.25 111h10" />
+<path d="M489.25 111h10" />
+<g class="non-terminal">
+<path d="M499.25 111h0" />
+<path d="M553.25 111h0" />
+<rect height="22" width="54" x="499.25" y="100" />
+<text x="526.25" y="115">base</text>
+</g>
+</g>
+<path d="M580 111h20" />
+<path d="M395.5 111a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M415.5 141h18.25" />
+<path d="M561.75 141h18.25" />
+<g class="terminal">
+<path d="M433.75 141h0" />
+<path d="M470.75 141h0" />
+<rect height="22" rx="10" ry="10" width="37" x="433.75" y="130" />
+<text x="452.25" y="145">-m</text>
+</g>
+<path d="M470.75 141h10" />
+<path d="M480.75 141h10" />
+<g class="non-terminal">
+<path d="M490.75 141h0" />
+<path d="M561.75 141h0" />
+<rect height="22" width="71" x="490.75" y="130" />
+<text x="526.25" y="145">secret</text>
+</g>
+</g>
+<path d="M580 141a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<path d="M395.5 111a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M415.5 171h0" />
+<path d="M580 171h0" />
+<rect height="22" rx="10" ry="10" width="164.5" x="415.5" y="160" />
+<text x="497.75" y="175">--no-auto-secrets</text>
+</g>
+<path d="M580 171a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+<path d="M395.5 111a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M415.5 201h9.75" />
+<path d="M570.25 201h9.75" />
+<g class="terminal">
+<path d="M425.25 201h0" />
+<path d="M521.75 201h0" />
+<rect height="22" rx="10" ry="10" width="96.5" x="425.25" y="190" />
+<text x="473.5" y="205">--timeout</text>
+</g>
+<path d="M521.75 201h10" />
+<path d="M531.75 201h10" />
+<g class="non-terminal">
+<path d="M541.75 201h0" />
+<path d="M570.25 201h0" />
+<rect height="22" width="28.5" x="541.75" y="190" />
+<text x="556" y="205">N</text>
+</g>
+</g>
+<path d="M580 201a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10" />
+</g>
+<path d="M600 111h10" />
+<path d="M395.5 111a10 10 0 0 0 -10 10v89a10 10 0 0 0 10 10" />
+<g class="skip">
+<path d="M395.5 220h204.5" />
+</g>
+<path d="M600 220a10 10 0 0 0 10 -10v-89a10 10 0 0 0 -10 -10" />
+</g>
+<path d="M610 111a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M630 91h0" />
+<path d="M1147 91h0" />
+<path d="M630 91h20" />
+<g class="sequence">
+<path d="M650 91h0" />
+<path d="M1127 91h0" />
+<g class="choice">
+<path d="M650 91h0" />
+<path d="M761 91h0" />
+<path d="M650 91h20" />
+<g class="skip">
+<path d="M670 91h71" />
+</g>
+<path d="M741 91h20" />
+<path d="M650 91a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M670 111h0" />
+<path d="M741 111h0" />
+<rect height="22" rx="10" ry="10" width="71" x="670" y="100" />
+<text x="705.5" y="115">-t ssh</text>
+</g>
+<path d="M741 111a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M761 91h0" />
+<path d="M912 91h0" />
+<path d="M761 91h20" />
+<g class="skip">
+<path d="M781 91h111" />
+</g>
+<path d="M892 91h20" />
+<path d="M761 91a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M781 111h0" />
+<path d="M892 111h0" />
+<g class="terminal">
+<path d="M781 111h0" />
+<path d="M818 111h0" />
+<rect height="22" rx="10" ry="10" width="37" x="781" y="100" />
+<text x="799.5" y="115">-u</text>
+</g>
+<path d="M818 111h10" />
+<path d="M828 111h10" />
+<g class="non-terminal">
+<path d="M838 111h0" />
+<path d="M892 111h0" />
+<rect height="22" width="54" x="838" y="100" />
+<text x="865" y="115">user</text>
+</g>
+</g>
+<path d="M892 111a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M912 91h0" />
+<path d="M1127 91h0" />
+<path d="M912 91h20" />
+<g class="skip">
+<path d="M932 91h175" />
+</g>
+<path d="M1107 91h20" />
+<path d="M912 91a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M932 111h0" />
+<path d="M1107 111h0" />
+<g class="terminal">
+<path d="M932 111h0" />
+<path d="M969 111h0" />
+<rect height="22" rx="10" ry="10" width="37" x="932" y="100" />
+<text x="950.5" y="115">-p</text>
+</g>
+<path d="M969 111h10" />
+<g class="choice">
+<path d="M979 111h0" />
+<path d="M1107 111h0" />
+<path d="M979 111h20" />
+<g class="skip">
+<path d="M999 111h88" />
+</g>
+<path d="M1087 111h20" />
+<path d="M979 111a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M999 131h0" />
+<path d="M1087 131h0" />
+<rect height="22" width="88" x="999" y="120" />
+<text x="1043" y="135">password</text>
+</g>
+<path d="M1087 131a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+</g>
+<path d="M1107 111a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+</g>
+<path d="M1127 91h20" />
+<path d="M630 91a10 10 0 0 1 10 10v50a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M650 161h190.25" />
+<path d="M936.75 161h190.25" />
+<rect height="22" rx="10" ry="10" width="96.5" x="840.25" y="150" />
+<text x="888.5" y="165">-t telnet</text>
+</g>
+<path d="M1127 161a10 10 0 0 0 10 -10v-50a10 10 0 0 1 10 -10" />
+</g>
+</g>
+<path d="M1147 91h20" />
+</g>
+<path class="end" d="M 1167 91 h 20 m -10 -10 v 20 m 10 -20 v 20" />
+</g>
+<style>/* <![CDATA[ */
+svg.railroad-diagram {
+	background-color: hsl(30,20%,95%);
+}
+svg.railroad-diagram path {
+	stroke-width: 3;
+	stroke: black;
+	fill: rgba(0,0,0,0);
+}
+svg.railroad-diagram text {
+	font: bold 14px monospace;
+	text-anchor: middle;
+	white-space: pre;
+}
+svg.railroad-diagram text.diagram-text {
+	font-size: 12px;
+}
+svg.railroad-diagram text.diagram-arrow {
+	font-size: 16px;
+}
+svg.railroad-diagram text.label {
+	text-anchor: start;
+}
+svg.railroad-diagram text.comment {
+	font: italic 12px monospace;
+}
+svg.railroad-diagram g.non-terminal text {
+	/*font-style: italic;*/
+}
+svg.railroad-diagram rect {
+	stroke-width: 3;
+	stroke: black;
+	fill: hsl(120,100%,90%);
+}
+svg.railroad-diagram rect.group-box {
+	stroke: gray;
+	stroke-dasharray: 10 5;
+	fill: none;
+}
+svg.railroad-diagram path.diagram-text {
+	stroke-width: 3;
+	stroke: black;
+	fill: white;
+	cursor: help;
+}
+svg.railroad-diagram g.diagram-text:hover path.diagram-text {
+	fill: #eee;
+}
+
+/* ]]> */
+</style>
+</svg>
+</div><figcaption><code>-h HOST</code> is required. The transport fork shows that <code>-u</code> / <code>-p</code> apply to ssh only; <code>-p</code> prompts when its value is omitted.</figcaption></figure>
+<ul><li><code>-h, --host HOST</code> -- device hostname or IP (HOST:PORT allowed)</li><li><code>-t, --transport T</code> -- ssh (default) or telnet</li><li><code>-u, --user USER</code> -- SSH login username (SSH only; telnet logs in live at the device prompts)</li><li><code>-p, --password PASS</code> -- SSH login password (SSH only; prompted, no echo, if <code>-p</code> is given with no value)</li><li><code>-o, --output BASE</code> -- output basename -&gt; <code>BASE.txt</code> and <code>BASE.hex</code> (default: <code>session-&lt;host&gt;-&lt;timestamp&gt;</code>)</li><li><code>-m, --mask SECRET</code> -- an exact string to mask, repeatable; matched literally so a value may contain commas or semicolons. Use for SNMP communities, the enable password, and any other known secret.</li><li><code>--no-auto-secrets</code> -- do not apply the built-in output patterns</li><li><code>--timeout N</code> -- per-read timeout in seconds (default 30)</li><li><code>--help</code> -- show help</li><li><code>-V, --version</code> -- print version and copyright, then exit</li></ul>
 <p>End the session with the device&#x27;s own <code>exit</code>/<code>logout</code> or with <code>Ctrl-]</code> (as in <code>telnet(1)</code>). Enter the enable password at the device&#x27;s own prompt during the session.</p>
 <p>Examples:</p>
 <pre><code><span class="c"># SSH, credentials on the command line, mask two known secrets:</span>
@@ -607,11 +916,11 @@ record-session.pl -h sw1.example.com -t telnet -o sw1-telnet</code></pre>
 <h3 id="masking">Masking</h3>
 <p>All masking is SAME-LENGTH: a secret of N bytes becomes N mask characters, so byte offsets and line lengths are preserved and the <code>.hex</code> stays a faithful fixture.</p>
 <p>Masked automatically:</p>
-<ul><li>the SSH <code>-u</code>/<code>-p</code> values (the tool knows them);</li><li>every <code>-m</code> string, on an exact byte match in either direction;</li><li>a best-effort set of patterns for secrets the DEVICE prints (Cisco &quot;password 7 ...&quot;, &quot;secret 5 ...&quot;, &quot;snmp-server community X&quot;, keys);</li><li>the input typed after a &quot;Password:&quot;-style prompt. Because a telnet login/enable password is typed live and often echoed by the device, the tool watches for a prompt ending in <code>Password:</code> / <code>password#</code> / <code>Password&gt;</code> etc. and masks everything &#8212; input and echo &#8212; until you press Enter.</li></ul>
+<ul><li>the SSH <code>-u</code>/<code>-p</code> values (the tool knows them);</li><li>every <code>-m</code> string, on an exact byte match in either direction;</li><li>a best-effort set of patterns for secrets the DEVICE prints (Cisco &quot;password 7 ...&quot;, &quot;secret 5 ...&quot;, &quot;snmp-server community X&quot;, keys);</li><li>the input typed after a &quot;Password:&quot;-style prompt. Because a telnet login/enable password is typed live and often echoed by the device, the tool watches for a prompt ending in <code>Password:</code> / <code>password#</code> / <code>Password&gt;</code> etc. and masks everything -- input and echo -- until you press Enter.</li></ul>
 <p>Masking is finalized at the END of the session on COMPLETE lines, so a secret, a <code>-m</code> token or a typed password split across two network reads is still masked as a whole; because every mask is same-length, the <code>.hex</code> keeps the original per-read framing.</p>
 <p>Masking of what the DEVICE prints, and the password-prompt heuristic, are BEST EFFORT and can miss things (an unusual prompt, a hash format not in the pattern set). ALWAYS review both files before sharing them or committing them as fixtures. The tool prints this reminder when it finishes.</p>
 <h3 id="notes">Notes</h3>
-<ul><li>Over SSH the pty is sized to your local terminal (from <code>stty size</code>, else 80x40) so a full-screen device draws within your terminal during the live session instead of overflowing it. A 40-row device such as the ProCurve 8212zl then renders live the way PuTTY shows it.</li><li>Over telnet the tool answers the device&#x27;s option negotiation (accepts the device&#x27;s ECHO and SGA, offers TTYPE and NAWS) so the session behaves like a real client. The raw IAC (<code>0xff</code>) bytes are still recorded in the <code>.hex</code> so <code>generate_template.pl</code> can detect a telnet capture, but they are kept out of the live view and the <code>.txt</code> render.</li><li>Perl module requirements. Everything the tool uses is part of the Perl core (<code>Getopt::Long</code>, <code>IO::Handle</code>, <code>POSIX</code>, <code>IO::Select</code>) EXCEPT the transport modules, which come from CPAN:</li><li><code>Net::Telnet</code> &#8212; required for BOTH transports (telnet directly, and SSH is wrapped in <code>Net::Telnet</code>). Always needed.</li><li><code>Net::OpenSSH</code> &#8212; required for <code>-t ssh</code> only; also needs the <code>ssh</code> client binary in PATH.</li><li><code>IO::Pty</code> &#8212; pulled in by <code>Net::OpenSSH</code> (pseudo-terminal); needed for <code>-t ssh</code>.</li></ul>
+<ul><li>Over SSH the pty is sized to your local terminal (from <code>stty size</code>, else 80x40) so a full-screen device draws within your terminal during the live session instead of overflowing it. A 40-row device such as the ProCurve 8212zl then renders live the way PuTTY shows it.</li><li>Over telnet the tool answers the device&#x27;s option negotiation (accepts the device&#x27;s ECHO and SGA, offers TTYPE and NAWS) so the session behaves like a real client. The raw IAC (<code>0xff</code>) bytes are still recorded in the <code>.hex</code> so <code>generate_template.pl</code> can detect a telnet capture, but they are kept out of the live view and the <code>.txt</code> render.</li><li>Perl module requirements. Everything the tool uses is part of the Perl core (<code>Getopt::Long</code>, <code>IO::Handle</code>, <code>POSIX</code>, <code>IO::Select</code>) EXCEPT the transport modules, which come from CPAN:</li><li><code>Net::Telnet</code> -- required for BOTH transports (telnet directly, and SSH is wrapped in <code>Net::Telnet</code>). Always needed.</li><li><code>Net::OpenSSH</code> -- required for <code>-t ssh</code> only; also needs the <code>ssh</code> client binary in PATH.</li><li><code>IO::Pty</code> -- pulled in by <code>Net::OpenSSH</code> (pseudo-terminal); needed for <code>-t ssh</code>.</li></ul>
 <p>  Install, e.g.: <code>cpan install Net::Telnet Net::OpenSSH</code> (<code>IO::Pty</code> comes in as a   <code>Net::OpenSSH</code> prerequisite). A telnet-only user needs only <code>Net::Telnet</code>. None   of these is core in any Perl release, including 5.40; see the top-level   DEPENDENCIES file.</p>
 <ul><li>The live terminal shows the device&#x27;s raw output (so you can navigate menus); the readable, emulated view is in the <code>.txt</code>.</li></ul>
 </section>
@@ -619,7 +928,7 @@ record-session.pl -h sw1.example.com -t telnet -o sw1-telnet</code></pre>
 <div class="section-kicker">04</div>
 <h2>Architecture</h2>
 <p>Three pieces:</p>
-<ul><li><strong><code>GenericTemplateParser</code></strong> &#8212; pure function: parse template text into a structure, validate it, return <code>{ directives, states, interrupts, ignores, errors }</code>. No I/O, no device. Fully unit-tested (<code>t/40-template-parser.t</code>).</li><li><strong><code>GenericTemplate</code></strong> (the engine) &#8212; a <code>fetchconfig::model::Abstract</code> subclass registered as the model <code>generic</code>. It loads the template for a device, opens the transport (reusing <code>Abstract::ssh_open</code> for SSH), runs the state machine, captures the config, trims it, and hands it to <code>Abstract::dump_config</code>. The fetch pipeline (compare, discard-if-unchanged, expire, record) is inherited unchanged.</li><li><strong><code>tools/generate_template.pl</code></strong> &#8212; scaffolds a template <em>draft</em> from a session captured with <code>tools/record-session.pl</code> (see <a href="#generating-a-template">Generating a template</a>).</li></ul>
+<ul><li><strong><code>GenericTemplateParser</code></strong> -- pure function: parse template text into a structure, validate it, return <code>{ directives, states, interrupts, ignores, errors }</code>. No I/O, no device. Fully unit-tested (<code>t/40-template-parser.t</code>).</li><li><strong><code>GenericTemplate</code></strong> (the engine) -- a <code>fetchconfig::model::Abstract</code> subclass registered as the model <code>generic</code>. It loads the template for a device, opens the transport (reusing <code>Abstract::ssh_open</code> for SSH), runs the state machine, captures the config, trims it, and hands it to <code>Abstract::dump_config</code>. The fetch pipeline (compare, discard-if-unchanged, expire, record) is inherited unchanged.</li><li><strong><code>tools/generate_template.pl</code></strong> -- scaffolds a template <em>draft</em> from a session captured with <code>tools/record-session.pl</code> (see <a href="#generating-a-template">Generating a template</a>).</li></ul>
 <p>The engine reuses the shared machinery in <code>Abstract</code>: <code>ssh_open</code>, <code>wait_for_command_prompt</code>, <code>stripansi</code>, <code>regexp_quote_keep_bytes</code>, <code>print_secret</code>, <code>dump_config</code>, <code>config_equal_ignoring_lines</code>. It adds only the template interpreter.</p>
 </section>
 <section id="template-grammar">
@@ -630,12 +939,12 @@ record-session.pl -h sw1.example.com -t telnet -o sw1-telnet</code></pre>
 <h3 id="directives-top-of-file">Directives (top of file)</h3>
 <p>A template may also carry a syntax-style hint for config viewers:</p>
 <p>    # syntax_style: cisco-ios</p>
-<p>This is a plain <code>#</code> comment &#8212; the parser and the backup path ignore it completely (optional, cannot affect a backup). It names the syntax of the config the template produces, so a viewer such as fetchconfig-web can pick a highlighter for a <code>generic</code>-model backup (whose model name says nothing about the output syntax &#8212; Cisco-like, JSON, XML, INI, plain text). Put it in the template&#x27;s header comment block. The value is a free-text token <code>[A-Za-z0-9_-]+</code>. fetchconfig-web currently recognises <code>cisco-ios</code>, <code>procurve</code>, <code>comware</code>, <code>zyxel</code>, <code>aruba-cx</code>, <code>nexus</code>, <code>mediant</code>, <code>template</code>, <code>json</code>, <code>xml</code> and <code>generic</code>; the set is open, and any other or absent value falls back to plain text. Read it via:</p>
+<p>This is a plain <code>#</code> comment -- the parser and the backup path ignore it completely (optional, cannot affect a backup). It names the syntax of the config the template produces, so a viewer such as fetchconfig-web can pick a highlighter for a <code>generic</code>-model backup (whose model name says nothing about the output syntax --  Cisco-like, JSON, XML, INI, plain text). Put it in the template&#x27;s header comment block. The value is a free-text token <code>[A-Za-z0-9_-]+</code>. fetchconfig-web currently recognizes <code>cisco-ios</code>, <code>procurve</code>, <code>comware</code>, <code>zyxel</code>, <code>aruba-cx</code>, <code>nexus</code>, <code>mediant</code>, <code>template</code>, <code>json</code>, <code>xml</code> and <code>generic</code>; the set is open, and any other or absent value falls back to plain text. Read it via:</p>
 <p>    fetchconfig.pl --template-syntax /path/to/template.tmpl</p>
 <p>which prints the value to stdout (exit 0), nothing if undeclared (exit 1), or an error to stderr if unreadable (exit 2).</p>
 <p>All optional; defaults in parentheses.</p>
 <div class="table-wrap"><table><thead><tr><th>Directive</th><th>Meaning</th></tr></thead><tbody><tr><td><code>transport ssh telnet</code></td><td>allowed transports, in preference order</td></tr><tr><td><code>banner_timeout N</code></td><td>seconds to wait for the first prompt (30)</td></tr><tr><td><code>fetch_timeout N</code></td><td>seconds to wait for the show output (base <code>timeout</code>)</td></tr><tr><td><code>fetch_delay N</code></td><td>seconds to pause after connect (0)</td></tr><tr><td><code>max_visits N</code></td><td>global cap on self-loops (8)</td></tr><tr><td><code>strip_ansi yes|no</code></td><td>strip VT100/ANSI escapes from device output (no)</td></tr><tr><td><code>prompt_head &#x27;REGEX&#x27;</code></td><td>matched before the learned hostname (empty)</td></tr><tr><td><code>prompt_tail &#x27;REGEX&#x27;</code></td><td>matched after it (<code>#</code>)</td></tr><tr><td><code>ssh_extra_opts &#x27;STRING&#x27;</code></td><td>extra ssh client options (legacy crypto)</td></tr><tr><td><code>prompt_settle_ms N</code></td><td>drain the channel to idle N ms before matching the prompt (0 = off; for SSH CLIs whose banner races the prompt)</td></tr><tr><td><code>type_delay_ms N</code></td><td>type each send char-by-char, N ms apart (0 = off; for devices that drop fast/pasted input)</td></tr><tr><td><code>show_cmd &#x27;CMD&#x27;</code></td><td>config command for <code>send show_cmd</code>; device option <code>show_cmd</code> overrides it (<code>wrterm</code> -&gt; <code>write term</code>)</td></tr></tbody></table></div>
-<p><code>prompt_settle_ms</code> and <code>type_delay_ms</code> (added in 9.74) are also accepted as device-table options &#8212; the device line overrides the template. Both default to 0 (off), so a template that does not set them behaves exactly as before. They reproduce, in the generic engine, the SSH per-step settle and char-by-char typing that the hand-written SSH models (Aruba-CX, Nexus, PLANET) provide.</p>
+<p><code>prompt_settle_ms</code> and <code>type_delay_ms</code> (added in 9.74) are also accepted as device-table options -- the device line overrides the template. Both default to 0 (off), so a template that does not set them behaves exactly as before. They reproduce, in the generic engine, the SSH per-step settle and char-by-char typing that the hand-written SSH models (Aruba-CX, Nexus, PLANET) provide.</p>
 <p><em>History:</em> the no-op <code>prompt_settle</code> directive was removed in 9.72; the <code>prompt_settle_ms</code> directive above is the real, implemented control and is distinct from it.</p>
 <h3 id="trimming-the-saved-config">Trimming the saved config</h3>
 <p>The capture is the text between the show-command send and the next prompt; it begins with the device echoing the command and any preamble (&quot;Building configuration...&quot;, &quot;Running configuration:&quot;). Trim it with one of:</p>
@@ -645,7 +954,7 @@ record-session.pl -h sw1.example.com -t telnet -o sw1-telnet</code></pre>
 <pre><code>capture_from  /^!/</code></pre>
 <h3 id="global-lists">Global lists</h3>
 <p>Checked/applied regardless of state:</p>
-<ul><li><code>interrupt /REGEX/ -&gt; ACTION</code> &#8212; a screen that may appear at any prompt wait (a menu, &quot;Press any key&quot;, a &quot;[y/n]?&quot; confirmation). Handled by <code>wait_for_command_prompt</code>.</li><li><code>ignore /REGEX/</code> &#8212; a line the device rewrites on its own every read (a timestamp). It is removed from <strong>both</strong> files before a <code>changes_only</code> comparison, so it does not cause a spurious backup. Do <strong>not</strong> ignore a line that reflects a real change (e.g. a firmware-version header that changes only on upgrade).</li><li><code>canon /PATTERN/REPLACEMENT/</code> &#8212; like <code>ignore</code>, but rewrites only PART of a line (<code>s/PATTERN/REPLACEMENT/g</code> on both files before the <code>changes_only</code> comparison) instead of dropping the whole line. Use it where a device re-serialises part of a line on every read but the rest still carries real signal &#8212; e.g. a re-salted hash whose stable prefix must still be compared, so a plain <code>ignore</code> would also hide a genuine change. REPLACEMENT is <strong>literal</strong> (no <code>$1</code> &#8212; use a look-behind/-ahead in PATTERN); rules accumulate and run before <code>ignore</code>; the saved file is never modified. Example (Hirschmann <code>:v1:</code> password, keeping the password-derived 18-hex prefix, collapsing the salt): <code>canon /(?&lt;=:v1:[0-9a-fA-F]{18})[0-9a-fA-F]+(?=:)/&lt;v1-salt&gt;/</code></li></ul>
+<ul><li><code>interrupt /REGEX/ -&gt; ACTION</code> -- a screen that may appear at any prompt wait (a menu, &quot;Press any key&quot;, a &quot;[y/n]?&quot; confirmation). Handled by <code>wait_for_command_prompt</code>.</li><li><code>ignore /REGEX/</code> -- a line the device rewrites on its own every read (a timestamp). It is removed from <strong>both</strong> files before a <code>changes_only</code> comparison, so it does not cause a spurious backup. Do <strong>not</strong> ignore a line that reflects a real change (e.g. a firmware-version header that changes only on upgrade).</li><li><code>canon /PATTERN/REPLACEMENT/</code> -- like <code>ignore</code>, but rewrites only PART of a line (<code>s/PATTERN/REPLACEMENT/g</code> on both files before the <code>changes_only</code> comparison) instead of dropping the whole line. Use it where a device re-serialises part of a line on every read but the rest still carries real signal -- e.g. a re-salted hash whose stable prefix must still be compared, so a plain <code>ignore</code> would also hide a genuine change. REPLACEMENT is <strong>literal</strong> (no <code>$1</code> -- use a look-behind/-ahead in PATTERN); rules accumulate and run before <code>ignore</code>; the saved file is never modified. Example (Hirschmann <code>:v1:</code> password, keeping the password-derived 18-hex prefix, collapsing the salt): <code>canon /(?&lt;=:v1:[0-9a-fA-F]{18})[0-9a-fA-F]+(?=:)/&lt;v1-salt&gt;/</code></li></ul>
 <h3 id="states">States</h3>
 <p>The engine starts at the reserved entry state for the chosen transport:</p>
 <ul><li><code>state state_login_ssh</code> / <code>state state_password_ssh</code></li><li><code>state state_login_telnet</code> / <code>state state_password_telnet</code></li></ul>
@@ -660,9 +969,9 @@ send_match
 nop
 capture_start
 capture_stop</code></pre>
-<ul><li><code>expect PATTERN</code> waits for <code>PATTERN</code> (a <code>/regex/</code> or the bareword <code>prompt</code>) then performs <code>ACTION</code>. <strong>Multiple <code>expect</code>s in one state are tried in order, first match wins</strong> &#8212; order the most specific first.</li><li><code>PATTERN = prompt</code> is the learned prompt: <code>prompt_head</code> + the byte-quoted hostname + <code>prompt_tail</code>, tolerating trailing VT100 escapes. The hostname is learned the first time a <code>prompt</code> expect matches, using a generic <code>(\S+)</code> capture.</li><li>A <strong>standalone <code>send</code></strong> (no preceding <code>expect</code>) sends immediately without waiting for a prompt &#8212; used after capture to send <code>exit</code> (the device is already at the prompt).</li><li><code>send_secret</code> sends a password, masked in the debug log (<code>print_secret</code>); under <code>type_delay_ms</code> it is typed char-by-char and still kept out of the log.</li><li><code>send show_cmd</code> sends the config command resolved from the <code>show_cmd</code> directive or the <code>show_cmd</code> device option (with the <code>wrterm</code> -&gt; <code>write term</code> alias), so one template serves devices that need a different show command.</li><li><code>send_nolf</code> sends without a trailing newline (a pager space, a menu key).</li><li><code>send_match</code> sends the captured group <code>$1</code> from the state&#x27;s matching <code>expect</code> regex, as a keystroke &#8212; e.g. pick a menu item by its shown number: <code>expect /(\d+)\. Command Line \(CLI\)/ -&gt; send_match</code>. This survives a menu that renumbers its items.</li><li><code>capture_start</code> / <code>capture_stop</code> bracket the config: the saved config is the text captured between the show-command send and the closing prompt.</li></ul>
+<ul><li><code>expect PATTERN</code> waits for <code>PATTERN</code> (a <code>/regex/</code> or the bareword <code>prompt</code>) then performs <code>ACTION</code>. <strong>Multiple <code>expect</code>s in one state are tried in order, first match wins</strong> -- order the most specific first.</li><li><code>PATTERN = prompt</code> is the learned prompt: <code>prompt_head</code> + the byte-quoted hostname + <code>prompt_tail</code>, tolerating trailing VT100 escapes. The hostname is learned the first time a <code>prompt</code> expect matches, using a generic <code>(\S+)</code> capture.</li><li>A <strong>standalone <code>send</code></strong> (no preceding <code>expect</code>) sends immediately without waiting for a prompt -- used after capture to send <code>exit</code> (the device is already at the prompt).</li><li><code>send_secret</code> sends a password, masked in the debug log (<code>print_secret</code>); under <code>type_delay_ms</code> it is typed char-by-char and still kept out of the log.</li><li><code>send show_cmd</code> sends the config command resolved from the <code>show_cmd</code> directive or the <code>show_cmd</code> device option (with the <code>wrterm</code> -&gt; <code>write term</code> alias), so one template serves devices that need a different show command.</li><li><code>send_nolf</code> sends without a trailing newline (a pager space, a menu key).</li><li><code>send_match</code> sends the captured group <code>$1</code> from the state&#x27;s matching <code>expect</code> regex, as a keystroke -- e.g. pick a menu item by its shown number: <code>expect /(\d+)\. Command Line \(CLI\)/ -&gt; send_match</code>. This survives a menu that renumbers its items.</li><li><code>capture_start</code> / <code>capture_stop</code> bracket the config: the saved config is the text captured between the show-command send and the closing prompt.</li></ul>
 <p>A transition is <code>-&gt; goto STATE</code>, <code>-&gt; done</code>, or <code>-&gt; stay</code> (re-enter the same state). A plain <code>expect</code> with no arrow defaults to <code>stay</code>. A state that can re-enter itself must be bounded by <code>max_visits</code>.</p>
-<p>A <code>-&gt; stay</code> loop repeats a state until something changes &#8212; typically draining a pager on a device that cannot disable it (the shipped templates disable the pager with <code>term len 0</code> / <code>no page</code>, so they do not need it):</p>
+<p>A <code>-&gt; stay</code> loop repeats a state until something changes -- typically draining a pager on a device that cannot disable it (the shipped templates disable the pager with <code>term len 0</code> / <code>no page</code>, so they do not need it):</p>
 <pre><code>state drain_pager
     expect /--More--/  -&gt; send_nolf <span class="s">" "</span>  -&gt; stay   # space per page, repeat
     expect prompt      -&gt; nop             -&gt; goto show</code></pre>
@@ -671,11 +980,86 @@ capture_stop</code></pre>
 <h3 id="validation">Validation</h3>
 <p>The parser rejects a template that could hang or misbehave, at load time:</p>
 <ul><li>an unbounded self-loop (a state that can <code>goto</code> itself with no <code>max_visits</code>)</li><li>a <code>goto</code> to an unknown state</li><li>a missing or duplicated <code>capture_start</code> / <code>capture_stop</code></li><li>an unreachable state (from any transport entry state)</li><li>no transport entry state</li><li>a bad <code>transport</code> value</li></ul>
+<h3 id="grammar-ebnf">Grammar (EBNF)</h3>
+<p>A formal summary of the syntax the parser accepts (<code>[]</code> optional, <code>{}</code> repetition, <code>|</code> alternation). The grammar is line-oriented: the real unit is one physical line, split on <code>\n</code>, trimmed of surrounding whitespace, with blank lines ignored. A <code>state_line</code> attaches to the most recently declared <code>state</code>.</p>
+<span class="file-label">ebnf</span>
+<pre><code>(* fetchconfig generic-model template grammar *)
+
+template       = { line } ;
+line           = global | state_header | state_line | comment_blank ;
+
+(* Comments: <span class="s">"#"</span> to end of line, EXCEPT inside /regex/, <span class="s">"..."</span> or '...'. *)
+comment_blank  = [ ws ] , [ <span class="s">"#"</span> , { any } ] ;
+
+(* ---- globals (matched anywhere; by convention at the top) ------------- *)
+global         = transport | interrupt | ignore | canon | capture_from | scalar ;
+
+transport      = <span class="s">"transport"</span> , ws , tkind , { ws , tkind } ;
+tkind          = <span class="s">"ssh"</span> | <span class="s">"telnet"</span> ;
+interrupt      = <span class="s">"interrupt"</span> , ws , regex , arrow , action ;   (* global, every state *)
+ignore         = <span class="s">"ignore"</span>    , ws , regex ;                    (* drop whole line in compare *)
+canon          = <span class="s">"canon"</span> , ws , <span class="s">"/"</span> , pat , <span class="s">"/"</span> , rep , <span class="s">"/"</span> ;  (* pat,rep: no unescaped <span class="s">"/"</span>; rep literal *)
+capture_from   = <span class="s">"capture_from"</span> , ws , regex ;
+scalar         = scalar_key , ws , value ;
+scalar_key     = <span class="s">"banner_timeout"</span> | <span class="s">"fetch_timeout"</span> | <span class="s">"fetch_delay"</span> | <span class="s">"max_visits"</span>
+               | <span class="s">"strip_ansi"</span> | <span class="s">"prompt_head"</span> | <span class="s">"prompt_tail"</span> | <span class="s">"ssh_extra_opts"</span>
+               | <span class="s">"skip_first"</span> | <span class="s">"prompt_settle_ms"</span> | <span class="s">"type_delay_ms"</span> | <span class="s">"show_cmd"</span> ;
+value          = dqstring | sqstring | bareword_to_eol ;       (* surrounding quotes stripped *)
+
+(* ---- states ---------------------------------------------------------- *)
+state_header   = <span class="s">"state"</span> , ws , state_name , [ ws , <span class="s">"max_visits"</span> , ws , integer ] ;
+state_line     = <span class="s">"capture_start"</span> | <span class="s">"capture_stop"</span> | expect | send_now ;
+
+expect         = <span class="s">"expect"</span> , ws , matcher , arrow , action , [ arrow , expect_next ] ;
+matcher        = <span class="s">"prompt"</span> | regex ;                            (* <span class="s">"prompt"</span> = learned prompt *)
+expect_next    = <span class="s">"goto"</span> , ws , state_name | <span class="s">"done"</span> | <span class="s">"stay"</span> ;  (* default: stay *)
+
+send_now       = ( <span class="s">"nop"</span> | send_verb , ws , send_arg ) , [ arrow , send_next ] ;
+send_next      = <span class="s">"goto"</span> , ws , state_name | <span class="s">"done"</span> ;           (* default: done *)
+
+(* ---- actions (right side of an expect / interrupt arrow) -------------- *)
+action         = <span class="s">"nop"</span> | <span class="s">"capture_start"</span> | <span class="s">"capture_stop"</span> | <span class="s">"send_match"</span>
+               | send_verb , ws , send_arg ;
+send_verb      = <span class="s">"send"</span> | <span class="s">"send_nolf"</span> | <span class="s">"send_secret"</span> ;
+send_arg       = dqstring | opt_name ;
+opt_name       = <span class="s">"user"</span> | <span class="s">"pass"</span> | <span class="s">"enable"</span> | <span class="s">"show_cmd"</span> ;
+
+(* ---- terminals ------------------------------------------------------- *)
+arrow          = [ ws ] , <span class="s">"-&gt;"</span> , [ ws ] ;
+regex          = <span class="s">"/"</span> , { <span class="s">"\\"</span> , any | not_slash } , <span class="s">"/"</span> ;
+dqstring       = '<span class="s">"' , { any } , '"</span>' ;
+sqstring       = <span class="s">"'"</span> , { any } , <span class="s">"'"</span> ;
+state_name     = non-ws , { non-ws } ;
+integer        = digit , { digit } ;
+ws             = ( <span class="s">" "</span> | <span class="s">"\t"</span> ) , { <span class="s">" "</span> | <span class="s">"\t"</span> } ;</code></pre>
+<p>The same productions as railroad (syntax) diagrams:</p>
+<figure class="diagram"><pre class="mermaid">railroad-ebnf-beta
+    template = { line } ;
+    line = global | state_header | state_line | comment ;
+    global = transport | interrupt | ignore | canon | capture_from | scalar ;
+    state_header = &quot;state&quot; , name , [ &quot;max_visits&quot; , integer ] ;
+    state_line = &quot;capture_start&quot; | &quot;capture_stop&quot; | expect | send_now ;
+    expect = &quot;expect&quot; , matcher , &quot;-&gt;&quot; , action , [ &quot;-&gt;&quot; , next ] ;
+    send_now = ( &quot;nop&quot; | send_verb , send_arg ) , [ &quot;-&gt;&quot; , next ] ;
+    matcher = &quot;prompt&quot; | regex ;
+    action = &quot;nop&quot; | &quot;capture_start&quot; | &quot;capture_stop&quot; | &quot;send_match&quot; | send_verb , send_arg ;
+    send_verb = &quot;send&quot; | &quot;send_nolf&quot; | &quot;send_secret&quot; ;
+    send_arg = string | &quot;user&quot; | &quot;pass&quot; | &quot;enable&quot; | &quot;show_cmd&quot; ;
+    next = &quot;goto&quot; , name | &quot;done&quot; | &quot;stay&quot; ;</pre><div class="diagram-svg"><svg id="my-svg" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="railroad-diagram" style="max-width: 538.773px; background-color: transparent;" viewBox="0 0 538.7734375 2013" role="graphics-document document" aria-roledescription="railroadEbnf"><style>#my-svg{font-family:IBM Plex Sans,ui-sans-serif,sans-serif;font-size:14px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#my-svg .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#my-svg .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#my-svg .error-icon{fill:#552222;}#my-svg .error-text{fill:#552222;stroke:#552222;}#my-svg .edge-thickness-normal{stroke-width:1px;}#my-svg .edge-thickness-thick{stroke-width:3.5px;}#my-svg .edge-pattern-solid{stroke-dasharray:0;}#my-svg .edge-thickness-invisible{stroke-width:0;fill:none;}#my-svg .edge-pattern-dashed{stroke-dasharray:3;}#my-svg .edge-pattern-dotted{stroke-dasharray:2;}#my-svg .marker{fill:#666;stroke:#666;}#my-svg .marker.cross{stroke:#666;}#my-svg svg{font-family:IBM Plex Sans,ui-sans-serif,sans-serif;font-size:14px;}#my-svg p{margin:0;}#my-svg .railroad-diagram{font-family:IBM Plex Sans,ui-sans-serif,sans-serif;font-size:14px;}#my-svg .railroad-terminal rect{fill:hsl(0, 0%, 98.9215686275%);stroke:hsl(0, 0%, 88.9215686275%);stroke-width:2px;}#my-svg .railroad-terminal text{fill:rgb(2.7499999999, 2.7499999999, 2.7499999999);font-family:IBM Plex Sans,ui-sans-serif,sans-serif;font-size:14px;text-anchor:middle;dominant-baseline:middle;}#my-svg .railroad-nonterminal rect{fill:#eee;stroke:hsl(0, 0%, 83.3333333333%);stroke-width:2px;}#my-svg .railroad-nonterminal text{fill:#111111;font-family:IBM Plex Sans,ui-sans-serif,sans-serif;font-size:14px;text-anchor:middle;dominant-baseline:middle;}#my-svg .railroad-line{stroke:#666;stroke-width:2px;fill:none;}#my-svg .railroad-start circle,#my-svg .railroad-end circle{fill:#666;}#my-svg .railroad-comment ellipse{fill:rgba(232,232,232, 0.8);stroke:hsl(-160, 0%, 83.3333333333%);stroke-width:2px;}#my-svg .railroad-comment text{fill:rgb(17.0000000001, 17.0000000001, 17.0000000001);font-style:italic;font-family:IBM Plex Sans,ui-sans-serif,sans-serif;font-size:14px;text-anchor:middle;dominant-baseline:middle;}#my-svg .railroad-special rect{fill:hsl(-160, 0%, 93.3333333333%);stroke:hsl(-160, 0%, 83.3333333333%);stroke-width:2px;stroke-dasharray:5,3;}#my-svg .railroad-special text{fill:#111111;font-family:IBM Plex Sans,ui-sans-serif,sans-serif;font-size:14px;text-anchor:middle;dominant-baseline:middle;}#my-svg .railroad-rule-name{font-weight:bold;fill:#333;font-family:IBM Plex Sans,ui-sans-serif,sans-serif;font-size:14px;}#my-svg .node .neo-node{stroke:#999;}#my-svg [data-look="neo"].node rect,#my-svg [data-look="neo"].cluster rect,#my-svg [data-look="neo"].node polygon{stroke:url(#my-svg-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#my-svg [data-look="neo"].swimlane.cluster rect{filter:none;}#my-svg [data-look="neo"].node path{stroke:url(#my-svg-gradient);stroke-width:1px;}#my-svg [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#my-svg [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#my-svg [data-look="neo"].node circle{stroke:url(#my-svg-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#my-svg [data-look="neo"].node circle .state-start{fill:#000000;}#my-svg [data-look="neo"].icon-shape .icon{fill:url(#my-svg-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#my-svg [data-look="neo"].icon-shape .icon-neo path{stroke:url(#my-svg-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#my-svg :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g/><g class="railroad-rule" transform="translate(0, 10)"><g transform="translate(110.5, 0)"><g class="railroad-repetition"><g class="railroad-nonterminal" transform="translate(20, 20)"><rect x="0" y="0" width="43.21875" height="37"/><text x="21.609375" y="18.5">line</text></g><path class="railroad-line" d="M 0 38.5 L 20 38.5"/><path class="railroad-line" d="M 63.21875 38.5 L 83.21875 38.5"/><path class="railroad-line" d="M 63.21875 38.5 A 10 10 0 0 1 73.21875 48.5 L 73.21875 67 A 10 10 0 0 1 63.21875 77 L 20 77 A 10 10 0 0 1 10 67 L 10 48.5 A 10 10 0 0 1 20 38.5"/><path class="railroad-line" d="M 0 38.5 A 10 10 0 0 0 10 28.5 L 10 10 A 10 10 0 0 1 20 0 L 63.21875 0 A 10 10 0 0 1 73.21875 10 L 73.21875 28.5 A 10 10 0 0 0 83.21875 38.5"/></g></g><g class="railroad-rule-name-group"><text class="railroad-rule-name" x="0" y="38.5">template =</text></g><g class="railroad-start"><circle cx="90.5" cy="38.5" r="5"/></g><g class="railroad-end"><circle cx="203.71875" cy="38.5" r="5"/></g><path class="railroad-line" d="M 95.5 38.5 L 110.5 38.5"/><path class="railroad-line" d="M 193.71875 38.5 L 198.71875 38.5"/></g><g class="railroad-rule" transform="translate(0, 115)"><g transform="translate(76.421875, 0)"><g class="railroad-choice"><g class="railroad-nonterminal" transform="translate(42.734375, 0)"><rect x="0" y="0" width="60.34375" height="38"/><text x="30.171875" y="19">global</text></g><path class="railroad-line" d="M 0 86.5 A 10 10 0 0 0 10 76.5 L 10 29 A 10 10 0 0 1 20 19 L 42.734375 19"/><path class="railroad-line" d="M 103.078125 19 L 125.8125 19 A 10 10 0 0 1 135.8125 29 L 135.8125 76.5 A 10 10 0 0 0 145.8125 86.5"/><g class="railroad-nonterminal" transform="translate(20, 46)"><rect x="0" y="0" width="105.8125" height="37"/><text x="52.90625" y="18.5">state_header</text></g><path class="railroad-line" d="M 0 86.5 A 10 10 0 0 0 10 76.5 L 10 74.5 A 10 10 0 0 1 20 64.5 L 20 64.5"/><path class="railroad-line" d="M 125.8125 64.5 L 125.8125 64.5 A 10 10 0 0 1 135.8125 74.5 L 135.8125 76.5 A 10 10 0 0 0 145.8125 86.5"/><g class="railroad-nonterminal" transform="translate(31.6171875, 91)"><rect x="0" y="0" width="82.578125" height="37"/><text x="41.2890625" y="18.5">state_line</text></g><path class="railroad-line" d="M 0 86.5 A 10 10 0 0 1 10 96.5 L 10 99.5 A 10 10 0 0 0 20 109.5 L 31.6171875 109.5"/><path class="railroad-line" d="M 114.1953125 109.5 L 125.8125 109.5 A 10 10 0 0 0 135.8125 99.5 L 135.8125 96.5 A 10 10 0 0 1 145.8125 86.5"/><g class="railroad-nonterminal" transform="translate(31.7294921875, 136)"><rect x="0" y="0" width="82.353515625" height="37"/><text x="41.1767578125" y="18.5">comment</text></g><path class="railroad-line" d="M 0 86.5 A 10 10 0 0 1 10 96.5 L 10 144.5 A 10 10 0 0 0 20 154.5 L 31.7294921875 154.5"/><path class="railroad-line" d="M 114.0830078125 154.5 L 125.8125 154.5 A 10 10 0 0 0 135.8125 144.5 L 135.8125 96.5 A 10 10 0 0 1 145.8125 86.5"/></g></g><g class="railroad-rule-name-group"><text class="railroad-rule-name" x="0" y="86.5">line =</text></g><g class="railroad-start"><circle cx="56.421875" cy="86.5" r="5"/></g><g class="railroad-end"><circle cx="232.234375" cy="86.5" r="5"/></g><path class="railroad-line" d="M 61.421875 86.5 L 76.421875 86.5"/><path class="railroad-line" d="M 222.234375 86.5 L 227.234375 86.5"/></g><g class="railroad-rule" transform="translate(0, 316)"><g transform="translate(93.546875, 0)"><g class="railroad-choice"><g class="railroad-nonterminal" transform="translate(33.53076171875, 0)"><rect x="0" y="0" width="80.8291015625" height="37"/><text x="40.41455078125" y="18.5">transport</text></g><path class="railroad-line" d="M 0 131.5 A 10 10 0 0 0 10 121.5 L 10 28.5 A 10 10 0 0 1 20 18.5 L 33.53076171875 18.5"/><path class="railroad-line" d="M 114.35986328125 18.5 L 127.890625 18.5 A 10 10 0 0 1 137.890625 28.5 L 137.890625 121.5 A 10 10 0 0 0 147.890625 131.5"/><g class="railroad-nonterminal" transform="translate(35.50634765625, 45)"><rect x="0" y="0" width="76.8779296875" height="37"/><text x="38.43896484375" y="18.5">interrupt</text></g><path class="railroad-line" d="M 0 131.5 A 10 10 0 0 0 10 121.5 L 10 73.5 A 10 10 0 0 1 20 63.5 L 35.50634765625 63.5"/><path class="railroad-line" d="M 112.38427734375 63.5 L 127.890625 63.5 A 10 10 0 0 1 137.890625 73.5 L 137.890625 121.5 A 10 10 0 0 0 147.890625 131.5"/><g class="railroad-nonterminal" transform="translate(43.0234375, 90)"><rect x="0" y="0" width="61.84375" height="38"/><text x="30.921875" y="19">ignore</text></g><path class="railroad-line" d="M 0 131.5 A 10 10 0 0 0 10 121.5 L 10 119 A 10 10 0 0 1 20 109 L 43.0234375 109"/><path class="railroad-line" d="M 104.8671875 109 L 127.890625 109 A 10 10 0 0 1 137.890625 119 L 137.890625 121.5 A 10 10 0 0 0 147.890625 131.5"/><g class="railroad-nonterminal" transform="translate(43.4765625, 136)"><rect x="0" y="0" width="60.9375" height="37"/><text x="30.46875" y="18.5">canon</text></g><path class="railroad-line" d="M 0 131.5 A 10 10 0 0 1 10 141.5 L 10 144.5 A 10 10 0 0 0 20 154.5 L 43.4765625 154.5"/><path class="railroad-line" d="M 104.4140625 154.5 L 127.890625 154.5 A 10 10 0 0 0 137.890625 144.5 L 137.890625 141.5 A 10 10 0 0 1 147.890625 131.5"/><g class="railroad-nonterminal" transform="translate(20, 181)"><rect x="0" y="0" width="107.890625" height="37"/><text x="53.9453125" y="18.5">capture_from</text></g><path class="railroad-line" d="M 0 131.5 A 10 10 0 0 1 10 141.5 L 10 189.5 A 10 10 0 0 0 20 199.5 L 20 199.5"/><path class="railroad-line" d="M 127.890625 199.5 L 127.890625 199.5 A 10 10 0 0 0 137.890625 189.5 L 137.890625 141.5 A 10 10 0 0 1 147.890625 131.5"/><g class="railroad-nonterminal" transform="translate(43.984375, 226)"><rect x="0" y="0" width="59.921875" height="37"/><text x="29.9609375" y="18.5">scalar</text></g><path class="railroad-line" d="M 0 131.5 A 10 10 0 0 1 10 141.5 L 10 234.5 A 10 10 0 0 0 20 244.5 L 43.984375 244.5"/><path class="railroad-line" d="M 103.90625 244.5 L 127.890625 244.5 A 10 10 0 0 0 137.890625 234.5 L 137.890625 141.5 A 10 10 0 0 1 147.890625 131.5"/></g></g><g class="railroad-rule-name-group"><text class="railroad-rule-name" x="0" y="131.5">global =</text></g><g class="railroad-start"><circle cx="73.546875" cy="131.5" r="5"/></g><g class="railroad-end"><circle cx="251.4375" cy="131.5" r="5"/></g><path class="railroad-line" d="M 78.546875 131.5 L 93.546875 131.5"/><path class="railroad-line" d="M 241.4375 131.5 L 246.4375 131.5"/></g><g class="railroad-rule" transform="translate(0, 607)"><g transform="translate(139.015625, 0)"><g class="railroad-sequence"><g class="railroad-terminal" transform="translate(0, 20.5)"><rect x="0" y="0" width="52.515625" height="37" rx="10" ry="10"/><text x="26.2578125" y="18.5">state</text></g><path class="railroad-line" d="M 52.515625 39 L 62.515625 39"/><g class="railroad-nonterminal" transform="translate(62.515625, 20.5)"><rect x="0" y="0" width="56.5625" height="37"/><text x="28.28125" y="18.5">name</text></g><path class="railroad-line" d="M 119.078125 39 L 129.078125 39"/><g class="railroad-optional" transform="translate(129.078125, 0)"><g class="railroad-sequence" transform="translate(20, 20)"><g class="railroad-terminal" transform="translate(0, 0.5)"><rect x="0" y="0" width="86.921875" height="37" rx="10" ry="10"/><text x="43.4609375" y="18.5">max_visits</text></g><path class="railroad-line" d="M 86.921875 19 L 96.921875 19"/><g class="railroad-nonterminal" transform="translate(96.921875, 0)"><rect x="0" y="0" width="66.296875" height="38"/><text x="33.1484375" y="19">integer</text></g></g><path class="railroad-line" d="M 0 39 L 20 39"/><path class="railroad-line" d="M 183.21875 39 L 203.21875 39"/><path class="railroad-line" d="M 0 39 A 10 10 0 0 0 10 29 L 10 10 A 10 10 0 0 1 20 0 L 183.21875 0 A 10 10 0 0 1 193.21875 10 L 193.21875 29 A 10 10 0 0 0 203.21875 39"/></g></g></g><g class="railroad-rule-name-group"><text class="railroad-rule-name" x="0" y="39">state_header =</text></g><g class="railroad-start"><circle cx="119.015625" cy="39" r="5"/></g><g class="railroad-end"><circle cx="481.3125" cy="39" r="5"/></g><path class="railroad-line" d="M 124.015625 39 L 139.015625 39"/><path class="railroad-line" d="M 471.3125 39 L 476.3125 39"/></g><g class="railroad-rule" transform="translate(0, 693)"><g transform="translate(115.78125, 0)"><g class="railroad-choice"><g class="railroad-terminal" transform="translate(20, 0)"><rect x="0" y="0" width="107.400390625" height="37" rx="10" ry="10"/><text x="53.7001953125" y="18.5">capture_start</text></g><path class="railroad-line" d="M 0 86 A 10 10 0 0 0 10 76 L 10 28.5 A 10 10 0 0 1 20 18.5 L 20 18.5"/><path class="railroad-line" d="M 127.400390625 18.5 L 127.400390625 18.5 A 10 10 0 0 1 137.400390625 28.5 L 137.400390625 76 A 10 10 0 0 0 147.400390625 86"/><g class="railroad-terminal" transform="translate(20.7939453125, 45)"><rect x="0" y="0" width="105.8125" height="37" rx="10" ry="10"/><text x="52.90625" y="18.5">capture_stop</text></g><path class="railroad-line" d="M 0 86 A 10 10 0 0 0 10 76 L 10 73.5 A 10 10 0 0 1 20 63.5 L 20.7939453125 63.5"/><path class="railroad-line" d="M 126.6064453125 63.5 L 127.400390625 63.5 A 10 10 0 0 1 137.400390625 73.5 L 137.400390625 76 A 10 10 0 0 0 147.400390625 86"/><g class="railroad-nonterminal" transform="translate(41.0888671875, 90)"><rect x="0" y="0" width="65.22265625" height="37"/><text x="32.611328125" y="18.5">expect</text></g><path class="railroad-line" d="M 0 86 A 10 10 0 0 1 10 96 L 10 98.5 A 10 10 0 0 0 20 108.5 L 41.0888671875 108.5"/><path class="railroad-line" d="M 106.3115234375 108.5 L 127.400390625 108.5 A 10 10 0 0 0 137.400390625 98.5 L 137.400390625 96 A 10 10 0 0 1 147.400390625 86"/><g class="railroad-nonterminal" transform="translate(30.1376953125, 135)"><rect x="0" y="0" width="87.125" height="37"/><text x="43.5625" y="18.5">send_now</text></g><path class="railroad-line" d="M 0 86 A 10 10 0 0 1 10 96 L 10 143.5 A 10 10 0 0 0 20 153.5 L 30.1376953125 153.5"/><path class="railroad-line" d="M 117.2626953125 153.5 L 127.400390625 153.5 A 10 10 0 0 0 137.400390625 143.5 L 137.400390625 96 A 10 10 0 0 1 147.400390625 86"/></g></g><g class="railroad-rule-name-group"><text class="railroad-rule-name" x="0" y="86">state_line =</text></g><g class="railroad-start"><circle cx="95.78125" cy="86" r="5"/></g><g class="railroad-end"><circle cx="273.181640625" cy="86" r="5"/></g><path class="railroad-line" d="M 100.78125 86 L 115.78125 86"/><path class="railroad-line" d="M 263.181640625 86 L 268.181640625 86"/></g><g class="railroad-rule" transform="translate(0, 893)"><g transform="translate(98.015625, 0)"><g class="railroad-sequence"><g class="railroad-terminal" transform="translate(0, 20)"><rect x="0" y="0" width="65.22265625" height="37" rx="10" ry="10"/><text x="32.611328125" y="18.5">expect</text></g><path class="railroad-line" d="M 65.22265625 38.5 L 75.22265625 38.5"/><g class="railroad-nonterminal" transform="translate(75.22265625, 20)"><rect x="0" y="0" width="74.28125" height="37"/><text x="37.140625" y="18.5">matcher</text></g><path class="railroad-line" d="M 149.50390625 38.5 L 159.50390625 38.5"/><g class="railroad-terminal" transform="translate(159.50390625, 20)"><rect x="0" y="0" width="33.359375" height="37" rx="10" ry="10"/><text x="16.6796875" y="18.5">-&gt;</text></g><path class="railroad-line" d="M 192.86328125 38.5 L 202.86328125 38.5"/><g class="railroad-nonterminal" transform="translate(202.86328125, 20)"><rect x="0" y="0" width="60.5" height="37"/><text x="30.25" y="18.5">action</text></g><path class="railroad-line" d="M 263.36328125 38.5 L 273.36328125 38.5"/><g class="railroad-optional" transform="translate(273.36328125, 0)"><g class="railroad-sequence" transform="translate(20, 20)"><g class="railroad-terminal" transform="translate(0, 0)"><rect x="0" y="0" width="33.359375" height="37" rx="10" ry="10"/><text x="16.6796875" y="18.5">-&gt;</text></g><path class="railroad-line" d="M 33.359375 18.5 L 43.359375 18.5"/><g class="railroad-nonterminal" transform="translate(43.359375, 0)"><rect x="0" y="0" width="49.03515625" height="37"/><text x="24.517578125" y="18.5">next</text></g></g><path class="railroad-line" d="M 0 38.5 L 20 38.5"/><path class="railroad-line" d="M 112.39453125 38.5 L 132.39453125 38.5"/><path class="railroad-line" d="M 0 38.5 A 10 10 0 0 0 10 28.5 L 10 10 A 10 10 0 0 1 20 0 L 112.39453125 0 A 10 10 0 0 1 122.39453125 10 L 122.39453125 28.5 A 10 10 0 0 0 132.39453125 38.5"/></g></g></g><g class="railroad-rule-name-group"><text class="railroad-rule-name" x="0" y="38.5">expect =</text></g><g class="railroad-start"><circle cx="78.015625" cy="38.5" r="5"/></g><g class="railroad-end"><circle cx="513.7734375" cy="38.5" r="5"/></g><path class="railroad-line" d="M 83.015625 38.5 L 98.015625 38.5"/><path class="railroad-line" d="M 503.7734375 38.5 L 508.7734375 38.5"/></g><g class="railroad-rule" transform="translate(0, 978)"><g transform="translate(120.328125, 0)"><g class="railroad-sequence"><g class="railroad-choice" transform="translate(0, 0)"><g class="railroad-terminal" transform="translate(86.2578125, 0)"><rect x="0" y="0" width="45.25" height="37" rx="10" ry="10"/><text x="22.625" y="18.5">nop</text></g><path class="railroad-line" d="M 0 41.5 A 10 10 0 0 0 10 31.5 L 10 28.5 A 10 10 0 0 1 20 18.5 L 86.2578125 18.5"/><path class="railroad-line" d="M 131.5078125 18.5 L 197.765625 18.5 A 10 10 0 0 1 207.765625 28.5 L 207.765625 31.5 A 10 10 0 0 0 217.765625 41.5"/><g class="railroad-sequence" transform="translate(20, 45)"><g class="railroad-nonterminal" transform="translate(0, 0.5)"><rect x="0" y="0" width="87.5" height="37"/><text x="43.75" y="18.5">send_verb</text></g><path class="railroad-line" d="M 87.5 19 L 97.5 19"/><g class="railroad-nonterminal" transform="translate(97.5, 0)"><rect x="0" y="0" width="80.265625" height="38"/><text x="40.1328125" y="19">send_arg</text></g></g><path class="railroad-line" d="M 0 41.5 A 10 10 0 0 1 10 51.5 L 10 54 A 10 10 0 0 0 20 64 L 20 64"/><path class="railroad-line" d="M 197.765625 64 L 197.765625 64 A 10 10 0 0 0 207.765625 54 L 207.765625 51.5 A 10 10 0 0 1 217.765625 41.5"/></g><path class="railroad-line" d="M 217.765625 41.5 L 227.765625 41.5"/><g class="railroad-optional" transform="translate(227.765625, 3)"><g class="railroad-sequence" transform="translate(20, 20)"><g class="railroad-terminal" transform="translate(0, 0)"><rect x="0" y="0" width="33.359375" height="37" rx="10" ry="10"/><text x="16.6796875" y="18.5">-&gt;</text></g><path class="railroad-line" d="M 33.359375 18.5 L 43.359375 18.5"/><g class="railroad-nonterminal" transform="translate(43.359375, 0)"><rect x="0" y="0" width="49.03515625" height="37"/><text x="24.517578125" y="18.5">next</text></g></g><path class="railroad-line" d="M 0 38.5 L 20 38.5"/><path class="railroad-line" d="M 112.39453125 38.5 L 132.39453125 38.5"/><path class="railroad-line" d="M 0 38.5 A 10 10 0 0 0 10 28.5 L 10 10 A 10 10 0 0 1 20 0 L 112.39453125 0 A 10 10 0 0 1 122.39453125 10 L 122.39453125 28.5 A 10 10 0 0 0 132.39453125 38.5"/></g></g></g><g class="railroad-rule-name-group"><text class="railroad-rule-name" x="0" y="41.5">send_now =</text></g><g class="railroad-start"><circle cx="100.328125" cy="41.5" r="5"/></g><g class="railroad-end"><circle cx="490.48828125" cy="41.5" r="5"/></g><path class="railroad-line" d="M 105.328125 41.5 L 120.328125 41.5"/><path class="railroad-line" d="M 480.48828125 41.5 L 485.48828125 41.5"/></g><g class="railroad-rule" transform="translate(0, 1089)"><g transform="translate(107.484375, 0)"><g class="railroad-choice"><g class="railroad-terminal" transform="translate(20, 0)"><rect x="0" y="0" width="67.8408203125" height="37" rx="10" ry="10"/><text x="33.92041015625" y="18.5">prompt</text></g><path class="railroad-line" d="M 0 41.5 A 10 10 0 0 0 10 31.5 L 10 28.5 A 10 10 0 0 1 20 18.5 L 20 18.5"/><path class="railroad-line" d="M 87.8408203125 18.5 L 87.8408203125 18.5 A 10 10 0 0 1 97.8408203125 28.5 L 97.8408203125 31.5 A 10 10 0 0 0 107.8408203125 41.5"/><g class="railroad-nonterminal" transform="translate(25.103515625, 45)"><rect x="0" y="0" width="57.6337890625" height="38"/><text x="28.81689453125" y="19">regex</text></g><path class="railroad-line" d="M 0 41.5 A 10 10 0 0 1 10 51.5 L 10 54 A 10 10 0 0 0 20 64 L 25.103515625 64"/><path class="railroad-line" d="M 82.7373046875 64 L 87.8408203125 64 A 10 10 0 0 0 97.8408203125 54 L 97.8408203125 51.5 A 10 10 0 0 1 107.8408203125 41.5"/></g></g><g class="railroad-rule-name-group"><text class="railroad-rule-name" x="0" y="41.5">matcher =</text></g><g class="railroad-start"><circle cx="87.484375" cy="41.5" r="5"/></g><g class="railroad-end"><circle cx="225.3251953125" cy="41.5" r="5"/></g><path class="railroad-line" d="M 92.484375 41.5 L 107.484375 41.5"/><path class="railroad-line" d="M 215.3251953125 41.5 L 220.3251953125 41.5"/></g><g class="railroad-rule" transform="translate(0, 1200)"><g transform="translate(93.703125, 0)"><g class="railroad-choice"><g class="railroad-terminal" transform="translate(86.2578125, 0)"><rect x="0" y="0" width="45.25" height="37" rx="10" ry="10"/><text x="22.625" y="18.5">nop</text></g><path class="railroad-line" d="M 0 109 A 10 10 0 0 0 10 99 L 10 28.5 A 10 10 0 0 1 20 18.5 L 86.2578125 18.5"/><path class="railroad-line" d="M 131.5078125 18.5 L 197.765625 18.5 A 10 10 0 0 1 207.765625 28.5 L 207.765625 99 A 10 10 0 0 0 217.765625 109"/><g class="railroad-terminal" transform="translate(55.1826171875, 45)"><rect x="0" y="0" width="107.400390625" height="37" rx="10" ry="10"/><text x="53.7001953125" y="18.5">capture_start</text></g><path class="railroad-line" d="M 0 109 A 10 10 0 0 0 10 99 L 10 73.5 A 10 10 0 0 1 20 63.5 L 55.1826171875 63.5"/><path class="railroad-line" d="M 162.5830078125 63.5 L 197.765625 63.5 A 10 10 0 0 1 207.765625 73.5 L 207.765625 99 A 10 10 0 0 0 217.765625 109"/><g class="railroad-terminal" transform="translate(55.9765625, 90)"><rect x="0" y="0" width="105.8125" height="37" rx="10" ry="10"/><text x="52.90625" y="18.5">capture_stop</text></g><path class="railroad-line" d="M 0 109 A 10 10 0 0 0 10 99 L 10 118.5 A 10 10 0 0 1 20 108.5 L 55.9765625 108.5"/><path class="railroad-line" d="M 161.7890625 108.5 L 197.765625 108.5 A 10 10 0 0 1 207.765625 118.5 L 207.765625 99 A 10 10 0 0 0 217.765625 109"/><g class="railroad-terminal" transform="translate(58.828125, 135)"><rect x="0" y="0" width="100.109375" height="37" rx="10" ry="10"/><text x="50.0546875" y="18.5">send_match</text></g><path class="railroad-line" d="M 0 109 A 10 10 0 0 1 10 119 L 10 143.5 A 10 10 0 0 0 20 153.5 L 58.828125 153.5"/><path class="railroad-line" d="M 158.9375 153.5 L 197.765625 153.5 A 10 10 0 0 0 207.765625 143.5 L 207.765625 119 A 10 10 0 0 1 217.765625 109"/><g class="railroad-sequence" transform="translate(20, 180)"><g class="railroad-nonterminal" transform="translate(0, 0.5)"><rect x="0" y="0" width="87.5" height="37"/><text x="43.75" y="18.5">send_verb</text></g><path class="railroad-line" d="M 87.5 19 L 97.5 19"/><g class="railroad-nonterminal" transform="translate(97.5, 0)"><rect x="0" y="0" width="80.265625" height="38"/><text x="40.1328125" y="19">send_arg</text></g></g><path class="railroad-line" d="M 0 109 A 10 10 0 0 1 10 119 L 10 189 A 10 10 0 0 0 20 199 L 20 199"/><path class="railroad-line" d="M 197.765625 199 L 197.765625 199 A 10 10 0 0 0 207.765625 189 L 207.765625 119 A 10 10 0 0 1 217.765625 109"/></g></g><g class="railroad-rule-name-group"><text class="railroad-rule-name" x="0" y="109">action =</text></g><g class="railroad-start"><circle cx="73.703125" cy="109" r="5"/></g><g class="railroad-end"><circle cx="321.46875" cy="109" r="5"/></g><path class="railroad-line" d="M 78.703125 109 L 93.703125 109"/><path class="railroad-line" d="M 311.46875 109 L 316.46875 109"/></g><g class="railroad-rule" transform="translate(0, 1446)"><g transform="translate(120.703125, 0)"><g class="railroad-choice"><g class="railroad-terminal" transform="translate(44.06201171875, 0)"><rect x="0" y="0" width="52.40625" height="37" rx="10" ry="10"/><text x="26.203125" y="18.5">send</text></g><path class="railroad-line" d="M 0 63.5 A 10 10 0 0 0 10 53.5 L 10 28.5 A 10 10 0 0 1 20 18.5 L 44.06201171875 18.5"/><path class="railroad-line" d="M 96.46826171875 18.5 L 120.5302734375 18.5 A 10 10 0 0 1 130.5302734375 28.5 L 130.5302734375 53.5 A 10 10 0 0 0 140.5302734375 63.5"/><g class="railroad-terminal" transform="translate(28.01513671875, 45)"><rect x="0" y="0" width="84.5" height="37" rx="10" ry="10"/><text x="42.25" y="18.5">send_nolf</text></g><path class="railroad-line" d="M 0 63.5 L 28.01513671875 63.5"/><path class="railroad-line" d="M 112.51513671875 63.5 L 140.5302734375 63.5"/><g class="railroad-terminal" transform="translate(20, 90)"><rect x="0" y="0" width="100.5302734375" height="37" rx="10" ry="10"/><text x="50.26513671875" y="18.5">send_secret</text></g><path class="railroad-line" d="M 0 63.5 A 10 10 0 0 1 10 73.5 L 10 98.5 A 10 10 0 0 0 20 108.5 L 20 108.5"/><path class="railroad-line" d="M 120.5302734375 108.5 L 120.5302734375 108.5 A 10 10 0 0 0 130.5302734375 98.5 L 130.5302734375 73.5 A 10 10 0 0 1 140.5302734375 63.5"/></g></g><g class="railroad-rule-name-group"><text class="railroad-rule-name" x="0" y="63.5">send_verb =</text></g><g class="railroad-start"><circle cx="100.703125" cy="63.5" r="5"/></g><g class="railroad-end"><circle cx="271.2333984375" cy="63.5" r="5"/></g><path class="railroad-line" d="M 105.703125 63.5 L 120.703125 63.5"/><path class="railroad-line" d="M 261.2333984375 63.5 L 266.2333984375 63.5"/></g><g class="railroad-rule" transform="translate(0, 1601)"><g transform="translate(113.46875, 0)"><g class="railroad-choice"><g class="railroad-nonterminal" transform="translate(36.390625, 0)"><rect x="0" y="0" width="57.71875" height="38"/><text x="28.859375" y="19">string</text></g><path class="railroad-line" d="M 0 109 A 10 10 0 0 0 10 99 L 10 29 A 10 10 0 0 1 20 19 L 36.390625 19"/><path class="railroad-line" d="M 94.109375 19 L 110.5 19 A 10 10 0 0 1 120.5 29 L 120.5 99 A 10 10 0 0 0 130.5 109"/><g class="railroad-terminal" transform="translate(40.6953125, 46)"><rect x="0" y="0" width="49.109375" height="37" rx="10" ry="10"/><text x="24.5546875" y="18.5">user</text></g><path class="railroad-line" d="M 0 109 A 10 10 0 0 0 10 99 L 10 74.5 A 10 10 0 0 1 20 64.5 L 40.6953125 64.5"/><path class="railroad-line" d="M 89.8046875 64.5 L 110.5 64.5 A 10 10 0 0 1 120.5 74.5 L 120.5 99 A 10 10 0 0 0 130.5 109"/><g class="railroad-terminal" transform="translate(39.5703125, 91)"><rect x="0" y="0" width="51.359375" height="37" rx="10" ry="10"/><text x="25.6796875" y="18.5">pass</text></g><path class="railroad-line" d="M 0 109 A 10 10 0 0 1 10 119 L 10 99.5 A 10 10 0 0 0 20 109.5 L 39.5703125 109.5"/><path class="railroad-line" d="M 90.9296875 109.5 L 110.5 109.5 A 10 10 0 0 0 120.5 99.5 L 120.5 119 A 10 10 0 0 1 130.5 109"/><g class="railroad-terminal" transform="translate(33.0390625, 136)"><rect x="0" y="0" width="64.421875" height="37" rx="10" ry="10"/><text x="32.2109375" y="18.5">enable</text></g><path class="railroad-line" d="M 0 109 A 10 10 0 0 1 10 119 L 10 144.5 A 10 10 0 0 0 20 154.5 L 33.0390625 154.5"/><path class="railroad-line" d="M 97.4609375 154.5 L 110.5 154.5 A 10 10 0 0 0 120.5 144.5 L 120.5 119 A 10 10 0 0 1 130.5 109"/><g class="railroad-terminal" transform="translate(20, 181)"><rect x="0" y="0" width="90.5" height="37" rx="10" ry="10"/><text x="45.25" y="18.5">show_cmd</text></g><path class="railroad-line" d="M 0 109 A 10 10 0 0 1 10 119 L 10 189.5 A 10 10 0 0 0 20 199.5 L 20 199.5"/><path class="railroad-line" d="M 110.5 199.5 L 110.5 199.5 A 10 10 0 0 0 120.5 189.5 L 120.5 119 A 10 10 0 0 1 130.5 109"/></g></g><g class="railroad-rule-name-group"><text class="railroad-rule-name" x="0" y="109">send_arg =</text></g><g class="railroad-start"><circle cx="93.46875" cy="109" r="5"/></g><g class="railroad-end"><circle cx="253.96875" cy="109" r="5"/></g><path class="railroad-line" d="M 98.46875 109 L 113.46875 109"/><path class="railroad-line" d="M 243.96875 109 L 248.96875 109"/></g><g class="railroad-rule" transform="translate(0, 1847)"><g transform="translate(81.828125, 0)"><g class="railroad-choice"><g class="railroad-sequence" transform="translate(20, 0)"><g class="railroad-terminal" transform="translate(0, 0)"><rect x="0" y="0" width="49.828125" height="38" rx="10" ry="10"/><text x="24.9140625" y="19">goto</text></g><path class="railroad-line" d="M 49.828125 19 L 59.828125 19"/><g class="railroad-nonterminal" transform="translate(59.828125, 0.5)"><rect x="0" y="0" width="56.5625" height="37"/><text x="28.28125" y="18.5">name</text></g></g><path class="railroad-line" d="M 0 64 A 10 10 0 0 0 10 54 L 10 29 A 10 10 0 0 1 20 19 L 20 19"/><path class="railroad-line" d="M 136.390625 19 L 136.390625 19 A 10 10 0 0 1 146.390625 29 L 146.390625 54 A 10 10 0 0 0 156.390625 64"/><g class="railroad-terminal" transform="translate(51.4921875, 46)"><rect x="0" y="0" width="53.40625" height="37" rx="10" ry="10"/><text x="26.703125" y="18.5">done</text></g><path class="railroad-line" d="M 0 64 A 10 10 0 0 1 10 74 L 10 54.5 A 10 10 0 0 0 20 64.5 L 51.4921875 64.5"/><path class="railroad-line" d="M 104.8984375 64.5 L 136.390625 64.5 A 10 10 0 0 0 146.390625 54.5 L 146.390625 74 A 10 10 0 0 1 156.390625 64"/><g class="railroad-terminal" transform="translate(54.34814453125, 91)"><rect x="0" y="0" width="47.6943359375" height="37" rx="10" ry="10"/><text x="23.84716796875" y="18.5">stay</text></g><path class="railroad-line" d="M 0 64 A 10 10 0 0 1 10 74 L 10 99.5 A 10 10 0 0 0 20 109.5 L 54.34814453125 109.5"/><path class="railroad-line" d="M 102.04248046875 109.5 L 136.390625 109.5 A 10 10 0 0 0 146.390625 99.5 L 146.390625 74 A 10 10 0 0 1 156.390625 64"/></g></g><g class="railroad-rule-name-group"><text class="railroad-rule-name" x="0" y="64">next =</text></g><g class="railroad-start"><circle cx="61.828125" cy="64" r="5"/></g><g class="railroad-end"><circle cx="248.21875" cy="64" r="5"/></g><path class="railroad-line" d="M 66.828125 64 L 81.828125 64"/><path class="railroad-line" d="M 238.21875 64 L 243.21875 64"/></g><style>/* Injected into every Mermaid SVG by gen-mermaid-svg.py (mmdc --cssFile) so the
+   measuring font (mmdc) and the display font are identical everywhere: the SVG
+   is self-contained and renders the same offline (AIX) and on any device, with
+   no font substitution and no clipped labels. Subset: IBM Plex Sans 400, ASCII.
+   Regenerate the base64 with: pyftsubset ibm-plex-sans-latin-400-normal.woff2
+   --unicodes=U+0020-007E --flavor=woff2  then base64 -w0. */
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}
+</style></svg></div></figure>
+<p>Constraints the grammar alone cannot express, enforced by the loader (see <strong>Validation</strong> above):</p>
+<ul><li><strong>Exactly one</strong> <code>capture_start</code> and <strong>exactly one</strong> <code>capture_stop</code> across the whole template -- whether written as a standalone line or as an <code>expect</code>/ <code>interrupt</code> action.</li><li>At least one of <strong><code>state_login_ssh</code></strong> / <strong><code>state_login_telnet</code></strong> must be defined: the per-transport entry states (also reserved: <code>state_password_ssh</code>, <code>state_password_telnet</code>). The engine starts at <code>state_login_&lt;transport&gt;</code> for the chosen transport.</li><li>Duplicate <code>state</code> names are rejected; <code>*_ms</code> directives must be non-negative integers.</li><li>Default transitions: an <code>expect</code> with no <code>-&gt; ...</code> falls through to <strong><code>stay</code></strong> (re-enter the same state, bounded by <code>max_visits</code>); a <code>send_now</code> with no arrow ends the run (<strong><code>done</code></strong>).</li><li><code>send_match</code> and <code>capture_start</code> / <code>capture_stop</code> are valid only as an <code>expect</code> / <code>interrupt</code> <em>action</em> (and <code>capture_start</code> / <code>capture_stop</code> also as their own line) -- not as a <code>send_now</code> verb, which is one of <code>send</code> / <code>send_nolf</code> / <code>send_secret</code> / <code>nop</code>.</li></ul>
 </section>
 <section id="execution-semantics">
 <div class="section-kicker">06</div>
 <h2>Execution semantics</h2>
-<p>A template is a state machine: each <code>state</code> waits for the device (<code>expect</code>), runs an action, and names the next state. Most templates follow the same arc &#8212; a per-transport entry state, login, <code>enable</code>, pager-off, the show command, capture, and logout &#8212; and omit the phases their device does not need (no enable, no pager, a menu to escape, ...). The canonical arc:</p>
+<p>A template is a state machine: each <code>state</code> waits for the device (<code>expect</code>), runs an action, and names the next state. Most templates follow the same arc -- a per-transport entry state, login, <code>enable</code>, pager-off, the show command, capture, and logout -- and omit the phases their device does not need (no enable, no pager, a menu to escape, ...). The canonical arc:</p>
 <figure class="diagram"><pre class="mermaid">stateDiagram-v2
     [*] --&gt; state_login_ssh: transport ssh
     [*] --&gt; state_login_telnet: transport telnet
@@ -699,14 +1083,14 @@ capture_stop</code></pre>
 </style></svg></div></figure>
 <p>State and transition names above are conventional, not reserved: only the entry states <code>state_login_ssh</code> / <code>state_login_telnet</code> are special. Each shipped template has its own state-machine diagram, listed under <a href="#model-state-machines">Model state machines</a> below.</p>
 <p>For each state the engine:</p>
-<ol><li value="1">Applies any <code>capture_start</code> in the state (turns capturing on).</li><li value="2">If the state has a standalone <code>send</code>, performs it and transitions &#8212; no wait.</li><li value="3">Otherwise builds one combined <code>waitfor</code> from the state&#x27;s <code>expect</code> patterns (in order) plus the global <code>interrupt</code> patterns, with the state&#x27;s timeout (<code>banner_timeout</code>, or <code>fetch_timeout</code> while capturing).</li><li value="4">On a match, classifies which pattern matched (first wins). An <code>interrupt</code> sends its keystroke and re-enters the state. A <code>prompt</code> learns the hostname on first match. The matched <code>expect</code>&#x27;s <code>ACTION</code> runs, then its transition.</li><li value="5">While capturing, the text before each matched prompt (the <code>prematch</code>) is accumulated, ANSI-stripped if <code>strip_ansi yes</code>.</li><li value="6">On <code>capture_stop</code>, capturing ends and <code>capture_done</code> is set.</li></ol>
+<ol><li value="1">Applies any <code>capture_start</code> in the state (turns capturing on).</li><li value="2">If the state has a standalone <code>send</code>, performs it and transitions -- no wait.</li><li value="3">Otherwise builds one combined <code>waitfor</code> from the state&#x27;s <code>expect</code> patterns (in order) plus the global <code>interrupt</code> patterns, with the state&#x27;s timeout (<code>banner_timeout</code>, or <code>fetch_timeout</code> while capturing).</li><li value="4">On a match, classifies which pattern matched (first wins). An <code>interrupt</code> sends its keystroke and re-enters the state. A <code>prompt</code> learns the hostname on first match. The matched <code>expect</code>&#x27;s <code>ACTION</code> runs, then its transition.</li><li value="5">While capturing, the text before each matched prompt (the <code>prematch</code>) is accumulated, ANSI-stripped if <code>strip_ansi yes</code>.</li><li value="6">On <code>capture_stop</code>, capturing ends and <code>capture_done</code> is set.</li></ol>
 <p>A state that times out logs which patterns it was waiting for. Self-loops are bounded by <code>max_visits</code>; there is also an absolute per-fetch step budget.</p>
-<p><strong>Saving.</strong> If capture completed, the config is saved even if a later step (e.g. logout) fails &#8212; a clean logout is cosmetic, the config is the deliverable. After capture, <code>skip_first</code> then <code>capture_from</code> trim the leading noise, the dropped and saved counts are logged, and <code>dump_config</code> writes the file.</p>
+<p><strong>Saving.</strong> If capture completed, the config is saved even if a later step (e.g. logout) fails -- a clean logout is cosmetic, the config is the deliverable. After capture, <code>skip_first</code> then <code>capture_from</code> trim the leading noise, the dropped and saved counts are logged, and <code>dump_config</code> writes the file.</p>
 </section>
 <section id="model-state-machines">
 <div class="section-kicker">07</div>
 <h2>Model state machines</h2>
-<p>Every shipped template has its own state-machine reference, generated from the <code>.tmpl</code> by <code>tools/gen-template-docs.pl</code>: the template settings, a Mermaid state diagram (with a plain-text twin) and a states table. The index below links to each; it is regenerated by <code>make doc</code>, so it always matches the <code>templates/</code> directory. Status comes from each template&#x27;s <code># Note:</code> line &#8212; &quot;verified&quot; means confirmed on real hardware, &quot;draft&quot; means it still needs confirmation.</p>
+<p>Every shipped template has its own state-machine reference, generated from the <code>.tmpl</code> by <code>tools/gen-template-docs.pl</code>: the template settings, a Mermaid state diagram (with a plain-text twin) and a states table. The index below links to each; it is regenerated by <code>make doc</code>, so it always matches the <code>templates/</code> directory. Status comes from each template&#x27;s <code># Note:</code> line -- &quot;verified&quot; means confirmed on real hardware, &quot;draft&quot; means it still needs confirmation.</p>
 <!-- TEMPLATE-INDEX -->
 <div class="table-wrap"><table><thead><tr><th>Model</th><th>Transport</th><th>Status</th></tr></thead><tbody><tr><td><a href="templates/3com-msr.html">3com-msr</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/acme.html">acme</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/aruba-cx-ssh.html">aruba-cx-ssh</a></td><td>ssh</td><td>draft</td></tr><tr><td><a href="templates/cisco-asa.html">cisco-asa</a></td><td>ssh, telnet</td><td>draft</td></tr><tr><td><a href="templates/cisco-cat.html">cisco-cat</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/cisco-ios.html">cisco-ios</a></td><td>ssh, telnet</td><td>verified</td></tr><tr><td><a href="templates/cisco-iosxr.html">cisco-iosxr</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/cisco-pix.html">cisco-pix</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/cisco-sg300.html">cisco-sg300</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/comware-ssh.html">comware-ssh</a></td><td>ssh</td><td>draft</td></tr><tr><td><a href="templates/coriant-8600.html">coriant-8600</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/dell.html">dell</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/dmswitch.html">dmswitch</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/fortigate.html">fortigate</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/hirschmann.html">hirschmann</a></td><td>telnet</td><td>verified</td></tr><tr><td><a href="templates/junos.html">junos</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/mediant.html">mediant</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/mikrotik.html">mikrotik</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/nec-univerge-ix.html">nec-univerge-ix</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/nexus-ssh.html">nexus-ssh</a></td><td>ssh</td><td>draft</td></tr><tr><td><a href="templates/parks.html">parks</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/planet-ssh.html">planet-ssh</a></td><td>ssh</td><td>verified</td></tr><tr><td><a href="templates/procurve.html">procurve</a></td><td>ssh, telnet</td><td>verified</td></tr><tr><td><a href="templates/riverstone.html">riverstone</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/tellabs-msr.html">tellabs-msr</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/terayon-os.html">terayon-os</a></td><td>telnet</td><td>draft</td></tr><tr><td><a href="templates/zyxel.html">zyxel</a></td><td>telnet</td><td>verified</td></tr></tbody></table></div>
 <!-- /TEMPLATE-INDEX -->
@@ -714,22 +1098,202 @@ capture_stop</code></pre>
 <section id="writing-a-template">
 <div class="section-kicker">08</div>
 <h2>Writing a template</h2>
-<ol><li value="1">Capture a real session with <code>tools/record-session.pl</code> &#8212; it produces a byte-accurate <code>.hex</code> and a readable <code>.txt</code> (see <a href="#session-capture-tool-record-sessionpl">Session capture tool</a>).</li><li value="2">Either write the template by hand from the <code>.txt</code>/<code>.hex</code>, or scaffold a draft with <code>generate_template.pl</code> (below) and edit it.</li><li value="3">Set <code>transport</code>, the login states, the prompt (<code>prompt_head</code>/<code>prompt_tail</code>), the show command, and the capture markers.</li><li value="4">Add <code>capture_from</code> (or <code>skip_first</code>) so the saved file starts at the real config.</li><li value="5">Add <code>interrupt</code> lines for any menu/banner/confirmation screens, and <code>ignore</code> lines for genuinely volatile config lines (needs two captures minutes apart to identify).</li><li value="6">Test against the device with the generic model; check the saved file and the <code>dropped</code>/<code>fetched</code> log lines.</li></ol>
+<ol><li value="1">Capture a real session with <code>tools/record-session.pl</code> -- it produces a byte-accurate <code>.hex</code> and a readable <code>.txt</code> (see <a href="#session-capture-tool-record-sessionpl">Session capture tool</a>).</li><li value="2">Either write the template by hand from the <code>.txt</code>/<code>.hex</code>, or scaffold a draft with <code>generate_template.pl</code> (below) and edit it.</li><li value="3">Set <code>transport</code>, the login states, the prompt (<code>prompt_head</code>/<code>prompt_tail</code>), the show command, and the capture markers.</li><li value="4">Add <code>capture_from</code> (or <code>skip_first</code>) so the saved file starts at the real config.</li><li value="5">Add <code>interrupt</code> lines for any menu/banner/confirmation screens, and <code>ignore</code> lines for genuinely volatile config lines (needs two captures minutes apart to identify).</li><li value="6">Test against the device with the generic model; check the saved file and the <code>dropped</code>/<code>fetched</code> log lines.</li></ol>
 <p>See <code>templates/cisco-ios.tmpl</code> (telnet + SSH, clean CLI) and <code>templates/procurve.tmpl</code> (menu/VT100, with <code>strip_ansi</code>, interrupts, a menu-or-shell branch and <code>send_match</code>) for worked examples.</p>
 </section>
 <section id="generating-a-template">
 <div class="section-kicker">09</div>
 <h2>Generating a template</h2>
 <pre><code>tools/generate_template.pl -f SESSION.hex [-t ssh|telnet] [-o OUT.tmpl]</code></pre>
+<figure class="diagram railroad"><div class="diagram-svg"><svg class="railroad-diagram" height="172" viewBox="0 0 893.5 172" width="893.5" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g transform="translate(.5 .5)">
+<g class="start">
+<path d="M20 81v20m10 -20v20m-10 -10h20" />
+</g>
+<path d="M40 91h10" />
+<g class="terminal">
+<path d="M50 91h0" />
+<path d="M240 91h0" />
+<rect height="22" rx="10" ry="10" width="190" x="50" y="80" />
+<text x="145" y="95">generate_template.pl</text>
+</g>
+<path d="M240 91h10" />
+<g class="choice">
+<path d="M250 91h0" />
+<path d="M853.5 91h0" />
+<path d="M250 91a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<g class="terminal">
+<path d="M270 61h212.25" />
+<path d="M621.25 61h212.25" />
+<rect height="22" rx="10" ry="10" width="139" x="482.25" y="50" />
+<text x="551.75" y="65">-V | --version</text>
+</g>
+<path d="M833.5 61a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<path d="M250 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+<g class="terminal">
+<path d="M270 31h246.25" />
+<path d="M587.25 31h246.25" />
+<rect height="22" rx="10" ry="10" width="71" x="516.25" y="20" />
+<text x="551.75" y="35">--help</text>
+</g>
+<path d="M833.5 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<path d="M250 91h20" />
+<g class="sequence">
+<path d="M270 91h0" />
+<path d="M833.5 91h0" />
+<g class="terminal">
+<path d="M270 91h0" />
+<path d="M307 91h0" />
+<rect height="22" rx="10" ry="10" width="37" x="270" y="80" />
+<text x="288.5" y="95">-f</text>
+</g>
+<path d="M307 91h10" />
+<path d="M317 91h10" />
+<g class="non-terminal">
+<path d="M327 91h0" />
+<path d="M440.5 91h0" />
+<rect height="22" width="113.5" x="327" y="80" />
+<text x="383.75" y="95">session.hex</text>
+</g>
+<path d="M440.5 91h10" />
+<g class="choice">
+<path d="M450.5 91h0" />
+<path d="M648.5 91h0" />
+<path d="M450.5 91h20" />
+<g class="skip">
+<path d="M470.5 91h158" />
+</g>
+<path d="M628.5 91h20" />
+<path d="M450.5 91a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M470.5 111h0" />
+<path d="M628.5 111h0" />
+<g class="terminal">
+<path d="M470.5 111h0" />
+<path d="M507.5 111h0" />
+<rect height="22" rx="10" ry="10" width="37" x="470.5" y="100" />
+<text x="489" y="115">-t</text>
+</g>
+<path d="M507.5 111h10" />
+<g class="choice">
+<path d="M517.5 111h0" />
+<path d="M628.5 111h0" />
+<path d="M517.5 111h20" />
+<g class="terminal">
+<path d="M537.5 111h12.75" />
+<path d="M595.75 111h12.75" />
+<rect height="22" rx="10" ry="10" width="45.5" x="550.25" y="100" />
+<text x="573" y="115">ssh</text>
+</g>
+<path d="M608.5 111h20" />
+<path d="M517.5 111a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<g class="terminal">
+<path d="M537.5 141h0" />
+<path d="M608.5 141h0" />
+<rect height="22" rx="10" ry="10" width="71" x="537.5" y="130" />
+<text x="573" y="145">telnet</text>
+</g>
+<path d="M608.5 141a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+</g>
+</g>
+<path d="M628.5 111a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+<g class="choice">
+<path d="M648.5 91h0" />
+<path d="M833.5 91h0" />
+<path d="M648.5 91h20" />
+<g class="skip">
+<path d="M668.5 91h145" />
+</g>
+<path d="M813.5 91h20" />
+<path d="M648.5 91a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" />
+<g class="sequence">
+<path d="M668.5 111h0" />
+<path d="M813.5 111h0" />
+<g class="terminal">
+<path d="M668.5 111h0" />
+<path d="M705.5 111h0" />
+<rect height="22" rx="10" ry="10" width="37" x="668.5" y="100" />
+<text x="687" y="115">-o</text>
+</g>
+<path d="M705.5 111h10" />
+<path d="M715.5 111h10" />
+<g class="non-terminal">
+<path d="M725.5 111h0" />
+<path d="M813.5 111h0" />
+<rect height="22" width="88" x="725.5" y="100" />
+<text x="769.5" y="115">out.tmpl</text>
+</g>
+</g>
+<path d="M813.5 111a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" />
+</g>
+</g>
+<path d="M833.5 91h20" />
+</g>
+<path class="end" d="M 853.5 91 h 20 m -10 -10 v 20 m 10 -20 v 20" />
+</g>
+<style>/* <![CDATA[ */
+svg.railroad-diagram {
+	background-color: hsl(30,20%,95%);
+}
+svg.railroad-diagram path {
+	stroke-width: 3;
+	stroke: black;
+	fill: rgba(0,0,0,0);
+}
+svg.railroad-diagram text {
+	font: bold 14px monospace;
+	text-anchor: middle;
+	white-space: pre;
+}
+svg.railroad-diagram text.diagram-text {
+	font-size: 12px;
+}
+svg.railroad-diagram text.diagram-arrow {
+	font-size: 16px;
+}
+svg.railroad-diagram text.label {
+	text-anchor: start;
+}
+svg.railroad-diagram text.comment {
+	font: italic 12px monospace;
+}
+svg.railroad-diagram g.non-terminal text {
+	/*font-style: italic;*/
+}
+svg.railroad-diagram rect {
+	stroke-width: 3;
+	stroke: black;
+	fill: hsl(120,100%,90%);
+}
+svg.railroad-diagram rect.group-box {
+	stroke: gray;
+	stroke-dasharray: 10 5;
+	fill: none;
+}
+svg.railroad-diagram path.diagram-text {
+	stroke-width: 3;
+	stroke: black;
+	fill: white;
+	cursor: help;
+}
+svg.railroad-diagram g.diagram-text:hover path.diagram-text {
+	fill: #eee;
+}
+
+/* ]]> */
+</style>
+</svg>
+</div><figcaption><code>-f</code> (the capture to read) is required; <code>-t</code> and <code>-o</code> are optional.</figcaption></figure>
 <p>It reconstructs the device and input streams from the <code>.hex</code>, infers the transport, the prompt (host and tail), whether the device is VT100 (-&gt; <code>strip_ansi</code> and an escape-consuming <code>prompt_head</code>), and the show command that was typed. It emits an annotated template with <code># TODO</code> markers for the judgment calls a single capture cannot reveal: which lines are volatile, the pager command, menu handling. <strong>The output is a draft to review and test, not a finished template.</strong></p>
-<p>It also emits <code>prompt_settle_ms</code> and <code>type_delay_ms</code> as commented <code># TODO</code> defaults (more prominently for an SSH capture). These cannot be inferred from a <code>.hex</code> &#8212; it records bytes and read framing, not timing &#8212; so they are left commented for the operator to enable and tune only if a fetch proves flaky.</p>
+<p>It also emits <code>prompt_settle_ms</code> and <code>type_delay_ms</code> as commented <code># TODO</code> defaults (more prominently for an SSH capture). These cannot be inferred from a <code>.hex</code> -- it records bytes and read framing, not timing -- so they are left commented for the operator to enable and tune only if a fetch proves flaky.</p>
 </section>
 <section id="security">
 <div class="section-kicker">10</div>
 <h2>Security</h2>
 <p>With <code>debug=on</code> the session debug log (<code>dump_log</code>) is written 0600, and passwords sent via <code>send_secret</code> are kept out of it: the shared <code>print_secret</code> helper turns <code>dump_log</code> off around the send and writes a marker. Under <code>type_delay_ms</code> the secret is typed char-by-char and still kept out of the log.</p>
-<p>Masking of secrets the DEVICE prints (config hashes, SNMP communities) is the operator&#x27;s job via <code>ignore</code> (or the <code>-m</code> option of <code>record-session.pl</code> when capturing) &#8212; review a debug log before sharing it. This is best effort.</p>
-<div class="callout warn"><div class="callout-title">Backups are sensitive</div><p>The debug-log masking does <strong>not</strong> make a backup safe to share: the SAVED CONFIG itself contains the device&#x27;s credentials &#8212; and not always hashed. SNMP communities and some routing/VPN keys (BGP, OSPF, RADIUS/TACACS, IPsec pre-shared keys) are stored in cleartext, and Cisco &quot;type 7&quot; passwords are trivially reversible. Treat every backup as sensitive and restrict the repository directory, regardless of the debug setting.</p></div>
+<p>Masking of secrets the DEVICE prints (config hashes, SNMP communities) is the operator&#x27;s job via <code>ignore</code> (or the <code>-m</code> option of <code>record-session.pl</code> when capturing) -- review a debug log before sharing it. This is best effort.</p>
+<div class="callout warn"><div class="callout-title">Backups are sensitive</div><p>The debug-log masking does <strong>not</strong> make a backup safe to share: the SAVED CONFIG itself contains the device&#x27;s credentials -- and not always hashed. SNMP communities and some routing/VPN keys (BGP, OSPF, RADIUS/TACACS, IPsec pre-shared keys) are stored in cleartext, and Cisco &quot;type 7&quot; passwords are trivially reversible. Treat every backup as sensitive and restrict the repository directory, regardless of the debug setting.</p></div>
 </section>
 <section id="limitations">
 <div class="section-kicker">11</div>
@@ -786,7 +1350,7 @@ state_password_telnet  -&gt;  state state_password_telnet</code></pre>
   })();
 </script>
 <script type="module">
-  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.16.1/dist/mermaid.esm.min.mjs";
   mermaid.initialize({ startOnLoad: true, theme: "neutral", themeVariables: { fontFamily: "'IBM Plex Sans', ui-sans-serif, sans-serif", fontSize: "14px" } });
 </script>
 </body>

@@ -2,7 +2,7 @@ fetchconfig -- README / Documentation
 =====================================
 
 A Perl script for retrieving and backing up the configuration of network devices
-at scale  -  over telnet, SSH or a device's web UI, across dozens of vendors,
+at scale -- over telnet, SSH or a device's web UI, across dozens of vendors,
 with change tracking, e-mail summaries, and a repository you can script against.
 
 Introduction
@@ -10,7 +10,7 @@ Introduction
 
 fetchconfig is a Perl script for retrieving the configuration of multiple
 devices. It has been tested under Linux, AIX and Windows (on native Windows:
-telnet, web-UI and SNMP devices only, no SSH  -  see Platform support), and
+telnet, web-UI and SNMP devices only, no SSH -- see Platform support), and
 currently supports a variety of devices, including Cisco IOS, Cisco Catalyst,
 Cisco ASA, Cisco PIX, FortiGate Firewalls, ProCurve, Alcatel Ethernet Routers
 (aka Riverstone), Dell PowerConnect Switches, Terayon 3200/3500 CMTS, Datacom
@@ -49,7 +49,7 @@ License
 =======
 
     NOTE
-    fetchconfig  -  Retrieving configuration for multiple devices Copyright (C)
+    fetchconfig -- Retrieving configuration for multiple devices Copyright (C)
     2006 - 2026 Everton da Silva Marques, Rainer Tammer and others - see CREDITS
     for more information.
 
@@ -74,26 +74,26 @@ This release is the 9.x line of fetchconfig, a continuation of upstream
 fetchconfig 0.25.
 
 Config- and command-line-compatible with 0.25. A device table and the command
-lines you used with upstream 0.25 keep working unchanged  -  the 9.x line is a
+lines you used with upstream 0.25 keep working unchanged -- the 9.x line is a
 drop-in replacement, and no existing configuration has to be rewritten to
 upgrade. New behaviour is added through new options and new models, never by
 changing the meaning of what 0.25 already understood. CHANGES.md (entry 9.56)
-summarises how the 9.x fork differs from 0.25  -  new models and transports,
+summarises how the 9.x fork differs from 0.25 -- new models and transports,
 backup-file and comparison improvements, and the command-line additions below.
 
 A few changes alter behaviour on first upgrade, even though the configuration
 itself still parses. Read these before the first run of a new version on an
 existing repository:
 
-    WARNING: v9.53  -  trailing newline (affects every device)
+    WARNING: v9.53 -- trailing newline (affects every device)
     Saved configuration files now end with a trailing newline on the last line,
     matching the device's own output (and a config downloaded from a device web
     UI). This touches every model. Because the file content changes by that one
     final byte, the first backup run after upgrading reports every device as
-    "changed" and, with changes_only, saves a fresh copy  -  a one-time effect
-    of the fix, not real drift. The second run onward compares clean.
+    "changed" and, with changes_only, saves a fresh copy -- a one-time effect of
+    the fix, not real drift. The second run onward compares clean.
 
-    WARNING: v9.55  -  the backup filename suffix must start with "."
+    WARNING: v9.55 -- the backup filename suffix must start with "."
     Starting with v9.55, filename_append_suffix must start with a "." (e.g.
     .txt). A device whose suffix lacks the leading dot, or contains / or
     whitespace, now fails its backup with an error and writes nothing. Fix any
@@ -102,8 +102,8 @@ existing repository:
     fetchconfig.pl -S to find devices whose existing backups already mix
     suffixes.
 
-    NOTE: v9.65  -  generic-model template grammar (generic model only)
-    This affects only the template-driven generic model, which postdates 0.25  -
+    NOTE: v9.65 -- generic-model template grammar (generic model only)
+    This affects only the template-driven generic model, which postdates 0.25 --
     a 0.25 device table has no templates to migrate. Since v9.65 every template
     state is declared with the state keyword, including the per-transport entry
     states, so a template written for v9.64 or earlier no longer parses. To
@@ -119,7 +119,7 @@ In a hurry? QUICK-INSTALL has the essential steps with no fuss; the sections
 below are the full reference.
 
 1. fetchconfig.pl expects a Perl interpreter at /usr/bin/perl.
-2. Install the Perl modules you need  -  see Perl module requirements. Most are
+2. Install the Perl modules you need -- see Perl module requirements. Most are
    in the Perl core (5.26+); the non-core ones are Net::Telnet and Net::SMTP
    (every run), Net::OpenSSH (SSH devices), LWP::UserAgent/HTTP::Request::Common
    (web-UI models), and Net::SNMP (procurve-snmp and SNMP device inventory on
@@ -133,7 +133,7 @@ below are the full reference.
     # fetchconfig is now available under /usr/local/fetchconfig
 
 1. fetchconfig.pl expects to find a Perl interpreter in the PATH.
-2. Install the Perl modules you need  -  see Perl module requirements. Most are
+2. Install the Perl modules you need -- see Perl module requirements. Most are
    in the Perl core (5.26+); the non-core ones are Net::Telnet and Net::SMTP
    (every run), Net::OpenSSH (SSH devices), LWP::UserAgent/HTTP::Request::Common
    (web-UI models), and Net::SNMP (procurve-snmp and SNMP device inventory on
@@ -145,7 +145,7 @@ below are the full reference.
    behaves as on Linux. See Platform support.
 3. Unpack the fetchconfig tarball at a suitable location. From the command line,
    gzip (http://www.gzip.org) and tar
-   (http://gnuwin32.sourceforge.net/packages/tar.htm) can be used  -  or a GUI
+   (http://gnuwin32.sourceforge.net/packages/tar.htm) can be used -- or a GUI
    archiver such as WinZip.
 
     :: fetchconfig tarball available at c:\temp\fetchconfig-0.0.tar.gz
@@ -157,7 +157,7 @@ below are the full reference.
 
     NOTE: Tarball name is a placeholder
     fetchconfig-0.0.tar.gz (and the unpacked fetchconfig-0.0 directory) above
-    are placeholders  -  replace them with the actual name of the release you
+    are placeholders -- replace them with the actual name of the release you
     downloaded. The name varies by how you obtained it: a GitHub release or tag
     download, for example, is named for the tag or commit rather than 0.0.
 
@@ -183,7 +183,7 @@ POSIX facilities and are unavailable; everything else works normally.
   containing folder's NTFS ACLs.
 
     NOTE: Cygwin / WSL
-    Under Cygwin or WSL, fetchconfig behaves as on Linux  -  SSH, diffs and
+    Under Cygwin or WSL, fetchconfig behaves as on Linux -- SSH, diffs and
     parallel fetch all work.
 
 Perl module requirements
@@ -195,21 +195,21 @@ modules it uses are in the Perl core on those versions and need no separate
 installation (Text::ParseWords, POSIX, IO::Handle, Time::HiRes, MIME::Base64,
 FindBin, File::Temp, File::Path, File::Basename, File::Compare, Getopt::Long,
 Digest::SHA). The modules below are not in the core and must be installed
-separately  -  but only if you use the devices that need them.
+separately -- but only if you use the devices that need them.
 
 Module(s)                              Needed for
 -------------------------------------  -----------------------------------------
 Net::Telnet                            Every run. Telnet devices, and also
                                        driving the pseudo-terminal for all SSH
-                                       devices - in practice fetchconfig cannot
+                                       devices -- in practice fetchconfig cannot
                                        back up any device without it.
 Net::SMTP                              Every run. Part of the core libnet
                                        distribution (core since Perl 5.7.3), so
                                        no separate installation is needed.
                                        fetchconfig loads its reporting code on
-                                       every run - it writes the per-device
+                                       every run -- it writes the per-device
                                        status file even when no e-mail is
-                                       configured - so this must be present
+                                       configured -- so this must be present
                                        regardless. No SMTP connection is made
                                        unless an email: line is configured.
 Net::OpenSSH                           All SSH-based models: cisco-ios-ssh,
@@ -258,12 +258,12 @@ for every device, and stores the configuration files under the repository.
 
 A relative -devices= name is looked for in the current directory first, then
 beside fetchconfig.pl (its own directory), so a device table kept with the
-script is found from any working directory  -  a cron job, say  -  without a cd
+script is found from any working directory -- a cron job, say -- without a cd
 first. An absolute path is used exactly as given.
 
 By default the devices are fetched one after another, in device-table order.
 With many devices the run time is dominated by the network sessions; -P N
-fetches N devices concurrently  -  see Parallel fetching. On native Windows -P N
+fetches N devices concurrently -- see Parallel fetching. On native Windows -P N
 always runs sequentially (no fork; see Platform support).
 
 Device table
@@ -303,8 +303,8 @@ directory: (see Directory allowlist) and pw: (see Credential aliases).
 Line syntax
 -----------
 
-The device-table line forms as syntax (railroad) diagrams  -  follow each path
-left->right; a branch is an alternative, and an item the line skips past is
+The device-table line forms as syntax (railroad) diagrams -- follow each path
+left to right; a branch is an alternative, and an item the line skips past is
 optional:
 
 [syntax diagram: devtable-line - see the HTML documentation]
@@ -314,7 +314,7 @@ A line is a `default:` options line, a device line (**model first**, then the un
 `options` on a `default:` or device line are comma-separated `key=value` pairs (e.g. `user=backup,pass=secret,keep=10`).
 
 [syntax diagram: devtable-directives - see the HTML documentation]
-The control directives: `email:`, `db:`, `directory:` (`<type> $TAG path`  -  `$TAG` and `path` are required; only `fetch_run`/`report` may instead be `none`) and `pw:`.
+The control directives: `email:`, `db:`, `directory:` (`<type> $TAG path` -- `$TAG` and `path` are required; only `fetch_run`/`report` may instead be `none`) and `pw:`.
 
 Device table on the command line
 ================================
@@ -366,7 +366,7 @@ whether or not an allowlist is present. Since v9.68 each distinct non-system
 repository=, template_dir= and on_fetch_run directory in use is then reported
 once per run as warning: ... has no directory: allowlist entry (unrestricted
 ...), so you can see which paths are unrestricted and decide whether to add a
-directory: section (a system directory never reaches this warning  -  it is
+directory: section (a system directory never reaches this warning -- it is
 rejected first). With at least one present, every repository= and template_dir=
 used by a device (or inherited from a default: line) must be allowed:
 
@@ -399,18 +399,18 @@ fetchconfig.pl can e-mail a summary of a run's backup results as an HTML table
 optional: unless an email: line is present, no SMTP connection is ever
 attempted.
 
-The summary carries two small count tables  -  a backup Statistics table
+The summary carries two small count tables -- a backup Statistics table
 (success/failed, changed/unchanged/...) and, directly below it, an Inventory
 table counting the per-device SNMP inventory outcome (success / failed / N/A /
-not due, summing to the device total)  -  followed by the per-device table whose
+not due, summing to the device total) -- followed by the per-device table whose
 last column, Inventory, shows each device's state: success (green), failed
 (red), N/A (no SNMP configured, grey), or not due (an snmp_inventory_interval
-skip  -  the read was not due this run, amber). Devices with no SNMP inventory
+skip -- the read was not due this run, amber). Devices with no SNMP inventory
 simply show N/A.
 
 The message is laid out as a white rounded card on a grey canvas, with a
 dark-blue (#1f4e79) header bar carrying a small logo and "fetchconfig vX.Y", and
-the copyright footer below the card  -  matching the fetchconfig-web mails. The
+the copyright footer below the card -- matching the fetchconfig-web mails. The
 header logo is embedded in the message as a multipart/related inline image
 (Content-ID <fcwlogo>); it is independent of the report_logo= used inside the
 on-disk HTML report, which is unchanged. The message is multipart: the HTML part
@@ -435,7 +435,7 @@ to        Mandatory    Recipient who receives the status of every device backed
                        up in the run. Multiple addresses are separated by ; (not
                        a comma, since commas already separate options).
 smtp      Mandatory    SMTP server, as host or host:port (default port 25).
-                       Plain SMTP only - no encryption.
+                       Plain SMTP only -- no encryption.
 user      Optional     SMTP AUTH LOGIN username.
 password  Optional     SMTP AUTH LOGIN password. Only used (and AUTH attempted)
                        when user is also given.
@@ -448,19 +448,19 @@ footer    Optional     Copyright/attribution text shown in the summary e-mail's
 port      Optional     TCP port of the SMTP server; works with every tls
                        setting. Precedence: an explicit port= beats a port given
                        as part of the host (smtp=mail.acme.com:587), which beats
-                       the default. The default follows the TLS mode - 25 for
-                       off/starttls, 465 for ssl - so tls=ssl works without also
-                       setting the port. Must be 1-65535.
+                       the default. The default follows the TLS mode -- 25 for
+                       off/starttls, 465 for ssl -- so tls=ssl works without
+                       also setting the port. Must be 1-65535.
 tls       Optional     Transport security for the SMTP connection: off (default,
                        plain SMTP), starttls (connect in clear, upgrade with
                        STARTTLS; typically port 25/587) or ssl (TLS from the
                        start; typically port 465). Both TLS modes need
                        IO::Socket::SSL (and Net::SSLeay); plain SMTP needs
                        neither. If TLS is requested but unavailable, or the
-                       handshake fails, the mail is not sent - fetchconfig never
-                       falls back to plaintext. AUTH LOGIN sends the password
-                       base64-encoded (not encrypted), so use tls whenever the
-                       server is not on a trusted network.
+                       handshake fails, the mail is not sent -- fetchconfig
+                       never falls back to plaintext. AUTH LOGIN sends the
+                       password base64-encoded (not encrypted), so use tls
+                       whenever the server is not on a trusted network.
 
 email: may be repeated; later values overwrite earlier ones for the same key
 (same rule as default:). A value may be wrapped in double quotes to include a
@@ -484,7 +484,7 @@ run, including overridden ones.
 
 Only reflects a changed-vs-previous comparison for devices where the run already
 performs one (changes_only=1, or on_fetch_run/on_fetch_cat set); for other
-devices it is reported as n/a  -  no extra repository scan is performed just for
+devices it is reported as n/a -- no extra repository scan is performed just for
 this report.
 
 Change reports
@@ -504,41 +504,41 @@ with a link to the full report. The report directory is presented by
 fetchconfig-web (view/download/delete) and is not meant to be served to users
 directly. Options on email: lines:
 
-- report_dir=$REP1  -  the report directory (a report allowlist entry).
-- write_report=on|off  -  write the report. With on and no from=/to=/smtp=, only
+- report_dir=$REP1 -- the report directory (a report allowlist entry).
+- write_report=on|off -- write the report. With on and no from=/to=/smtp=, only
   the report is written (no e-mail).
-- email_max_diff=N  -  embed up to N changed devices' diffs in the e-mail
+- email_max_diff=N -- embed up to N changed devices' diffs in the e-mail
   (device-table order). Default 0 (no diffs); 0 or unset = none.
-- web_report_url=URL  -  base URL of fetchconfig-web (the CGI itself, no query
+- web_report_url=URL -- base URL of fetchconfig-web (the CGI itself, no query
   string, e.g. https://host/cgi-bin/fetchconfig-web.cgi); fetchconfig appends
   ?action=view_report&file=<report> automatically for the e-mail's full-report
   link (emitted only when a report was written; any query string already on the
   value is ignored).
-- report_logo=FILE|none  -  a logo in report_dir, embedded (self-contained),
+- report_logo=FILE|none -- a logo in report_dir, embedded (self-contained),
   recommended 250x50 px.
-- report_days=N  -  prune reports older than N days (only if N>1), by exact
+- report_days=N -- prune reports older than N days (only if N>1), by exact
   filename.
-- mask_secrets=on|off  -  mask common secret forms in diffs (default on); master
+- mask_secrets=on|off -- mask common secret forms in diffs (default on); master
   switch for all hiding.
-- report_hide=<regex>  -  additional custom regex (one per line, accumulates);
+- report_hide=<regex> -- additional custom regex (one per line, accumulates);
   the matched substring becomes ****. Governed by mask_secrets.
 
 Device states in the report: initial (first backup, no diff), Changed (diff
 shown), Unchanged, Failed, and diff-unavailable (a changed device whose previous
 backup could not be read).
 
-Secret masking is best effort  -  it masks common Cisco/ProCurve forms after
+Secret masking is best effort -- it masks common Cisco/ProCurve forms after
 diffing, on both old and new lines (a rotated secret shows as **** -> ****), but
 is vendor-incomplete. The built-in forms include SNMP community, type-5/7
 secrets, enable secret hashes, key-string, pre-shared-key, wpa-psk,
 wpa-passphrase, a bare key <hex> and the Hirschmann passwd <user> :vN:<hash>:
 form (username kept, hash masked). Reports and report e-mails must be treated as
 sensitive; the stored configs in the repository still contain cleartext
-credentials regardless of report masking  -  the report only masks what it
+credentials regardless of report masking -- the report only masks what it
 displays, not what is stored.
 
 Custom patterns. For secrets the built-ins miss, add regexes with report_hide,
-one per line  -  only the substring each regex matches becomes ****, so match
+one per line -- only the substring each regex matches becomes ****, so match
 just the value (a fixed-width lookbehind keeps the keyword):
 
     email: report_hide=(?<=wpa-passphrase )\S+
@@ -549,9 +549,9 @@ over-match (e.g. (?<=secret )\S+ also fires inside my-secret). Patterns
 accumulate; comment a line out to disable it. They are governed by mask_secrets
 (with mask_secrets=off nothing is hidden), and an invalid regex is logged and
 skipped. For report_hide the whole rest of the line is taken verbatim as the
-regex  -  no comma splitting, no quote stripping, no space trimming  -  so a
-regex may contain commas (e.g. {16,}), = and spaces with no escaping. Do not
-wrap it in quotes (they would become part of the pattern). One regex per line.
+regex -- no comma splitting, no quote stripping, no space trimming -- so a regex
+may contain commas (e.g. {16,}), = and spaces with no escaping. Do not wrap it
+in quotes (they would become part of the pattern). One regex per line.
 
 Each device's diff is wrapped in an armored <div class="device-diff"
 data-device="<id>" id="dev-<id>"> with a stable structure, so fetchconfig-web
@@ -562,7 +562,7 @@ Report directory setup. So that fetchconfig-web (running as the web server's
 user/group) can read and manage the reports, set the report directory's group to
 the web server's group and set the setgid bit, e.g. chgrp <webgroup>
 /var/www/fetchconfig/reports and chmod g+s /var/www/fetchconfig/reports. With
-g+s, each report file inherits the directory's group automatically  -
+g+s, each report file inherits the directory's group automatically --
 fetchconfig needs no special privileges and does not change ownership itself.
 
 Backup-history database (optional)
@@ -657,16 +657,16 @@ everything was written, red when records are still buffered for a later run, and
 grey (history export not configured) when no db: is set.
 
 Backfilling existing backups. When you first enable db:, only new runs populate
-the database  -  the backups already on disk are not in it. Run --db-backfill
+the database -- the backups already on disk are not in it. Run --db-backfill
 once to reconstruct the history from those files: one backup_versions row (its
 sha1 recomputed from the file, identical to a live save) and one backup_runs row
 per stored backup, plus a backup_current row for each device not yet recorded.
 It is idempotent and repeatable, never overwrites a row a live run wrote, and -T
-previews the counts. Only saved backups can be rebuilt  -  the dense run history
+previews the counts. Only saved backups can be rebuilt -- the dense run history
 (unchanged or failed runs leave no file) accrues from live runs afterwards.
 
 Per-version line deltas. Each backup_versions row can carry lines_added and
-lines_removed  -  the +added/-removed of the ignore-normalized diff against the
+lines_removed -- the +added/-removed of the ignore-normalized diff against the
 device's previous version, so a same-length edit is not reported as a zero-byte
 change. The two columns belong to the fetchconfig-web 2.12 schema; the engine
 checks once per run whether they exist and writes them only then, so an older
@@ -680,7 +680,7 @@ runs count the normalized view.
 Device support
 ==============
 
-Known to be supported  -  not a comprehensive list. Other devices and versions
+Known to be supported -- not a comprehensive list. Other devices and versions
 are likely to work but haven't been verified.
 
     NOTE: Windows
@@ -695,14 +695,14 @@ Model name         Devices / OS supported
 3com-msr           3Com MSR routers
 acme               Oracle Acme Packet
 aruba-cx-ssh       Aruba CX switches (AOS-CX, SSH; observed on PL.10.17).
-                   Administrator account required - AOS-CX has no enable, an
+                   Administrator account required -- AOS-CX has no enable, an
                    operator's > prompt is reported as an error. Also backs up
                    HPE Aruba Networking wireless access points running AOS-8
                    (confirmed on an AP model 515, AOS-8 8.13.2.2).
 cisco-asa          Cisco ASA firewalls
 cisco-asa-ssh      Cisco ASA over SSH (the SSH counterpart of cisco-asa)
 cisco-cat          CatOS switches
-cisco-ios          IOS routers - 2500 series, 2600 series, 2800 series, CS-516
+cisco-ios          IOS routers -- 2500 series, 2600 series, 2800 series, CS-516
                    (with show_cmd=wrterm)
 cisco-ios-ssh      Cisco IOS over SSH (the SSH counterpart of cisco-ios)
 cisco-iosxr        Cisco IOS XR
@@ -723,17 +723,17 @@ mediant-sbc        AudioCodes Mediant SBC / gateway with the current Cisco-style
                    if no SSH service answers, never after an authentication
                    failure). Reads show running-config full from the privileged
                    prompt after enable; pager disabled per session. Not the
-                   older menu-style CLI - that is mediant.
+                   older menu-style CLI -- that is mediant.
 mikrotik           MikroTik routers
 nec-univerge-ix    NEC Univerge IX
 nexus-ssh          Cisco Nexus switches (NX-OS, SSH; observed on 10.4(7)).
-                   Administrator account required - NX-OS has no enable, a >
+                   Administrator account required -- NX-OS has no enable, a >
                    prompt is reported as an error. The !Time: header line
                    changes on every run and is ignored by changes_only.
 parks              Parks 209R
 planet-ssh         PLANET managed switches (Cisco-IOS-like CLI, SSH; observed on
                    IGS-4215-16P2T2S and IGS-5225-8P4S, also reported working on
-                   the M-Series - with or without the switch's own
+                   the M-Series -- with or without the switch's own
                    Username/Password dialog after the SSH login, with or without
                    a "Building configuration..." banner, and whether one or two
                    exits end the session)
@@ -742,19 +742,19 @@ procurve-snmp      HP ProCurve ProVision, incl. the older 4000M/8000M chassis,
                    over SNMP+TFTP (no CLI needed). See ProCurve SNMP backups.
 procurve-ssh       HP ProCurve switches over SSH (the SSH counterpart of
                    procurve; also handles a hostname containing spaces)
-procurve-web-1700  HP ProCurve 1700 series (1700-8, 1700-24; HTTP web UI -
+procurve-web-1700  HP ProCurve 1700 series (1700-8, 1700-24; HTTP web UI --
                    web-managed only, no CLI). See Web UI backups.
 riverstone         Alcatel Ethernet Router 3100 (Riverstone RS3100)
 tellabs-msr        Tellabs MSR routers
 terayon-os         Terayon 3200/3500 CMTS
 tplink-web-sg105e  TP-Link Easy Smart switches (TL-SG105E, TL-SG105PE and
-                   siblings, HTTP web UI - these switches have no CLI). See Web
+                   siblings, HTTP web UI -- these switches have no CLI). See Web
                    UI backups.
 zyxel              Zyxel switches (Cisco-IOS-like CLI, telnet)
 
 Need a device that isn't listed? Two routes: describe it with a
  template (see Template-driven model below),
- or write a per-device Perl model  -  see
+ or write a per-device Perl model -- see
  How to add a model (How-To-add-a-model.html).
 
 Template-driven model (generic)
@@ -790,12 +790,12 @@ A template can be checked without a device:
 
     ./fetchconfig.pl --check-template templates/cisco-ios.tmpl
 
-The argument must be the full path to the .tmpl file  -  a bare template name is
+The argument must be the full path to the .tmpl file -- a bare template name is
 not resolved, because the same name can exist in different template_dir
 directories. This runs the grammar and the load-time validator (self-loops, goto
 targets, capture markers, reachability, transport entry) and prints ok or the
 errors; it exits 0 ok, 1 errors, 2 file problem, and needs no device table. It
-is a structural check only  -  a template that passes may still need adjusting
+is a structural check only -- a template that passes may still need adjusting
 against the real device.
 
 To list the templates available to the loaded devices:
@@ -806,18 +806,18 @@ To list the templates available to the loaded devices:
 the default template directory, and prints the template names it finds,
 numbered, one per line. Exit 0 if any template is found, 1 if none.
 
-The generic model's device-table options  -  and the template-only directives  -
+The generic model's device-table options -- and the template-only directives --
 are listed under Per-model option tables in the Options reference.
 
     Further reading
     The generic model and its tools are documented separately:
 
-    - README.generic-model (README.generic-model.html)  -  the generic model &
+    - README.generic-model (README.generic-model.html) -- the generic model &
     template engine: architecture, template grammar, execution semantics,
     writing and generating templates, and the record-session.pl capture tool
-    - How to add a model (How-To-add-a-model.html)  -  writing a new per-device
+    - How to add a model (How-To-add-a-model.html) -- writing a new per-device
     Perl model (the alternative to a template)
-    - README.fc-snmp-inventory (README.fc-snmp-inventory.html)  -  the read-only
+    - README.fc-snmp-inventory (README.fc-snmp-inventory.html) -- the read-only
     tools/fc-snmp-inventory.pl SNMP inventory probe: what a device exposes, what
     the inventory feature derives from it, and which snmp-profiles.conf
     directive to add when onboarding a new device or vendor
@@ -848,7 +848,7 @@ devices and the network tolerate, not by the backup host.
     While a worker fetches, everything it writes to stdout and stderr is
     buffered; when the device finishes, the parent copies that buffer to the
     real streams in one uninterrupted block. One device's output is therefore
-    never mixed with another's  -  each block looks exactly as in a sequential
+    never mixed with another's -- each block looks exactly as in a sequential
     run. Two consequences: blocks appear in completion order, not table order;
     and a device's lines appear when it finishes, not live. At -P 1 nothing is
     buffered and behaviour is unchanged.
@@ -863,8 +863,8 @@ workers.
 
 Sizing N. Start at 10 and raise it while watching for devices that refuse or
 delay logins: the limits are the switches' concurrent-session caps, the
-TACACS+/RADIUS rate, and the links to remote sites  -  not the backup host.
-10-25 is typical. -P applies to fetching only and cannot be combined with the
+TACACS+/RADIUS rate, and the links to remote sites -- not the backup host. 10-25
+is typical. -P applies to fetching only and cannot be combined with the
 lookup/maintenance modes, which stay single-process.
 
 On native Windows there is no fork, so -P always runs sequentially (N>1 is
@@ -873,7 +873,7 @@ reduced to -P 1); see Platform support.
 Web UI backups (TP-Link Easy Smart, ProCurve 1700)
 ==================================================
 
-Some switches have no CLI at all  -  TP-Link Easy Smart switches (TL-SG105E,
+Some switches have no CLI at all -- TP-Link Easy Smart switches (TL-SG105E,
 TL-SG105PE and siblings) and the HP ProCurve 1700 series. The tplink-web-sg105e
 and procurve-web-1700 models retrieve the config the same way a browser does on
 the switch's config backup page: they log in over plain HTTP (the switches offer
@@ -881,7 +881,7 @@ no HTTPS), download the config file, and log out again. The two models share
 their HTTP plumbing (AbstractHTTP.pm); the login, download and logout requests
 are per device, taken from packet captures of real browser sessions.
 
-TP-Link: both session mechanisms seen on real devices are handled  -  the
+TP-Link: both session mechanisms seen on real devices are handled -- the
 TL-SG105E binds the login session to the client's IP address, the TL-SG105PE v2
 uses a session cookie. Either way the switch only allows a limited number of
 concurrent logins; if it reports the login table as full, the backup of that
@@ -892,7 +892,7 @@ binds the session to the client's IP address.
 
     WARNING: Secrets in clear
     The 1700's switch.cfg contains the SNMP communities and, apparently, the
-    manager password in clear  -  protect the repository accordingly.
+    manager password in clear -- protect the repository accordingly.
 
 The downloaded config is an opaque binary file, not text. It is stored uuencoded
 (begin 644 <name>.cfg ... end) so that it fits the text-based repository, the
@@ -916,7 +916,7 @@ The older HP ProCurve ProVision chassis (4000M, 8000M) can only be managed
 remotely through a VT100 menu, which is not usable for scripted backup. They
 will, however, export a text copy of their configuration over TFTP when told to
 over SNMP, and that is what procurve-snmp does. It is a transport unlike the
-other models  -  no shell and no web UI, but SNMP plus TFTP  -  and so has no
+other models -- no shell and no web UI, but SNMP plus TFTP -- and so has no
 user/pass: the credential is the SNMP read-write snmp_community (renamed from
 community in 9.80).
 
@@ -929,14 +929,14 @@ server open.
     procurve-snmp now uses the shared snmp_* option namespace (see SNMP device
     inventory): community -> snmp_community, and the SNMP timeout is
     snmp_timeout (no longer the shared telnet/SSH timeout). snmp_timeout
-    defaults to 5 s, down from the old implicit timeout=30  -  set
+    defaults to 5 s, down from the old implicit timeout=30 -- set
     snmp_timeout=30 on these lines to keep the former behaviour, especially if
     the TFTP export is slow. A site that keeps a separate read-write community
     can set snmp_write_community; otherwise snmp_community must be read-WRITE
     for this model. Update affected device-table lines when upgrading.
 
     NOTE: browse vs. running-config
-    The default remote_file=browse produces a human-readable report  -  fine for
+    The default remote_file=browse produces a human-readable report -- fine for
     backup and change tracking, but a display export, not a file that can be
     TFTP'd back to restore the switch. Later ProVision models also accept
     remote_file=running-config, a replayable config.
@@ -950,15 +950,15 @@ SNMP device inventory
 =====================
 
 During a normal backup run, fetchconfig can also collect a hardware inventory of
-each device over SNMP  -  vendor, model, serial number, OS version, and the
+each device over SNMP -- vendor, model, serial number, OS version, and the
 serial-bearing parts (stack members, modules, power supplies, and optionally
-optics)  -  and write it to the fetchconfig-web dashboard database (schema
-2.15). It is model-independent: one collector runs for every model, reading the
+optics) -- and write it to the fetchconfig-web dashboard database (schema 2.15).
+It is model-independent: one collector runs for every model, reading the
 standard ENTITY-MIB physical table plus the system group, so it works across
 vendors without per-model parsing.
 
 Inventory is entirely opt-in and off by default: it runs for a device only when
-SNMP credentials are configured for it  -  snmp_community (or
+SNMP credentials are configured for it -- snmp_community (or
 snmp_write_community) for SNMPv1/v2c, or snmp_user for SNMPv3. A read-WRITE
 community reads fine, so a procurve-snmp device that carries only
 snmp_write_community is inventoried too (the read session falls back to it). It
@@ -972,9 +972,9 @@ failure is a warning unless snmp_fatal=on.
     (fetchconfig-web-dbsetup.pl --upgrade, schema 2.15). The engine only writes
     them, through the same store-and-forward outbox as the backup-history DB.
     Against a database not yet migrated to 2.15 the inventory writes are
-    silently skipped  -  backups and backup history are unaffected. The two
-    later additions need a newer schema and are written only where the column
-    exists: per-component firmware/ROMMON (fw_version) needs 2.16, and the
+    silently skipped -- backups and backup history are unaffected. The two later
+    additions need a newer schema and are written only where the column exists:
+    per-component firmware/ROMMON (fw_version) needs 2.16, and the
     sysName/sysLocation/sysContact headline needs 2.17 (the engine probes for
     each and omits it against an older DB, so one engine build runs against
     2.15/2.16/2.17).
@@ -983,16 +983,16 @@ SNMP options
 ------------
 
 All of these are ordinary device-table options: set them on a model's default:
-line (shared) and override per device as needed  -  except snmp_profile_file,
+line (shared) and override per device as needed -- except snmp_profile_file,
 which is default:-only (see its note below).
 
 Option                   Default                     Meaning
------------------------  --------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------  --------------------------  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 snmp_community           (none)                      SNMP read community (v1/v2c). Its presence enables inventory. Secret. For procurve-snmp it must be read-WRITE.
 snmp_write_community     = snmp_community            Read-WRITE community. Used by procurve-snmp to arm the TFTP export, and also enables/serves the inventory read when no snmp_community is set. Secret.
 snmp_version             2c                          1, 2c, or 3.
 snmp_port                161                         SNMP agent UDP port.
-snmp_timeout             5                           Per-request timeout, seconds (SNMP-specific  -  not the telnet/SSH timeout).
+snmp_timeout             5                           Per-request timeout, seconds (SNMP-specific -- not the telnet/SSH timeout).
 snmp_retries             1                           Retries per request.
 snmp_max_repetitions     25                          GET-BULK max-repetitions for the ENTITY-MIB walk (v2c/v3). Higher = fewer round-trips on a large stack; lower it only if an agent rejects a big bulk response. Ignored for v1 (no GET-BULK).
 snmp_user                (none)                      SNMPv3 user. Its presence enables inventory.
@@ -1005,14 +1005,14 @@ snmp_inventory           on                          Master switch (boolean: on/
 snmp_inventory_level     1                           1 = chassis + modules + power supplies; 2 also captures transceivers/optics (higher churn).
 snmp_inventory_history   on                          Boolean (on/off, 1/0). Whether a hardware/OS change appends an audit row to the inventory history.
 snmp_fatal               off                         Boolean (on/off, 1/0). on makes a failed inventory attempt a device error (exit 11); the config backup is never affected.
-snmp_inventory_interval  0                           Seconds. 0 (default) collects inventory every run. When set, a run skips the SNMP read if the last successful inventory for the device is younger than this, and carries that result forward (DB and .status unchanged)  -  so config backups stay fast on a device whose SNMP inventory is slow. A failed or missing prior forces a fresh read. E.g. 86400 = at most once a day.
-snmp_profile_file        shipped snmp-profiles.conf  Optional override for the vendor/model profile file (vendor, model, oid and override lines keyed by sysObjectID or enterprise number). default:-only  -  see the note below.
+snmp_inventory_interval  0                           Seconds. 0 (default) collects inventory every run. When set, a run skips the SNMP read if the last successful inventory for the device is younger than this, and carries that result forward (DB and .status unchanged) -- so config backups stay fast on a device whose SNMP inventory is slow. A failed or missing prior forces a fresh read. E.g. 86400 = at most once a day.
+snmp_profile_file        shipped snmp-profiles.conf  Optional override for the vendor/model profile file (vendor, model, oid and override lines keyed by sysObjectID or enterprise number). default:-only -- see the note below.
 
     NOTE: snmp_profile_file is a default:-only option
     snmp_profile_file may be set only on a default: line, never on a device
     line. One file serves the whole fleet (it can list many vendors/models), and
     the parsed file is cached process-wide, so a value on a device line would
-    not take effect anyway  -  the engine therefore ignores a device-line
+    not take effect anyway -- the engine therefore ignores a device-line
     snmp_profile_file and logs a warning. It is the only snmp_* (and, currently,
     the only device-table) option restricted this way; every other snmp_* option
     is usable on both default: and device lines.
@@ -1025,7 +1025,7 @@ Stacks are reported with every member's serial; the dashboard shows
 make/model/serial/OS and, per device, a disabled / successful / failed state.
 Each run also logs one per-device line for the inventory outcome (SNMP inventory
 read successful (...) in N secs, read failed after N secs: ..., or disabled),
-alongside the config-retrieval line  -  note the config-retrieval time does not
+alongside the config-retrieval line -- note the config-retrieval time does not
 include the SNMP work, which the inventory line times separately.
 
 The same per-device state and headline are also written to the <dev_id>.status
@@ -1036,8 +1036,8 @@ values. A device not configured for inventory writes no inventory* keys. The
 full component list and change history live only in the database.
 
 backup_duration_sec (in .status, and the duration in the summary and the history
-DB) is the whole per-device time  -  config fetch plus the SNMP inventory
-collection  -  so a dashboard spinner keyed on it reflects the real wall-clock,
+DB) is the whole per-device time -- config fetch plus the SNMP inventory
+collection -- so a dashboard spinner keyed on it reflects the real wall-clock,
 not just the config fetch. The two per-device log lines break the total down
 (config retrieval took N secs + SNMP inventory read ... in N secs).
 
@@ -1045,16 +1045,16 @@ Performance: on a large stack most of the entPhysicalTable is ports and sensors
 the inventory never stores, and some agents (notably HPE Comware IRF stacks)
 serve that table slowly. So on v2c/v3 the collector GET-BULK-walks only
 entPhysicalClass (the one column it must read for every row) and then GETs the
-descriptive columns for just the parts it keeps  -  chassis, modules, power
-supplies (and transceivers at level 2)  -  instead of pulling every column for
+descriptive columns for just the parts it keeps -- chassis, modules, power
+supplies (and transceivers at level 2) -- instead of pulling every column for
 every port. snmp_max_repetitions (default 25) tunes the class walk; raise it
 (e.g. 50-100) on a slow agent to cut round-trips. On v1 (GET-NEXT only, no
-GET-BULK) it falls back to a full per-column walk and is unavoidably slower  -
+GET-BULK) it falls back to a full per-column walk and is unavoidably slower --
 prefer v2c/v3 for inventory. Some agents (again, Comware IRF stacks) serve the
 entPhysicalClass pass slowly no matter how it is batched; if a device's
 inventory stays costly and its hardware rarely changes, set
 snmp_inventory_interval so the slow read runs only every so often (e.g. once a
-day) while config backups stay fast every run  -  the last inventory is carried
+day) while config backups stay fast every run -- the last inventory is carried
 forward in between.
 
 Identification and best-effort fallbacks
@@ -1065,29 +1065,29 @@ with fallbacks for devices whose ENTITY-MIB is sparse (notably the old menu-only
 ProCurve chassis such as the 4000M/8000M, which report a chassis descr but no
 serial and no software rev):
 
-- vendor  -  the canonical name from the vendor registry in snmp-profiles.conf
+- vendor -- the canonical name from the vendor registry in snmp-profiles.conf
   (matched by sysObjectID, full or longest prefix, then enterprise number;
   built-in: Cisco, HP, Hirschmann (Belden), Zyxel Communications, PLANET
   Technology Corporation, Aruba Networks, HPE Comware, HPE Aruba Networking),
   else the ENTITY entPhysicalMfgName as reported, else unknown. The raw
   entPhysicalMfgName is always kept too, as vendor_raw.
-- model  -  ENTITY entPhysicalModelName, else entPhysicalDescr, else a
+- model -- ENTITY entPhysicalModelName, else entPhysicalDescr, else a
   sysObjectID -> model lookup from the profile file's model lines (built-in: the
   4000M J4121A and 8000M J4110A). Add more with model <sysObjectID> <name>.
-- os_version  -  ENTITY software/firmware rev, else a best-effort parse of
+- os_version -- ENTITY software/firmware rev, else a best-effort parse of
   sysDescr (revision C.09.30, Version 17.12.04, ...).
-- sysName / sysLocation / sysContact  -  the device's own configured name,
+- sysName / sysLocation / sysContact -- the device's own configured name,
   location and contact (SNMPv2-MIB system group), read on every device
   regardless of ENTITY-MIB and stored verbatim (device_inventory, web schema
   2.17; the engine writes them only when those columns exist). These are
-  current-state only  -  a rename or relocation does not write a change-history
+  current-state only -- a rename or relocation does not write a change-history
   row.
-- member_count  -  the number of serial-bearing chassis (a stack counts its
+- member_count -- the number of serial-bearing chassis (a stack counts its
   members); when no chassis carries a serial, the count of physical chassis
   entities instead, so a lone serial-less chassis is 1.
 
 Each stored component carries its own running software (entPhysicalSoftwareRev)
-and firmware/ROMMON (entPhysicalFirmwareRev) revisions  -  so a stack's
+and firmware/ROMMON (entPhysicalFirmwareRev) revisions -- so a stack's
 per-member IOS and ROMMON are both recorded (the firmware goes to
 device_inventory_component.fw_version, web schema 2.16; the engine populates it
 only when that column exists and the agent returns a non-empty value, mostly
@@ -1103,8 +1103,8 @@ model/serial/OS/hardware revision are harvested exactly like a normal chassis
 (and counted as a member). A device with a real chassis keeps it and ignores the
 stack entry, which there is only a logical container.
 
-Devices with no ENTITY-MIB at all  -  e.g. Hirschmann classic RS/MACH switches,
-which keep their identity in a private MIB  -  are not marked failed as long as
+Devices with no ENTITY-MIB at all -- e.g. Hirschmann classic RS/MACH switches,
+which keep their identity in a private MIB -- are not marked failed as long as
 they answer the system group. The collector records a one-device headline:
 vendor from the sysObjectID enterprise, plus model/serial/OS read from the
 vendor's private MIB when snmp-profiles.conf has oid lines for it. An oid line
@@ -1116,8 +1116,8 @@ first capture group is taken from the raw value:
     oid os_version 248  1.3.6.1.4.1.248.14.1.1.2.0  SW:\s*(\S+)
 
 oid lines are read only when the ENTITY-MIB is absent, and only for fields still
-empty  -  real ENTITY data always wins. Resolve a vendor's private-MIB symbols
-to numeric OIDs offline (snmptranslate -On); the runtime uses numeric OIDs only.
+empty -- real ENTITY data always wins. Resolve a vendor's private-MIB symbols to
+numeric OIDs offline (snmptranslate -On); the runtime uses numeric OIDs only.
 
 An oid (or override) OID that ends in .* is a bare table-column base rather than
 a fully-indexed instance: the engine walks it with a single GETNEXT and takes
@@ -1126,9 +1126,9 @@ per-device and not known in advance, so one line serves the whole fleet with no
 hard-coded index. The walk is opt-in per rule (only the line carrying .*); every
 plain instance OID keeps its exact-GET behaviour, so no other model is affected.
 
-Member tables (members). When a device aggregates others  -  e.g. an Aruba
+Member tables (members). When a device aggregates others -- e.g. an Aruba
 virtual-controller AP that lists all of its member APs in AI-AP-MIB::aiAPTable
--  a members line records one chassis member per row, like a stack. Each value
+-- a members line records one chassis member per row, like a stack. Each value
 is a table-column base; the engine walks the serial column (which enumerates the
 members) and joins the model/name/os columns by the same per-row index (a MAC),
 producing one component per member (with member_count, member_serials and hw_set
@@ -1139,7 +1139,7 @@ primary, and the headline serial is the primary's:
     members 14823  serial=1.3.6.1.4.1.14823.2.3.3.1.2.1.1.4  model=...1.6  name=...1.2
 
 Like every other profile directive, members is keyed by enterprise number or
-sysObjectID, so it is not Aruba-specific  -  any device that lists its sub-units
+sysObjectID, so it is not Aruba-specific -- any device that lists its sub-units
 in a private-MIB table (another WLAN controller, a modular system) can be
 inventoried this way with one line and no code change. It is read on the
 ENTITY-less path (a device with a real ENTITY-MIB stack already yields members
@@ -1148,21 +1148,21 @@ directly).
 To work out which of these directives (if any) a device needs, use the read-only
 probe tools/fc-snmp-inventory.pl: it prints what SNMP exposes, what the
 inventory feature derives from it, and which snmp-profiles.conf directive
-matched  -  see README.fc-snmp-inventory (README.fc-snmp-inventory.html).
+matched -- see README.fc-snmp-inventory (README.fc-snmp-inventory.html).
 
 Correcting a wrong ENTITY value (override). Some devices implement the
-ENTITY-MIB but populate it with the wrong thing  -  e.g. PLANET's Vitesse-based
+ENTITY-MIB but populate it with the wrong thing -- e.g. PLANET's Vitesse-based
 switches report the SoC codename Luton26 in entPhysicalModelName, while the real
 product (IGS-5225-8P4S) is only in sysDescr. An override line replaces a
 present-but-wrong field (unlike oid, which only fills an empty one):
 
     override model 10456  sysdescr  ^PLANET,\s*([^,]+)
 
-override <field> <enterprise|sysObjectID> <source> [<regex>]  -  <field> is
+override <field> <enterprise|sysObjectID> <source> [<regex>] -- <field> is
 model, serial or os_version; <source> is a numeric OID (GET one instance) or a
 symbol naming already-collected data (sysdescr, entdescr, entmodel, entserial);
 the optional regex's first capture group (trimmed) becomes the value. A regex
-miss leaves the ENTITY value in place  -  an override never blanks a field.
+miss leaves the ENTITY value in place -- an override never blanks a field.
 Matched most-specific-first, and consulted before the ENTITY value. Both oid and
 override apply on the ENTITY-less headline path as well, so a device with no
 ENTITY-MIB can still get its model/serial/OS from sysDescr or a private MIB.
@@ -1175,20 +1175,20 @@ inventories all of its member APs (see Member tables above).
 File syntax. One directive per line; leading/trailing whitespace is ignored and
 fields are whitespace-separated (a name or regex is read verbatim to the end of
 the line, so it may contain spaces). A line whose first non-blank character is #
-is a comment and blank lines are skipped  -  there are no inline comments (a #
+is a comment and blank lines are skipped -- there are no inline comments (a #
 after a directive becomes part of the value). A match token is read as an
 enterprise number when it is all digits, otherwise as a sysObjectID/prefix when
 dotted. A line that matches no directive, or whose field/OID/match is malformed,
-is silently ignored (no error)  -  so after adding a line, confirm it took
-effect with the profile section of tools/fc-snmp-inventory.pl. The file is
-optional and merges on top of the built-in registries.
+is silently ignored (no error) -- so after adding a line, confirm it took effect
+with the profile section of tools/fc-snmp-inventory.pl. The file is optional and
+merges on top of the built-in registries.
 
 Credential aliases (pw:)
 ========================
 
 A pw: line defines a username or password once and lets you reference it as
-$Alias on any default: or device line  -  exactly like a directory: tag. Change
-a shared password in one place instead of on every line.
+$Alias on any default: or device line -- exactly like a directory: tag. Change a
+shared password in one place instead of on every line.
 
     pw: user $Admin  backup
     pw: pass $AdminPw secret
@@ -1196,8 +1196,8 @@ a shared password in one place instead of on every line.
     default:  cisco-ios  user=$Admin,pass=$AdminPw
     default:  cisco-ios-ssh  user=$Admin,pass=$AdminPw,enable=$AdminPw
 
-- pw: <kind> $Alias <value>  -  kind is user or pass. The alias name is $Name: a
-  $ followed by a letter or underscore  -  not a digit  -  then any letters,
+- pw: <kind> $Alias <value> -- kind is user or pass. The alias name is $Name: a
+  $ followed by a letter or underscore -- not a digit -- then any letters,
   digits or underscores ($Admin, $pass_site1). The value follows the same
   quoting rules as an inline user=/pass= value (quote anything with a comma or
   space), so an alias is a drop-in for what you would otherwise type inline.
@@ -1214,14 +1214,14 @@ a shared password in one place instead of on every line.
 Literal credentials that start with $ or \
 ------------------------------------------
 
-A credential value is interpreted by its first character  -  the three forms are
+A credential value is interpreted by its first character -- the three forms are
 mutually exclusive:
 
-- " -> a quoted literal  -  fully verbatim, never an alias, and the backslash
+- " -> a quoted literal -- fully verbatim, never an alias, and the backslash
   rules below do not apply inside it. Use quotes for any value that contains a
   comma or whitespace (required on default:/device lines, which are split on
   both), and as the simplest way to write a literal that starts with $.
-- $ -> an alias reference  -  it must match $Name (^\$[A-Za-z_][A-Za-z0-9_]*$)
+- $ -> an alias reference -- it must match $Name (^\$[A-Za-z_][A-Za-z0-9_]*$)
   and resolve to a defined pw: alias of the right kind (user-kind for
   user/snmp_user; pass-kind for the rest). An undefined or wrong-kind alias is a
   hard error (the run, and a fetchconfig-web save, are rejected), never a silent
@@ -1232,8 +1232,8 @@ mutually exclusive:
   DOMAIN\user or pa$$w0rd need no escaping at all.
 
 To force a literal that starts with $ or \, either quote it ("$ecret") or escape
-the first character (\$ecret). You never need both  -  a value that needs
-quoting is simply quoted.
+the first character (\$ecret). You never need both -- a value that needs quoting
+is simply quoted.
 
 Entered (after pass=)  Interpreted as                         Rule
 ---------------------  -------------------------------------  -----------------------------------------------
@@ -1252,8 +1252,8 @@ pa\$\$                 pa\$\$                                 interior untouched
 "$NetPass"             $NetPass (the literal, not the alias)  quoted -> literal
 
 This grammar only affects a value whose first character is $ or a backslash.
-Everything else  -  including a value that merely contains a dollar or a
-backslash, such as DOMAIN\user or pa$$w0rd  -  is stored verbatim and needs no
+Everything else -- including a value that merely contains a dollar or a
+backslash, such as DOMAIN\user or pa$$w0rd -- is stored verbatim and needs no
 change. When you upgrade a table that already holds a credential starting with $
 or a backslash, re-save it in the escaped or quoted form shown above.
 
@@ -1262,7 +1262,7 @@ Retrieving a previously backed-up config
 
 In addition to fetching configuration from devices, fetchconfig.pl can retrieve
 a configuration file already saved in the repository, without contacting the
-device again  -  useful for scripting: dumping the latest config to stdout,
+device again -- useful for scripting: dumping the latest config to stdout,
 comparing today's config against yesterday's, or pulling an older backup by its
 position in the history. The examples below walk through retrieval and the
 related repository-maintenance modes; the full, grouped option reference follows
@@ -1310,7 +1310,7 @@ skipped without aborting the rest of the check.
 6. Delete 0-byte backups
 ------------------------
 
-Add -D to delete the empty backups -z/-Z find  -  only the empty backup files
+Add -D to delete the empty backups -z/-Z find -- only the empty backup files
 (never directories), and only for devices still in the table, since -z/-Z look
 only at loaded devices (a decommissioned device's leftovers are orphaned files,
 cleaned with -o below). Preview first with -T: the deletes are logged as would
@@ -1320,13 +1320,13 @@ delete: unlink <path>, nothing is removed.
     ./fetchconfig.pl -devices=device_table -z fw01.acme.net -D       # delete
 
 An emptied day/month directory is left in place; prune it afterwards with -e -D.
-The exit status is unchanged by -D  -  still 1 if any 0-byte backup was found, 0
+The exit status is unchanged by -D -- still 1 if any 0-byte backup was found, 0
 otherwise.
 
 7. Find orphaned backups
 ------------------------
 
-Configs on disk with no matching device in the table  -  e.g. left behind by a
+Configs on disk with no matching device in the table -- e.g. left behind by a
 decommissioned or renamed device.
 
     ./fetchconfig.pl -devices=device_table -o
@@ -1335,7 +1335,7 @@ decommissioned or renamed device.
 repository root (not inside the dated directory); with -D they are deleted too.
 This clears a decommissioned device's debug log, which can hold credentials. To
 delete what -o found, add -D. Since this is destructive, preview it first with
--T  -  the delete commands are only logged, never run:
+-T -- the delete commands are only logged, never run:
 
     ./fetchconfig.pl -devices=device_table -o -D -T    # preview
     ./fetchconfig.pl -devices=device_table -o -D       # delete for real
@@ -1375,21 +1375,42 @@ Output matches the standard diff older newer convention: lines starting with <
 come from -m (older), lines starting with > come from -n (newer).
 
 Not available on native Windows: the comparison shells out to an external diff
-and is disabled there  -  it exits with an error instead of a diff. See Platform
+and is disabled there -- it exits with an error instead of a diff. See Platform
 support.
 
     NOTE: stdout stays clean
     Log/diagnostic messages always go to stderr, so stdout only ever carries the
-    retrieved config content  -  safe to pipe and redirect, e.g.
-    ./fetchconfig.pl -devices=device_table -g fw01.acme.net > latest.cfg.
+    retrieved config content -- safe to pipe and redirect, e.g. ./fetchconfig.pl
+    -devices=device_table -g fw01.acme.net > latest.cfg.
 
 The device-unique-id passed to -g (or -l) is looked up in the device table(s)
 given with -devices= and/or -line=, exactly as when fetching; at least one of
 -devices= or -line= is therefore still required. Only the device's options
-(model, repository, etc.) are resolved  -  the device itself is not contacted.
+(model, repository, etc.) are resolved -- the device itself is not contacted.
 
 Flag reference
 --------------
+
+The whole command line as a syntax (railroad) diagram: follow each path left to
+right; a branch is an alternative, and anything a path can skip past is
+optional.
+Getopt accepts the options in any order; which flags are required and which
+modes
+are mutually exclusive are runtime rules, spelled out in the groups below.
+
+[syntax diagram: cli-fetchconfig - see the HTML documentation]
+Pick one operating mode: each branch of the lower fork is a mode, carrying only the modifiers valid with it. At least one device source (`-devices=` / `-line=`) precedes every mode. `-v` / `-V` / `--version`, `-h` / `--help`, and the `--check-template` / `--template-syntax` checks stand alone and need no device table.
+
+Device source
+-------------
+
+The device table(s) to read, one -devices= per file. A relative name is looked
+for in the current directory first, then beside fetchconfig.pl. See Device table
+for the file format.
+
+A single device-table line given inline instead of, or in addition to, a file,
+so a one-off device needs no file. The text is one line in the same syntax as a
+-devices= file; see Device table.
 
 Retrieval options
 -----------------
@@ -1399,7 +1420,7 @@ dev_id must match a device line's dev-unique-id. Plain retrieval works on all
 platforms; the compare form (-g ... -m) is not available on native Windows (see
 Platform support).
 
-Listing mode: prints one line per backup on file, newest first  -
+Listing mode: prints one line per backup on file, newest first --
 <number>\t<size>\t<path>.
 
 Selects which backup to retrieve, counting from the most recent: N=1 latest
@@ -1425,15 +1446,15 @@ if no backups are 0 bytes.
 - 1 | at least one 0-byte backup found
 - 0 | all backups non-empty
 
-Same as -z, no dev_id  -  checks every loaded device:
+Same as -z, no dev_id -- checks every loaded device:
 <dev_id>\t<number>\t<size>\t<path>. A device that can't be scanned is skipped
 and logged, and does not by itself cause a non-zero exit.
 
 Orphaned-backup check: lists device directories on disk with no matching dev_id
-in the currently loaded table(s)  -  <name>\t<file count>\t<total
-bytes>\t<path>. Scans every repository= path configured by a currently loaded
-device (deduplicated); a path used only by a device no longer in the table can't
-be discovered this way.
+in the currently loaded table(s) -- <name>\t<file count>\t<total bytes>\t<path>.
+Scans every repository= path configured by a currently loaded device
+(deduplicated); a path used only by a device no longer in the table can't be
+discovered this way.
 
 - 1 | at least one orphan found (backup dir or status/debug file)
 - 0 | none found
@@ -1444,16 +1465,16 @@ lists them, one tab-separated row per directory: level (device, day or month)
 and path. The scan is bottom-up, so a day whose only content is an empty device
 directory, and a month whose only content is such a day, are listed too. Only
 names of the expected shape are candidates (YYYYMM; YYYYMMDD whose first six
-digits match the month; a dev_id-shaped name starting with a letter or digit)  -
+digits match the month; a dev_id-shaped name starting with a letter or digit) --
 anything else, and the repository root, is never touched. Such leftovers
 typically come from deleting old backups by hand. Honours -f.
 
 With -D the directories are deleted, bottom-up: device dirs, then the day dirs
 empty by then, then the month dirs empty by then. Each removal is one plain
-rmdir on the exact path  -  no wildcards, no recursion; rmdir refuses a
-non-empty directory, so files can never be taken along. Every command is
-reported as deleting: rmdir <path>; rows gain a deleted/failed column. -e -D -T
-reports would delete: rmdir <path> and removes nothing.
+rmdir on the exact path -- no wildcards, no recursion; rmdir refuses a non-empty
+directory, so files can never be taken along. Every command is reported as
+deleting: rmdir <path>; rows gain a deleted/failed column. -e -D -T reports
+would delete: rmdir <path> and removes nothing.
 
 - 0 | -e: no empty directories * -e -D: every rmdir succeeded
 - 1 | -e: empty directories found * -e -D: at least one rmdir failed
@@ -1461,14 +1482,14 @@ reports would delete: rmdir <path> and removes nothing.
 With -e: deletes the empty directories found (see -e). With -o: also deletes
 every orphaned device directory -o finds (and the orphaned <dev_id>.status /
 <dev_id>.debug files at the repository root), and since v9.56 then prunes the
-day (YYYYMMDD) and month (YYYYMM) directories this leaves empty  -  one plain
+day (YYYYMMDD) and month (YYYYMM) directories this leaves empty -- one plain
 rmdir each, only if empty, each reported. Each backup file is deleted
-individually by its exact name  -  never a wildcard, never rm -rf  -  logged as
-rm <file>, followed by rmdir <path> for the now-empty directory. Deletion uses
+individually by its exact name -- never a wildcard, never rm -rf -- logged as rm
+<file>, followed by rmdir <path> for the now-empty directory. Deletion uses
 Perl's own unlink()/rmdir(); no shell command is actually spawned. rmdir() only
 succeeds on a genuinely empty directory, so anything left behind unexpectedly
 makes that removal fail loudly rather than being swept away. A repository root
-itself is never deleted. With -z or -Z: deletes the 0-byte backup files found  -
+itself is never deleted. With -z or -Z: deletes the 0-byte backup files found --
 one plain unlink on each exact path (never a directory), logged as deleting:
 unlink <path>; an emptied directory is left for a later -e -D to prune. -D
 requires one of -o, -e, -z or -Z.
@@ -1481,13 +1502,13 @@ Preview mode for -o -D, -e -D, -z -D and -Z -D: logs the delete commands -D
 would run (would delete: rmdir/unlink <path>), without deleting anything. Also
 valid with --clean-lock-dir (shows which lock files would be removed) and with
 --db-backfill (previews the counts without hashing or writing). Exit status is
-that of the plain check  -  -o: 1 if anything orphaned was found; -e: 1 if any
+that of the plain check -- -o: 1 if anything orphaned was found; -e: 1 if any
 empty directory was found; -z/-Z: 1 if any 0-byte backup was found; 0 otherwise.
 Use it before a bare -D run.
 
 Suffix-consistency check for one device: verifies that all of its backup files
 carry the same filename suffix. Reports the device if its backups mix suffixes
--  including "some with a suffix and some without", which is what happens when
+-- including "some with a suffix and some without", which is what happens when
 filename_append_suffix was added or changed after backups already existed.
 Prints one tab-separated line per distinct suffix: dev_id, suffix (or (none)),
 count, example file. Prints nothing if consistent. An unknown dev_id exits 1.
@@ -1495,7 +1516,7 @@ Honours -f.
 
 A second step then compares the (single) suffix the backups use against the
 filename_append_suffix configured for the device and logs a warning if they
-differ  -  e.g. backups written before a suffix was configured. This step is
+differ -- e.g. backups written before a suffix was configured. This step is
 skipped for a device whose backups are already inconsistent.
 
 - 0 | backup suffixes are consistent, configured suffix matches backup file
@@ -1506,18 +1527,18 @@ skipped for a device whose backups are already inconsistent.
   them
 
 Like -s, but takes no dev_id and checks every device loaded via
--devices=/-line=. -S is a pure consistency check  -  it does not compare against
+-devices=/-line=. -S is a pure consistency check -- it does not compare against
 the configured filename_append_suffix (that second step is -s dev_id only). Exit
 1 if any device's backups mix suffixes, 0 otherwise. Note -s takes a dev_id:
 write -s dev_id -f file or -S -f file; -s -f file is rejected.
 
     NOTE: How the suffix check separates the timezone from the suffix
     A backup is named <dev_id>.run.YYYYMMDD.HHMMSS<tz><suffix>, and <tz> is
-    whatever strftime produced on the backup host  -  it differs by platform and
+    whatever strftime produced on the backup host -- it differs by platform and
     changes with daylight saving time (AIX: CET in winter, CEST in summer; older
-    AIX NFT/DFT). The check parses the tz token first  -  numeric +0200/-0500
+    AIX NFT/DFT). The check parses the tz token first -- numeric +0200/-0500
     (Linux, modern Windows), a bare name CEST (AIX), -CEST (Solaris), or a
-    multi-word name such as W. Europe Standard Time (older Windows)  -  and only
+    multi-word name such as W. Europe Standard Time (older Windows) -- and only
     then looks at what follows, so a DST change is not reported as a suffix
     change. It only works if the suffix is separated from the tz by ., - or _: .
     is the rule since v9.55; - and _ are accepted so backups written before that
@@ -1532,7 +1553,7 @@ Template options (generic model)
 Lists the generic-model templates available to the loaded devices, one
 TAB-separated row per template: <id> <section> <full_path> <model>
 <template_dir>. section is default (a template in the directory the default:
-scope uses  -  the default: generic template_dir= if set, else the program
+scope uses -- the default: generic template_dir= if set, else the program
 default templates/ beside fetchconfig.pl; feeds the defaults editor) or device
 (a template in a device-specific template_dir=; feeds the device editor).
 template_dir is the configured value as written (a directory: $TAG or a literal
@@ -1541,8 +1562,8 @@ always the real resolved path (a $TAG is expanded). A device configuring the
 same path as the default still yields device rows, so a model may appear under
 both sections; device directories are deduplicated by configured path (no device
 id in the output). Rows are sorted default first, then device; within a section
-by directory, then model. Every directory to be scanned  -  the default included
--  must exist; a missing configured path is reported and the exit status is 2
+by directory, then model. Every directory to be scanned -- the default included
+-- must exist; a missing configured path is reported and the exit status is 2
 regardless of what else was found, otherwise 0 if any template was found, 1 if
 none. Honours -f. See Template-driven model.
 
@@ -1554,29 +1575,29 @@ invalid.
 
 Lists the pw: credential aliases configured in the device table (see Credential
 aliases), one TAB-separated row per alias: <id> <kind> <name>. Values are never
-shown  -  a pass alias's secret never leaves the table. It also lints: exit 0 if
+shown -- a pass alias's secret never leaves the table. It also lints: exit 0 if
 every alias is well-formed and every credential reference across the table
 resolves to a defined alias of the right kind, 1 if no aliases are configured, 2
 if a pw: line or a reference is invalid. fetchconfig-web can gate device-table
 saves on this (validate_table_with_fetchconfig).
 
 Structurally checks the generic-model template at PATH (grammar + the load-time
-validator) and exits. PATH must be the full path to the .tmpl file  -  a bare
+validator) and exits. PATH must be the full path to the .tmpl file -- a bare
 name is not resolved, as the same name can exist in different template_dir
 directories. Prints ok or the errors; exits 0 ok, 1 errors, 2 file problem.
 Structural check only. Does not honour -f. It needs no device table and does not
-apply the directory: allowlist  -  any readable .tmpl path is checked.
+apply the directory: allowlist -- any readable .tmpl path is checked.
 
-Prints the syntax style a generic-model template declares  -  the value of a #
-syntax_style: <token> header comment  -  to stdout, and exits. This is metadata
+Prints the syntax style a generic-model template declares -- the value of a #
+syntax_style: <token> header comment -- to stdout, and exits. This is metadata
 for a config viewer (e.g. fetchconfig-web) to pick a highlighter for a
 generic-model backup, whose generic model name says nothing about the output
 syntax; it has no effect on a backup. PATH is the full path to the .tmpl file,
 as for --check-template. Exits 0 and prints the token if declared, 1 and prints
 nothing if not, 2 on a file problem (error to stderr). Log output stays on
 stderr, so stdout carries only the value. It needs no device table and does not
-apply the directory: allowlist  -  any readable .tmpl path is read. The value is
-a free-text token [A-Za-z0-9_-]+. fetchconfig-web currently recognises
+apply the directory: allowlist -- any readable .tmpl path is read. The value is
+a free-text token [A-Za-z0-9_-]+. fetchconfig-web currently recognizes
 cisco-ios, procurve, comware, zyxel, aruba-cx, nexus, mediant, template, json,
 xml and generic; the set is open, and any other or absent value lets the viewer
 fall back to plain text.
@@ -1586,7 +1607,7 @@ Fetching options
 
 Fetch with N concurrent worker processes (default 1 = sequential, device-table
 order, live output). With N>1 each device's output is buffered while it runs and
-shown as one uninterrupted block when it finishes, in completion order  -  never
+shown as one uninterrupted block when it finishes, in completion order -- never
 interleaved with another device. Not combinable with
 -g/-l/-z/-Z/-o/-e/-s/-S/--db-backfill. See Parallel fetching. On Windows there
 is no fork, so -P always runs sequentially (N>1 is reduced to 1).
@@ -1600,31 +1621,31 @@ diff (-m), or the listing rows (-l, -z, -Z, -o, -e, -s, -S, -t,
 needed. It does not apply to --check-template, whose ok/error result is written
 to the log only.
 
-The file receives only that data  -  never the screen output. All
+The file receives only that data -- never the screen output. All
 info:/debug:/error: lines, including the "checked N backup(s), ..." summary and
 the "wrote ... to file" confirmation, are log messages and always go to stderr.
 
 For the listing/check modes (-l, -z, -Z, -o, -e, -s, -S, -t,
 --list-allowed-dirs, --list-credentials) the result data ends with one summary
-line prefixed by #, carrying the same text the run logs  -  e.g. # dev=sw01:
-checked 2 backup(s), no zero-byte backups found  -  so the output is never empty
+line prefixed by #, carrying the same text the run logs -- e.g. # dev=sw01:
+checked 2 backup(s), no zero-byte backups found -- so the output is never empty
 and is self-describing: a reader can tell "checked, nothing found" from "nothing
 was written" without the exit status or stderr. The rows before it contain only
 the items found. The trailer is part of the result stream, so stdout and -f
 carry identical content. It is not added to -g or -m, which stay byte-exact.
 
     WARNING: Format change for parsers (v9.55)
-    Anything that parses these listings  -  fetchconfig-web in particular  -
-    must skip lines starting with #. Before v9.55 a check that found nothing
-    produced a 0-byte file.
+    Anything that parses these listings -- fetchconfig-web in particular -- must
+    skip lines starting with #. Before v9.55 a check that found nothing produced
+    a 0-byte file.
 
 Maintenance options
 -------------------
 
 Removes device lock files older than N days (by mtime) from the lock directory,
 then exits. With -T, only shows what would be removed (dry run). N defaults to
-30, minimum 1. A lock file is removed only if it is not currently held  -  the
-cleaner flock()s each candidate first and keeps any live lock  -  so an in-use
+30, minimum 1. A lock file is removed only if it is not currently held -- the
+cleaner flock()s each candidate first and keeps any live lock -- so an in-use
 lock is never deleted. At least one -devices=/-line= is required (the
 devices-required check runs before this mode); the lock directory is <dir of
 fetchconfig.pl>/.lock by default, so pass the device table that configures a
@@ -1632,14 +1653,14 @@ custom lock_dir=/directory: lock to clean that directory instead. Exits 0 on
 success, 2 on a bad N or an unusable lock directory.
 
 Reconstructs the history database from the backups already on disk (requires a
-db: line; see Backup-history database), then exits  -  use it once after first
+db: line; see Backup-history database), then exits -- use it once after first
 enabling db:, since otherwise only new runs populate the DB. For every loaded
 device it scans its repository= and, for each stored backup not yet in the DB,
-inserts a backup_versions row (its sha1 recomputed from the file  -  identical
-to what a live save stores) and a backup_runs row (state success, changed,
-run_end = the backup's timestamp, no duration); it also inserts a backup_current
-row for each device that has none yet, from <dev_id>.status plus the newest
-backup. When the fetchconfig-web 2.12 line-delta columns exist it records
+inserts a backup_versions row (its sha1 recomputed from the file -- identical to
+what a live save stores) and a backup_runs row (state success, changed, run_end
+= the backup's timestamp, no duration); it also inserts a backup_current row for
+each device that has none yet, from <dev_id>.status plus the newest backup. When
+the fetchconfig-web 2.12 line-delta columns exist it records
 lines_added/lines_removed on each version and UPDATEs existing version rows
 whose deltas are still empty. Idempotent and repeatable: an existing row is left
 alone, so a re-run only fills what is still missing (and does not re-hash a
@@ -1648,16 +1669,16 @@ overwritten. Connects up front and aborts if the DB is unreachable. With -T it
 previews the counts (what would be inserted) without hashing or writing. Only
 saved backups can be reconstructed: the dense run history (unchanged or failed
 runs leave no file) is not on disk, so backfilled backup_runs rows are the saved
-change-events only (state success, no durations)  -  the full run history
-accrues from live runs afterwards. Mutually exclusive with the
-lookup/maintenance modes (-g/-l/-z/-Z/-o/-e/-s/-S); -T previews it. Exits 0 on
-success, 1 if the DB is unreachable or a write failed.
+change-events only (state success, no durations) -- the full run history accrues
+from live runs afterwards. Mutually exclusive with the lookup/maintenance modes
+(-g/-l/-z/-Z/-o/-e/-s/-S); -T previews it. Exits 0 on success, 1 if the DB is
+unreachable or a write failed.
 
 Renames a device id everywhere it is used, then exits: the device-table line,
-the on-disk backup tree, and  -  if a db: line is set  -  the backup-history
+the on-disk backup tree, and -- if a db: line is set -- the backup-history
 database. Requires --old <current-id> and --new <new-id>. The new id must
 satisfy the device-id rules (letters, digits, _, ., -; not all dots) and must
-not already be in use  -  the mode refuses if --new is in the table, has any
+not already be in use -- the mode refuses if --new is in the table, has any
 on-disk backups/.status/.debug, or (when the DB is reachable) already has
 history rows. The device-table file is locked for the operation (an exclusive
 lock on a <devices>.lock sidecar; a concurrent run waits up to 2 s for it, then
@@ -1676,8 +1697,8 @@ DB change was left queued because the DB was unreachable (apply it later with
 --replay-db-change), 2 on a validation or name-collision refusal (nothing
 changed).
 
-Drains any pending history-DB operations from the per-repository outbox  -
-device-id renames or statistics left queued while the DB was down  -  for every
+Drains any pending history-DB operations from the per-repository outbox --
+device-id renames or statistics left queued while the DB was down -- for every
 loaded device's repository, then exits. No fetching. This is the lightweight
 catch-up after a DB outage (a full run also drains the outbox at its end, but
 this applies it without touching any device). Requires a db: line. With -T it
@@ -1689,8 +1710,8 @@ Generic options
 ---------------
 
 Prints just the program version to stdout (one line, e.g. 9.78) and exits with
-status 0. Nothing else is written  -  no banner, nothing on stderr  -  so a
-script can parse it safely.
+status 0. Nothing else is written -- no banner, nothing on stderr -- so a script
+can parse it safely.
 
 Prints the usage/help text to stdout and exits with status 0. (Before v9.55, -?
 was treated as an unknown argument: it printed an error, the usage to stderr,
@@ -1699,7 +1720,7 @@ and ended with "Died at ...".)
     WARNING: Unknown device or missing backup
     If dev_id is unknown, or the device has no repository configured,
     fetchconfig.pl reports an error and exits non-zero; nothing is written to
-    stdout or -f. Same if -n (or -m) refers to a backup that doesn't exist  -
+    stdout or -f. Same if -n (or -m) refers to a backup that doesn't exist --
     use -l first if unsure how many backups exist. -m shells out to the standard
     diff utility, which must be available in PATH.
 
@@ -1709,11 +1730,11 @@ Exit codes
 Every invocation returns a process exit status a script can test. The per-flag
 cards above give each mode's codes; this is the consolidated summary.
 
-Two codes are cross-cutting  -  they can come from any mode:
+Two codes are cross-cutting -- they can come from any mode:
 
 Code  Meaning
 ----  --------------------------------------------------------------------------
-255   Usage or argument error - an unknown or invalid option, a missing value,
+255   Usage or argument error -- an unknown or invalid option, a missing value,
       an illegal mode combination, or --db-backfill with no db: line. The usage
       text is printed to stderr and the program exits.
 2     The device table's directory: allowlist has an error, so the run is
@@ -1722,72 +1743,75 @@ Code  Meaning
 
 Per mode (a mode not listing a code never returns it):
 
-Mode                                 Exit status
------------------------------------  -------------------------------------------
-(no mode flag)  -  normal fetch run  0 the run completed. 10 a device's lock
-                                     directory could not be created or used
-                                     (misconfiguration). 11 a device with
-                                     snmp_fatal=on had its SNMP inventory
-                                     collection fail (backups are unaffected). A
-                                     per-device fetch failure is logged and does
-                                     not change the exit.
--g  -  retrieve a backup             0 backup emitted. 1 unknown device, no
-                                     repository, or the selected backup does not
-                                     exist.
--g ... -m  -  compare two backups    0 the two backups are identical. 1 they
-                                     differ, or an in-mode error prevented the
-                                     compare (a missing backup, or diff could
-                                     not run) - on Linux/AIX these are not
-                                     distinguished from "differ". 2 native
-                                     Windows only: compare is unsupported (it
-                                     needs an external diff).
--l  -  list backups                  0 listed (zero or more rows). 1 unknown
-                                     device or no repository.
--z / -Z  -  zero-byte check          0 all backups non-empty. 1 at least one
-                                     0-byte backup found. Adding -D does not
-                                     change the status.
--o  -  orphan check                  0 none found. 1 at least one orphan found.
--e  -  empty-directory check         0 none found (with -e -D, every rmdir
-                                     succeeded). 1 empty directories found (with
-                                     -e -D, at least one rmdir failed).
--s / -S  -  suffix check             0 suffixes are consistent and the
-                                     configured suffix matches. 1 inconsistent
-                                     suffixes, or an unknown device. 2
-                                     consistent, but the configured suffix does
-                                     not match.
--t / --list-template                 0 at least one template found. 1 none
-                                     found. 2 a configured template directory is
-                                     missing (regardless of what else was
-                                     found).
---list-allowed-dirs                  0 a directory: section exists and every
-                                     entry is valid. 1 no section. 2 an entry is
-                                     invalid.
---list-credentials                   0 every pw: alias is well-formed and every
-                                     credential reference resolves (right kind).
-                                     1 no aliases. 2 a pw: line or a reference
-                                     is invalid.
---check-template                     0 ok. 1 structural errors. 2 file problem
-                                     (PATH unreadable).
---template-syntax                    0 a syntax token is declared (printed to
-                                     stdout). 1 none declared (nothing printed).
-                                     2 file problem (error to stderr).
---clean-lock-dir                     0 success. 2 a bad N, or an unusable lock
-                                     directory. With -T it previews and writes
-                                     nothing.
---db-backfill                        0 success. 1 the DB is unreachable or a
-                                     write failed. With -T it previews and
-                                     writes nothing.
---rename-device-id                   0 fully done. 1 the file/table rename
-                                     succeeded but the DB change was left queued
-                                     (DB unreachable) - apply it later with
-                                     --replay-db-change. 2 a validation or
-                                     name-collision refusal (nothing changed).
-                                     With -T it previews and writes nothing.
---replay-db-change                   0 nothing left pending after the drain. 1
-                                     operations are still pending (DB
-                                     unreachable). With -T it reports what is
-                                     pending and applies nothing.
--v / --version, -h / -? / --help     0 printed, then exit.
+Mode                                   Exit status
+-------------------------------------  -----------------------------------------
+(no mode flag) -- normal fetch run     0 the run completed. 10 a device's lock
+                                       directory could not be created or used
+                                       (misconfiguration). 11 a device with
+                                       snmp_fatal=on had its SNMP inventory
+                                       collection fail (backups are unaffected).
+                                       A per-device fetch failure is logged and
+                                       does not change the exit.
+-g -- retrieve a backup                0 backup emitted. 1 unknown device, no
+                                       repository, or the selected backup does
+                                       not exist.
+-g ... -m -- compare two backups       0 the two backups are identical. 1 they
+                                       differ, or an in-mode error prevented the
+                                       compare (a missing backup, or diff could
+                                       not run) -- on Linux/AIX these are not
+                                       distinguished from "differ". 2 native
+                                       Windows only: compare is unsupported (it
+                                       needs an external diff).
+-l -- list backups                     0 listed (zero or more rows). 1 unknown
+                                       device or no repository.
+-z / -Z -- zero-byte check             0 all backups non-empty. 1 at least one
+                                       0-byte backup found. Adding -D does not
+                                       change the status.
+-o -- orphan check                     0 none found. 1 at least one orphan
+                                       found.
+-e -- empty-directory check            0 none found (with -e -D, every rmdir
+                                       succeeded). 1 empty directories found
+                                       (with -e -D, at least one rmdir failed).
+-s / -S -- suffix check                0 suffixes are consistent and the
+                                       configured suffix matches. 1 inconsistent
+                                       suffixes, or an unknown device. 2
+                                       consistent, but the configured suffix
+                                       does not match.
+-t / --list-template                   0 at least one template found. 1 none
+                                       found. 2 a configured template directory
+                                       is missing (regardless of what else was
+                                       found).
+--list-allowed-dirs                    0 a directory: section exists and every
+                                       entry is valid. 1 no section. 2 an entry
+                                       is invalid.
+--list-credentials                     0 every pw: alias is well-formed and
+                                       every credential reference resolves
+                                       (right kind). 1 no aliases. 2 a pw: line
+                                       or a reference is invalid.
+--check-template                       0 ok. 1 structural errors. 2 file problem
+                                       (PATH unreadable).
+--template-syntax                      0 a syntax token is declared (printed to
+                                       stdout). 1 none declared (nothing
+                                       printed). 2 file problem (error to
+                                       stderr).
+--clean-lock-dir                       0 success. 2 a bad N, or an unusable lock
+                                       directory. With -T it previews and writes
+                                       nothing.
+--db-backfill                          0 success. 1 the DB is unreachable or a
+                                       write failed. With -T it previews and
+                                       writes nothing.
+--rename-device-id                     0 fully done. 1 the file/table rename
+                                       succeeded but the DB change was left
+                                       queued (DB unreachable) -- apply it later
+                                       with --replay-db-change. 2 a validation
+                                       or name-collision refusal (nothing
+                                       changed). With -T it previews and writes
+                                       nothing.
+--replay-db-change                     0 nothing left pending after the drain. 1
+                                       operations are still pending (DB
+                                       unreachable). With -T it reports what is
+                                       pending and applies nothing.
+-v / -V / --version, -h / -? / --help  0 printed, then exit.
 
 -n, -f, -P, -D and -T are modifiers, not modes: the exit status is that of the
 mode they run under. With -D the status still reflects the check's own finding
@@ -1800,7 +1824,7 @@ Options reference
 The modules CiscoIOS, CiscoCAT, CiscoASA, and CiscoPIX recognize the following
 options; nearly every other model reuses the same set (see the per-model matrix
 below for exactly which apply). The template-driven generic model has its own
-additional options  -  see Per-model option tables.
+additional options -- see Per-model option tables.
 
 Two option groups are model-independent and documented in their own sections
 rather than in the matrix below: the SNMP inventory options (snmp_*) under SNMP
@@ -1816,7 +1840,7 @@ enable                  Mandatory    The enable password.
 timeout                 Mandatory    How long to wait for TELNET responses from
                                      devices.
 fetch_timeout           Optional     Overrides timeout specifically while
-                                     fetching configuration lines - useful for
+                                     fetching configuration lines -- useful for
                                      devices that take several seconds to build
                                      the configuration.
 repository              Mandatory    Base directory for saving configuration
@@ -1845,7 +1869,7 @@ on_fetch_run            Optional     Path to an external program called whenever
                                      plain text. To run a pipeline, put it in a
                                      script and name the script. The program may
                                      not live in a system directory (/bin,
-                                     /usr/lib, /etc, ... - see Directory
+                                     /usr/lib, /etc, ... -- see Directory
                                      allowlist).
 on_fetch_cat            Optional     Boolean. If on_fetch_cat=1, the fetched
                                      configuration is also written to stdout.
@@ -1862,7 +1886,7 @@ filename_append_suffix  Optional     Appended to the generated backup filename,
                                      one containing / or whitespace, fails that
                                      device's backup with an error and writes
                                      nothing. Do not add, remove or change the
-                                     suffix once a device has backups - files
+                                     suffix once a device has backups -- files
                                      are found by their <dev_id>.run. prefix, so
                                      old and new names would coexist (keep=N
                                      expires them together, "latest" ordering
@@ -1875,13 +1899,13 @@ to                      Optional     Overrides, for this device only, who
                                      E-mail notifications and Change reports.
                                      Available for all modules.
 comment                 Optional     Free-text note about the device, for
-                                     whoever reads the device table - not used
+                                     whoever reads the device table -- not used
                                      anywhere else (not logged, not e-mailed,
                                      not saved into the backup file). Available
                                      for all modules. Example: comment=lab
                                      switch.
-site                    Optional     Free-text site/location tag, like comment -
-                                     fetchconfig does not use it. Used by
+site                    Optional     Free-text site/location tag, like comment
+                                     -- fetchconfig does not use it. Used by
                                      fetchconfig-web for per-site access control
                                      (users see only devices whose site matches
                                      their user record; a device with no site is
@@ -1899,14 +1923,14 @@ lock                    Optional     lock=on takes an exclusive flock on the
                                      retried (see lock_retry/lock_retry_time)
                                      and then recorded as skipped; the process
                                      exit code is not changed.
-lock_dir                Optional     Directory for the lock files - a directory:
-                                     lock $TAG or an absolute path. Default <dir
-                                     of fetchconfig.pl>/.lock, created 0700 if
-                                     absent; if it cannot be created or used,
-                                     fetchconfig exits 10 after the run. Must be
-                                     a local filesystem (flock over NFS on AIX
-                                     is unreliable); a system directory is
-                                     refused.
+lock_dir                Optional     Directory for the lock files -- a
+                                     directory: lock $TAG or an absolute path.
+                                     Default <dir of fetchconfig.pl>/.lock,
+                                     created 0700 if absent; if it cannot be
+                                     created or used, fetchconfig exits 10 after
+                                     the run. Must be a local filesystem (flock
+                                     over NFS on AIX is unreliable); a system
+                                     directory is refused.
 lock_retry              Optional     How many times to retry a locked device
                                      before skipping. Integer >= 0; default 5. 0
                                      = skip on first contention.
@@ -1917,7 +1941,7 @@ lock_retry_time         Optional     Seconds between lock retries. Integer >= 1;
     NOTE: Quoting option values
     Any option value may be wrapped in double quotes, e.g. comment="Building 3,
     Floor 2". This is only needed if the value contains a literal comma, since a
-    comma otherwise separates one option from the next  -  quoting is never
+    comma otherwise separates one option from the next -- quoting is never
     required just because a value contains spaces. Inside a quoted value, \" and
     \\ represent a literal quote and backslash. Quoting is optional, not
     enforced: an unquoted value with a comma is still just split at that comma,
@@ -1935,7 +1959,7 @@ for space. The SNMP inventory options
 snmp_timeout, snmp_retries, snmp_max_repetitions, the v3
 snmp_level/snmp_authproto/snmp_authpass/snmp_privproto/snmp_privpass, and the
 snmp_inventory/snmp_inventory_level/snmp_inventory_history/snmp_fatal/snmp_inventory_interval
-controls) are likewise model-independent  -  any model may carry them to collect
+controls) are likewise model-independent -- any model may carry them to collect
 a hardware inventory alongside its config backup. They are documented once under
 SNMP device inventory and omitted from the matrix and the per-model tables
 below. (procurve-snmp is the one model where
@@ -1945,39 +1969,39 @@ transport credentials, so they appear in its own table too.)
 Model                   user  pass  enable  timeout  repository  keep  fetch_timeout  changes_only
 ----------------------  ----  ----  ------  -------  ----------  ----  -------------  ------------
 3com-msr                yes   yes   yes     opt.     yes         yes   opt.           opt.
-acme                    opt.  yes    -      opt.     yes         yes   opt.           opt.
-aruba-cx-ssh[^1]        yes   yes    -      opt.     yes         yes   opt.           opt.
+acme                    opt.  yes   --      opt.     yes         yes   opt.           opt.
+aruba-cx-ssh[^1]        yes   yes   --      opt.     yes         yes   opt.           opt.
 cisco-asa               yes   yes   opt.    opt.     yes         yes   opt.           opt.
 cisco-asa-ssh           yes   yes   opt.    opt.     yes         yes   opt.           opt.
 cisco-cat               yes   yes   opt.    opt.     yes         yes   opt.           opt.
 cisco-ios               yes   yes   opt.    opt.     yes         yes   opt.           opt.
 cisco-ios-ssh           yes   yes   opt.    opt.     yes         yes   opt.           opt.
-cisco-iosxr             yes   yes    -      opt.     yes         yes   opt.           opt.
+cisco-iosxr             yes   yes   --      opt.     yes         yes   opt.           opt.
 cisco-pix               yes   yes   opt.    opt.     yes         yes   opt.           opt.
 cisco-sg300             yes   yes   opt.    opt.     yes         yes   opt.           opt.
-comware-ssh             yes   yes    -      opt.     yes         yes   opt.           opt.
+comware-ssh             yes   yes   --      opt.     yes         yes   opt.           opt.
 coriant-8600            yes   yes   opt.    opt.     yes         yes   opt.           opt.
-dell                    yes   yes    -      opt.     yes         yes   opt.           opt.
+dell                    yes   yes   --      opt.     yes         yes   opt.           opt.
 dmswitch                yes   yes   opt.    opt.     yes         yes   opt.           opt.
-fortigate               yes   yes    -      opt.     yes         yes   opt.           opt.
+fortigate               yes   yes   --      opt.     yes         yes   opt.           opt.
 generic[^2]             opt.  yes   opt.    opt.     yes         opt.  opt.           opt.
 hirschmann[^3]          yes   yes   opt.    opt.     yes         yes   opt.           opt.
-junos                   yes   yes    -      opt.     yes         yes   opt.           opt.
-mediant                 yes   yes    -      opt.     yes         yes   opt.           opt.
+junos                   yes   yes   --      opt.     yes         yes   opt.           opt.
+mediant                 yes   yes   --      opt.     yes         yes   opt.           opt.
 mediant-sbc[^4]         yes   yes   yes     opt.     yes         yes   opt.           opt.
-mikrotik                yes   yes    -      opt.     yes         yes   opt.           opt.
-nec-univerge-ix         yes   yes    -      opt.     yes         yes   opt.           opt.
-nexus-ssh[^5]           yes   yes    -      opt.     yes         yes   opt.           opt.
-parks[^6]               yes   yes    -      opt.     yes         yes   opt.           opt.
+mikrotik                yes   yes   --      opt.     yes         yes   opt.           opt.
+nec-univerge-ix         yes   yes   --      opt.     yes         yes   opt.           opt.
+nexus-ssh[^5]           yes   yes   --      opt.     yes         yes   opt.           opt.
+parks[^6]               yes   yes   --      opt.     yes         yes   opt.           opt.
 planet-ssh[^7]          yes   yes   opt.    opt.     yes         yes   opt.           opt.
 procurve                yes   yes   opt.    opt.     yes         yes   opt.           opt.
-procurve-snmp[^8]        -     -     -       - [^8]  yes         yes    -             opt.
+procurve-snmp[^8]       --    --    --      -- [^8]  yes         yes   --             opt.
 procurve-ssh            yes   yes   opt.    opt.     yes         yes   opt.           opt.
-procurve-web-1700[^9]    -    yes    -      opt.     yes         yes   opt.           opt.
+procurve-web-1700[^9]   --    yes   --      opt.     yes         yes   opt.           opt.
 riverstone              yes   yes   yes     opt.     yes         yes   opt.           opt.
 tellabs-msr             yes   yes   yes     opt.     yes         yes   opt.           opt.
 terayon-os              yes   yes   yes     opt.     yes         yes   opt.           opt.
-tplink-web-sg105e[^10]  yes   yes    -      opt.     yes         yes   opt.           opt.
+tplink-web-sg105e[^10]  yes   yes   --      opt.     yes         yes   opt.           opt.
 zyxel[^11]              yes   yes   opt.    opt.     yes         yes   opt.           opt.
 
 timeout is shown as optional for every model because it has a built-in default:
@@ -1986,7 +2010,7 @@ fetchconfig uses 30 seconds and logs Using 30s fetch timeout because the timeout
 was not set for this model at debug level. Before v9.55 an unset timeout fell
 through to the underlying library's own default (10 s for telnet/SSH, 180 s for
 the web-UI models), so set it explicitly for anything but a lab test. Exception:
-procurve-snmp (the  -  in its timeout cell). Since 9.80 that model ignores the
+procurve-snmp (the  --  in its timeout cell). Since 9.80 that model ignores the
 shared timeout entirely and takes its SNMP/TFTP timeout from snmp_timeout
 (default 5 s); see footnote [^8].
 
@@ -1995,21 +2019,21 @@ operator's > prompt is an error). Also works for HPE Aruba Networking AOS-8
 wireless access points (confirmed on an AP model 515, AOS-8 8.13.2.2). Pager
 disabled with no page; the Current configuration: header is dropped. Also
 recognizes banner_timeout, show_cmd, prompt_settle_ms (idle-wait before matching
-the prompt, default 150 ms  -  the prompt token allows spaces and non-ASCII, and
+the prompt, default 150 ms -- the prompt token allows spaces and non-ASCII, and
 the wait keeps a banner line ending in "#" from being taken for the prompt) and
 debug (same debug file layout as planet-ssh).
 [^2]: generic is the template-driven model: model= names the template and is
 mandatory (it may be set on a default: generic line so devices sharing one
 template need not repeat it, and a device line can still override it), transport
 is ssh/telnet, and user/pass are mandatory for SSH. It recognizes many more
-timing and prompt options (most also settable in the template)  -  see Per-model
+timing and prompt options (most also settable in the template) -- see Per-model
 option tables for the full list and defaults.
 [^3]: hirschmann's enable is optional because that firmware's enable command
 doesn't ask for a password; it's read defensively in case another firmware
 version does. hirschmann also recognizes show_cmd (optional; replaces show
-running-config all). The re-salted users passwd <user> :v1:<hash>: field  -
+running-config all). The re-salted users passwd <user> :v1:<hash>: field --
 leading 18 hex (9 bytes) password-derived and stable, trailing hex a random salt
-regenerated on every read  -  is canonicalised before the changes_only
+regenerated on every read -- is canonicalized before the changes_only
 comparison: the salt is collapsed and the prefix kept, so salt churn alone no
 longer forces a save while a real password change (which alters the prefix)
 still does. The saved backup keeps the exact hash; the report/e-mail masking is
@@ -2019,10 +2043,10 @@ unchanged. The generic model offers the same via the template directive canon
 auto = SSH with telnet fallback only when no SSH service answers),
 prompt_settle_ms (optional, SSH; idle-wait before matching the prompt, default
 150 ms), banner_timeout, pager_cmd (optional; a command sent before the show
-command to disable paging, for firmware that offers one  -  its rejection, e.g.
+command to disable paging, for firmware that offers one -- its rejection, e.g.
 "Invalid command" or "%", aborts the fetch; not needed on the observed Mediant
 500Li) and debug (optional). Its show_cmd (optional) defaults to show
-running-config  -  the settings that differ from firmware defaults, the form the
+running-config -- the settings that differ from firmware defaults, the form the
 device's own CLI-script export produces and that a restore via copy cli-script
 from ... expects; show running-config full lists every parameter including
 defaults (better for auditing default changes across firmware upgrades, riskier
@@ -2038,7 +2062,7 @@ configuration last done at: counts. Also recognizes banner_timeout, show_cmd,
 prompt_settle_ms (idle-wait before matching the prompt, default 150 ms) and
 debug (on/off, default off; records to <repository>/<dev_id>.debug, mode 0600,
 the ssh authentication record followed by the raw switch session).
-[^6]: parks also recognizes banner_timeout (optional)  -  overrides the timeout
+[^6]: parks also recognizes banner_timeout (optional) -- overrides the timeout
 used to wait for the initial login: prompt, since the Parks 209R can take many
 seconds to issue it.
 [^7]: planet-ssh: user/pass serve the SSH authentication and, on firmware that
@@ -2047,19 +2071,19 @@ is optional and only used if the account lands on the > prompt; it defaults to
 the login password. The ! System Up Time: header line of the running-config is
 kept in the backup but ignored by changes_only. Also recognizes banner_timeout,
 show_cmd, debug (to <repository>/<dev_id>.debug: first the ssh client's verbose
-account of the SSH authentication, then the raw switch session  -  the SSH login
+account of the SSH authentication, then the raw switch session -- the SSH login
 itself is not switch output, so it can only appear as those ssh log lines) and
-type_delay (milliseconds between typed characters, default 100  -  the switch
+type_delay (milliseconds between typed characters, default 100 -- the switch
 does not reliably accept a burst of input right after a prompt, so every line is
 typed character by character; 0 disables the pauses).
 [^8]: procurve-snmp has no user/pass: the credential is the SNMP read-write
 snmp_community (masked in logs; a split-credential site can read with
 snmp_community and arm the export with snmp_write_community). As of 9.80 it
 shares the snmp_* namespace (see SNMP device inventory): the shared timeout
-option no longer applies to this model  -  the timeout is snmp_timeout, the
+option no longer applies to this model -- the timeout is snmp_timeout, the
 per-request value that covers both the SNMP session and the TFTP transfer. A
 timeout= left on a procurve-snmp line is ignored (unread, so no error). Its
-default dropped from the old timeout=30 to snmp_timeout=5  -  a slow TFTP export
+default dropped from the old timeout=30 to snmp_timeout=5 -- a slow TFTP export
 may need snmp_timeout raised, so set it explicitly on these lines when
 upgrading. Also recognizes oid (the copy/TFTP-mode trigger OID; default the one
 used by the observed chassis), remote_file (the TFTP filename to fetch, default
@@ -2069,15 +2093,15 @@ transfer).
 user is ignored. Same timeout/fetch_timeout/debug handling as tplink-web-sg105e.
 [^10]: tplink-web-sg105e talks HTTP, not telnet: user/pass are the web UI login,
 timeout applies to each HTTP request, and fetch_timeout to the config download
-request only. Also recognizes debug (optional, boolean  -  records every HTTP
+request only. Also recognizes debug (optional, boolean -- records every HTTP
 request and response of the run, password masked and binary bodies summarized by
 size, to <repository>/<dev_id>.debug).
 [^11]: zyxel's enable is optional: one real login sample went straight to the
 privileged prompt with no separate "enable" step (account already had full
-privilege), while another needed "enable" plus its own password  -  both are
+privilege), while another needed "enable" plus its own password -- both are
 handled, so this is read defensively rather than assumed either way. zyxel also
 recognizes show_cmd (optional, replaces show running-config) and debug
-(optional, boolean  -  records the raw telnet session to
+(optional, boolean -- records the raw telnet session to
 <repository>/<dev_id>.debug when set to on, same convention as
 procurve/procurve-ssh).
 
@@ -2085,11 +2109,11 @@ Per-model option tables (detailed)
 ----------------------------------
 
 The matrix above is the overview; the tables below are the full per-model
-reference  -  the exact options each model accepts and whether each is mandatory
+reference -- the exact options each model accepts and whether each is mandatory
 or optional. (fetchconfig-web parses these tables to build its device-table
 editor.) Option meanings are described once in the common options table above;
 model-specific notes follow each table. The model-independent SNMP inventory
-options are not repeated in each table  -  any model accepts them; they are
+options are not repeated in each table -- any model accepts them; they are
 listed once under SNMP device inventory.
 
 generic (template-driven)
@@ -2135,14 +2159,14 @@ ssh_extra_opts    Optional. Extra options passed to the ssh client (e.g. legacy
                   key-exchange/cipher settings for old switches). May be set in
                   the template.
 prompt_settle_ms  Optional, default 0 (off). Milliseconds to wait for the
-                  channel to go idle before matching the prompt - for SSH CLIs
+                  channel to go idle before matching the prompt -- for SSH CLIs
                   whose login banner races the prompt. May be set in the
                   template. Added to the generic engine in v9.74; it is the real
                   settle control and is distinct from the no-op prompt_settle
                   directive removed in v9.72.
 type_delay_ms     Optional, default 0 (off). Milliseconds between typed
-                  characters; each send (and secret) is typed char-by-char - for
-                  devices that drop fast/pasted input. May be set in the
+                  characters; each send (and secret) is typed char-by-char --
+                  for devices that drop fast/pasted input. May be set in the
                   template.
 show_cmd          Optional. The config command sent by a template's send
                   show_cmd step (e.g. show_cmd=wrterm -> write term). May be set
@@ -2690,7 +2714,7 @@ show_cmd                Optional. If specified, its value will replace the usual
 Note: "show running-config all" renders the "users passwd <user> :v1:<hash>:"
 field differently on every read. The leading 18 hex characters (9 bytes) are
 derived from the password and are stable; the trailing hex is a random salt
-regenerated on every read. fetchconfig canonicalises that salt before the
+regenerated on every read. fetchconfig canonicalizes that salt before the
 changes_only comparison (keeping the password-derived prefix), so salt churn
 alone no longer forces a save, while a real password change - which alters the
 prefix - is still detected and saved. The SAVED backup is byte-exact (the real
@@ -3032,8 +3056,8 @@ debug                   Optional. Boolean. If specified as debug=on (default
 show_cmd (most CLI models)
 --------------------------
 
-If specified, replaces the model's usual show-config command  -  useful for
-older devices. The default is the model's native command (e.g. show run on
+If specified, replaces the model's usual show-config command -- useful for older
+devices. The default is the model's native command (e.g. show run on
 cisco-ios/cisco-cat, show running-config on most others, show running-config all
 on hirschmann). On cisco-ios, show_cmd=wrterm is kept as a backward-compatible
 alias for write term in place of show run.
@@ -3057,8 +3081,8 @@ Troubleshooting
     default. fetchconfig.pl itself already re-enables what it needs for its own
     SSH connections (see the KexAlgorithms/HostKeyAlgorithms/Ciphers master_opts
     in ProCurveSSH.pm and ComwareSSH.pm), so this only matters if you want to
-    connect to the same device manually with the system's own ssh command  -
-    the same kind of algorithm may need to be re-enabled in the SSH client's own
+    connect to the same device manually with the system's own ssh command -- the
+    same kind of algorithm may need to be re-enabled in the SSH client's own
     configuration:
 
     `/etc/ssh_config
@@ -3070,11 +3094,11 @@ Security notes
 ==============
 
 See also the Directory allowlist, which restricts the directories a device table
-may reference  -  important when the table is edited through a less-trusted
-front end.
+may reference -- important when the table is edited through a less-trusted front
+end.
 
     WARNING: Debug files contain credentials
-    With debug=on, <repository>/<dev_id>.debug records the session verbatim  -
+    With debug=on, <repository>/<dev_id>.debug records the session verbatim --
     for the telnet/SSH models that includes the login and enable passwords
     exactly as typed, and for procurve-snmp the SNMP read-write community. For
     the SSH models the file begins with the ssh client's debug trace (the same
@@ -3082,22 +3106,22 @@ front end.
     never writes the password itself into that trace. Since v9.54 these files
     are created with mode 0600 regardless of the process umask. On native
     Windows these mode bits are a no-op (NTFS uses ACLs); confidentiality relies
-    on the containing folder's ACLs  -  see Platform support. Still, enable
+    on the containing folder's ACLs -- see Platform support. Still, enable
     debug=on only while troubleshooting and delete the file afterwards. Backup
     files, their directories and the .status file are created with the process
-    umask  -  an unprivileged reader such as fetchconfig-web (running as nobody
+    umask -- an unprivileged reader such as fetchconfig-web (running as nobody
     for -l/-g) must be able to read them, so they are deliberately not forced
     owner-only (parallel-fetch worker scratch files, in a private temp dir, are
-    owner-only). Backups contain configuration secrets  -  and not always
-    hashed: SNMP communities and some routing/VPN keys (BGP, OSPF,
-    RADIUS/TACACS, IPsec pre-shared keys) are cleartext, and Cisco "type 7"
-    passwords are reversible. Restrict the repository directory on a shared host
-    and treat every backup as sensitive.
+    owner-only). Backups contain configuration secrets -- and not always hashed:
+    SNMP communities and some routing/VPN keys (BGP, OSPF, RADIUS/TACACS, IPsec
+    pre-shared keys) are cleartext, and Cisco "type 7" passwords are reversible.
+    Restrict the repository directory on a shared host and treat every backup as
+    sensitive.
 
 SSH host keys are not verified. The SSH models use StrictHostKeyChecking=no and
 UserKnownHostsFile=/dev/null: any host key is accepted and none remembered. This
-is deliberate  -  fetchconfig runs unattended, and a switch's host key changes
-on every hardware swap, which would otherwise halt backups until someone edited
+is deliberate -- fetchconfig runs unattended, and a switch's host key changes on
+every hardware swap, which would otherwise halt backups until someone edited
 known_hosts. The trade-off is that an on-path attacker could impersonate a
 device and capture the login password. Run fetchconfig on a trusted management
 network.
@@ -3106,23 +3130,23 @@ Device IDs are validated. A dev_id may contain letters, digits, underscore, dot
 and dash (hostnames like sw01.example.com are fine) but may not consist only of
 dots, since . or .. would resolve to the repository itself or its parent.
 
-SMTP. AUTH LOGIN sends the password base64-encoded, not encrypted  -  see the
-tls option under E-mail notifications. Header fields (From, To, Subject) have
-line breaks stripped before sending, so a device-table value cannot inject extra
-mail headers.
+SMTP. AUTH LOGIN sends the password base64-encoded, not encrypted -- see the tls
+option under E-mail notifications. Header fields (From, To, Subject) have line
+breaks stripped before sending, so a device-table value cannot inject extra mail
+headers.
 
 Non-ASCII hostnames. aruba-cx-ssh and planet-ssh handle a prompt containing
 spaces or non-ASCII characters. procurve, procurve-ssh, hirschmann, comware-ssh
 and nec-univerge-ix still build their prompt regexp with quotemeta() and would
 not match such a prompt; this is left unchanged pending tests against real
-devices  -  keep hostnames on those devices to ASCII.
+devices -- keep hostnames on those devices to ASCII.
 
 Status file
 ===========
 
 After every backup attempt fetchconfig writes a small status file next to the
 backups, at <repository>/<dev_id>.status. It is written for every device and
-every model, and does not depend on the email: line  -  it is a plain repository
+every model, and does not depend on the email: line -- it is a plain repository
 artifact, meant for external tools (for example a web front-end that reads
 backup_duration_sec to size a progress spinner). It is overwritten on every run
 and written atomically, so a reader never sees a half-written file.
@@ -3141,7 +3165,7 @@ Key                                    Value
 backup_start_date / backup_start_time  When the fetch started (local time).
                                        Derived as end minus backup_duration_sec.
 backup_end_date / backup_end_time      When the fetch finished (local time).
-backup_duration_sec                    Whole seconds the fetch took - the same
+backup_duration_sec                    Whole seconds the fetch took -- the same
                                        value logged for the run and shown in the
                                        summary e-mail.
 backup_state                           success, failed, or skipped.
@@ -3155,7 +3179,7 @@ backup_changed                         initial for a device's first-ever backup
 inventory / inventory_*                Present only when SNMP device inventory
                                        is enabled for the device:
                                        inventory=disabled|successful|failed,
-                                       plus - on a successful or failed read -
+                                       plus -- on a successful or failed read --
                                        the headline keys inventory_source,
                                        inventory_vendor, inventory_model,
                                        inventory_serial, inventory_os_version,

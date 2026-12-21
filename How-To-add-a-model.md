@@ -396,7 +396,7 @@ The logger itself (`$self->{log}`) has `prefix([$new])`, `info`, `debug`, `error
 
 **`config_equal_ignoring_lines($prev_dir, $prev_file, $curr_dir, $curr_file, $ignore_re)`** -- method. Compares after removing every line matching `$ignore_re` from both files. Returns false if either file cannot be read (keeps the newer version).
 
-**`config_ignore_re`** / **`config_canon`** -- methods, overridable (default: none). Expose your model's volatile-line regex (and any canonicalisation pairs) here, then wire `config_equal` to them. Prefer this over an inline regex: the SAME normalized view is reused by the per-version line-delta counter (`lines_added`/`lines_removed`), so a volatile line is excluded from *both* change detection and the counts. An inline regex that bypasses `config_ignore_re` would leave the deltas counting raw lines for that model.
+**`config_ignore_re`** / **`config_canon`** -- methods, overridable (default: none). Expose your model's volatile-line regex (and any canonicalization pairs) here, then wire `config_equal` to them. Prefer this over an inline regex: the SAME normalized view is reused by the per-version line-delta counter (`lines_added`/`lines_removed`), so a volatile line is excluded from *both* change detection and the counts. An inline regex that bypasses `config_ignore_re` would leave the deltas counting raw lines for that model.
 
 ```perl
 sub config_ignore_re { qr/^!Time: / }    # NX-OS example
@@ -406,7 +406,7 @@ sub config_equal {
 }
 ```
 
-**`parse_backup_filename($dev_id, $file)`** -- function. `($timestamp, $tz, $suffix)` from a backup file name; recognises `+0200`, `CEST`/`CET`, `-CEST`, multi-word Windows zones, and none.
+**`parse_backup_filename($dev_id, $file)`** -- function. `($timestamp, $tz, $suffix)` from a backup file name; recognizes `+0200`, `CEST`/`CET`, `-CEST`, multi-word Windows zones, and none.
 
 **`sort_backups_desc($dev_id, $files_ref, $unparsed_ref)`** -- function. Sorts file names newest first by parsed timestamp; unparsable names go to `@$unparsed_ref`.
 
@@ -430,7 +430,7 @@ A backup tool reads. It must not enter configuration mode, change a setting, or 
 
 Never log a password or community string; log the device-table line only through `mask_secrets`. Any file that records a session (`dump_log`, HTTP trace, SSH debug) gets `secure_debug_file` (0600) at creation. Never retry a password over a second, weaker channel after an authentication failure (see `MediantSBC.pm`'s `transport=auto` rule: fall back to telnet only when no SSH service answered).
 
-Credential options you read with `dev_option` (`pass`, `enable`, `user`, the `snmp_*` secrets) come back **fully resolved**: any `pw:` `$alias` is already expanded and any leading `\$`/`\\` escape or `"…"` quoting already applied. Use the returned value as-is with `print_secret` — never interpret `$` or `\` yourself.
+Credential options you read with `dev_option` (`pass`, `enable`, `user`, the `snmp_*` secrets) come back **fully resolved**: any `pw:` `$alias` is already expanded and any leading `\$`/`\\` escape or `"…"` quoting already applied. Use the returned value as-is with `print_secret` -- never interpret `$` or `\` yourself.
 
 ### 9.4 Volatile lines and `changes_only`
 

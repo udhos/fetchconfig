@@ -1,41 +1,103 @@
-<svg class="railroad-diagram" height="122" viewBox="0 0 543.0 122" width="543.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg class="railroad-diagram" height="122" viewBox="0 0 543 122" width="543" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g transform="translate(.5 .5)">
-<g>
-<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><path d="M40 31h10" /><g class="terminal ">
-<path d="M50 31h0.0" /><path d="M121.0 31h0.0" /><rect height="22" rx="10" ry="10" width="71" x="50" y="20"></rect><text x="85.5" y="35">vendor</text></g><path d="M121.0 31h10" /><g>
-<path d="M131.0 31h0.0" /><path d="M344.0 31h0.0" /><path d="M131.0 31h20" /><g class="non-terminal ">
-<path d="M151.0 31h4.25" /><path d="M319.75 31h4.25" /><rect height="22" width="164.5" x="155.25" y="20"></rect><text x="237.5" y="35">enterprise number</text></g><path d="M324.0 31h20" /><path d="M131.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M151.0 61h29.75" /><path d="M294.25 61h29.75" /><rect height="22" width="113.5" x="180.75" y="50"></rect><text x="237.5" y="65">sysObjectID</text></g><path d="M324.0 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M131.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="non-terminal ">
-<path d="M151.0 91h0.0" /><path d="M324.0 91h0.0" /><rect height="22" width="173" x="151" y="80"></rect><text x="237.5" y="95">sysObjectID prefix</text></g><path d="M324.0 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><path d="M344.0 31h10" /><g class="non-terminal ">
-<path d="M354.0 31h0.0" /><path d="M493.0 31h0.0" /><rect height="22" width="139" x="354" y="20"></rect><text x="423.5" y="35">canonical name</text></g><path d="M493.0 31h10" /><path d="M 503.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g><style>/* <![CDATA[ */
-	svg.railroad-diagram {
-		background-color:hsl(30,20%,95%);
-	}
-	svg.railroad-diagram path {
-		stroke-width:3;
-		stroke:black;
-		fill:rgba(0,0,0,0);
-	}
-	svg.railroad-diagram text {
-		font:bold 14px monospace;
-		text-anchor:middle;
-	}
-	svg.railroad-diagram text.label{
-		text-anchor:start;
-	}
-	svg.railroad-diagram text.comment{
-		font:italic 12px monospace;
-	}
-	svg.railroad-diagram rect{
-		stroke-width:3;
-		stroke:black;
-		fill:hsl(120,100%,90%);
-	}
-	svg.railroad-diagram rect.group-box {
-		stroke: gray;
-		stroke-dasharray: 10 5;
-		fill: none;
-	}
+<g class="start">
+<path d="M20 21v20m10 -20v20m-10 -10h20" />
+</g>
+<path d="M40 31h10" />
+<g class="terminal">
+<path d="M50 31h0" />
+<path d="M121 31h0" />
+<rect height="22" rx="10" ry="10" width="71" x="50" y="20" />
+<text x="85.5" y="35">vendor</text>
+</g>
+<path d="M121 31h10" />
+<g class="choice">
+<path d="M131 31h0" />
+<path d="M344 31h0" />
+<path d="M131 31h20" />
+<g class="non-terminal">
+<path d="M151 31h4.25" />
+<path d="M319.75 31h4.25" />
+<rect height="22" width="164.5" x="155.25" y="20" />
+<text x="237.5" y="35">enterprise number</text>
+</g>
+<path d="M324 31h20" />
+<path d="M131 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M151 61h29.75" />
+<path d="M294.25 61h29.75" />
+<rect height="22" width="113.5" x="180.75" y="50" />
+<text x="237.5" y="65">sysObjectID</text>
+</g>
+<path d="M324 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" />
+<path d="M131 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" />
+<g class="non-terminal">
+<path d="M151 91h0" />
+<path d="M324 91h0" />
+<rect height="22" width="173" x="151" y="80" />
+<text x="237.5" y="95">sysObjectID prefix</text>
+</g>
+<path d="M324 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" />
+</g>
+<path d="M344 31h10" />
+<g class="non-terminal">
+<path d="M354 31h0" />
+<path d="M493 31h0" />
+<rect height="22" width="139" x="354" y="20" />
+<text x="423.5" y="35">canonical name</text>
+</g>
+<path d="M493 31h10" />
+<path class="end" d="M 503 31 h 20 m -10 -10 v 20 m 10 -20 v 20" />
+</g>
+<style>/* <![CDATA[ */
+svg.railroad-diagram {
+	background-color: hsl(30,20%,95%);
+}
+svg.railroad-diagram path {
+	stroke-width: 3;
+	stroke: black;
+	fill: rgba(0,0,0,0);
+}
+svg.railroad-diagram text {
+	font: bold 14px monospace;
+	text-anchor: middle;
+	white-space: pre;
+}
+svg.railroad-diagram text.diagram-text {
+	font-size: 12px;
+}
+svg.railroad-diagram text.diagram-arrow {
+	font-size: 16px;
+}
+svg.railroad-diagram text.label {
+	text-anchor: start;
+}
+svg.railroad-diagram text.comment {
+	font: italic 12px monospace;
+}
+svg.railroad-diagram g.non-terminal text {
+	/*font-style: italic;*/
+}
+svg.railroad-diagram rect {
+	stroke-width: 3;
+	stroke: black;
+	fill: hsl(120,100%,90%);
+}
+svg.railroad-diagram rect.group-box {
+	stroke: gray;
+	stroke-dasharray: 10 5;
+	fill: none;
+}
+svg.railroad-diagram path.diagram-text {
+	stroke-width: 3;
+	stroke: black;
+	fill: white;
+	cursor: help;
+}
+svg.railroad-diagram g.diagram-text:hover path.diagram-text {
+	fill: #eee;
+}
 
 /* ]]> */
-</style></svg>
+</style>
+</svg>

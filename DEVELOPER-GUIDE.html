@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fetchconfig &mdash; Developer Guide</title>
+<title>fetchconfig -- Developer Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -101,8 +101,11 @@
   .layout{
     display:flex;
     align-items:flex-start;
-    max-width:1600px;
-    margin:0 auto;
+    /* Full-width: the sidebar sits flush against the left window edge; the
+       content column keeps its own max-width and centres in the space that
+       remains to the sidebar's right. */
+    max-width:none;
+    margin:0;
   }
 
   .sidebar{
@@ -186,7 +189,7 @@
   }
 
   .content{
-    max-width:1200px;
+    max-width:1600px;
     margin:0 auto;
     padding:0 48px;
   }
@@ -211,7 +214,7 @@
   /* ---------- Hero ---------- */
   .hero{
     padding:64px 48px 48px;
-    max-width:1200px;
+    max-width:1600px;
     margin:0 auto;
     border-bottom:1px solid var(--border);
   }
@@ -470,7 +473,7 @@
 
   /* ---------- Footer ---------- */
   .page-footer{
-    max-width:1200px;margin:0 auto;padding:40px 48px 60px;
+    max-width:1600px;margin:0 auto;padding:40px 48px 60px;
     color:var(--text-faint);font-size:0.82rem;
   }
   .page-footer a{color:var(--text-muted);}
@@ -562,7 +565,7 @@
   <div class="main-col">
 
     <div class="hero">
-      <h1 class="hero-title">fetchconfig &#8212; Developer Guide</h1>
+      <h1 class="hero-title">fetchconfig -- Developer Guide</h1>
       <p class="lede">This guide documents how fetchconfig works internally, the data structures it uses, the device-table format, the security mechanisms in place, and how to extend it. It is written for an engineer who needs to add functionality.</p>
       
       
@@ -571,7 +574,7 @@
     <div class="content">
 
 <p>It complements, and does not replace, the following existing documents, which remain authoritative for their topics and are referenced from here:</p>
-<ul><li><code>README</code> -- the user manual (installation, every option, email, the directory allowlist, command-line reference).</li><li><code>How-To-add-a-model</code> -- the step-by-step recipe for a new device model.</li><li><code>README.generic-model</code> -- the template-driven <code>generic</code> model &amp; template engine: grammar and parser internals, execution semantics, writing and generating templates, and <code>tools/record-session.pl</code> for capturing a device session when writing a new model.</li><li><code>README.fc-snmp-inventory</code> -- the read-only <code>tools/fc-snmp-inventory.pl</code> SNMP inventory probe: it drives <code>SNMPInventory::collect</code> so its output matches what the inventory feature stores, and shows which <code>snmp-profiles.conf</code> directive matched -- the tool for onboarding a device or vendor the inventory does not yet recognise.</li><li><code>DEPENDENCIES</code> -- the Perl module dependency matrix.</li></ul>
+<ul><li><code>README</code> -- the user manual (installation, every option, email, the directory allowlist, command-line reference).</li><li><code>How-To-add-a-model</code> -- the step-by-step recipe for a new device model.</li><li><code>README.generic-model</code> -- the template-driven <code>generic</code> model &amp; template engine: grammar and parser internals, execution semantics, writing and generating templates, and <code>tools/record-session.pl</code> for capturing a device session when writing a new model.</li><li><code>README.fc-snmp-inventory</code> -- the read-only <code>tools/fc-snmp-inventory.pl</code> SNMP inventory probe: it drives <code>SNMPInventory::collect</code> so its output matches what the inventory feature stores, and shows which <code>snmp-profiles.conf</code> directive matched -- the tool for onboarding a device or vendor the inventory does not yet recognize.</li><li><code>DEPENDENCIES</code> -- the Perl module dependency matrix.</li></ul>
 <p>Where this guide found those documents lacking a detail an extender needs, that detail is added here and noted as such.</p>
 <p>Target version: 9.78. Perl floor: 5.26.</p>
 <hr>
@@ -591,7 +594,7 @@
 <h3 id="the-two-phases">The two phases</h3>
 <p>fetchconfig runs in two clearly separated phases. Keeping them separate is a deliberate design rule -- understand it before adding per-device behaviour.</p>
 <p><strong>Phase 1 -- parse and register (no fetching).</strong> <code>fetchconfig.pl</code> loads every <code>-devices=</code> file and every <code>-line=</code> argument and calls <code>Detector::parse()</code> on each line. <code>parse()</code>:</p>
-<ol><li value="1">recognises the line type (<code>email:</code>, <code>directory:</code>, <code>default:</code>, or a device line -- see <a href="#the-device-table-format">The device table format</a>),</li><li value="2">for a device line, resolves the model, merges <code>default:</code> options with the device&#x27;s own options into a fresh <code>$dev_opt_tab</code>, validates (<code>dev_id</code> pattern, numeric <code>keep</code>), and records the device in <code>%dev_info_table</code> + <code>@dev_order</code>.</li></ol>
+<ol><li value="1">recognizes the line type (<code>email:</code>, <code>directory:</code>, <code>default:</code>, or a device line -- see <a href="#the-device-table-format">The device table format</a>),</li><li value="2">for a device line, resolves the model, merges <code>default:</code> options with the device&#x27;s own options into a fresh <code>$dev_opt_tab</code>, validates (<code>dev_id</code> pattern, numeric <code>keep</code>), and records the device in <code>%dev_info_table</code> + <code>@dev_order</code>.</li></ol>
 <p>No device is contacted in phase 1. The lookup modes (<code>-g</code>, <code>-l</code>, ...) use exactly this registration and then operate on the stored backups without ever entering phase 2.</p>
 <p><strong>Phase 2 -- fetch.</strong> After phase 1, <code>fetchconfig.pl</code> either dispatches to a maintenance/lookup mode and exits, or calls <code>run_fetch_phase()</code>, which iterates <code>@dev_order</code> and calls <code>Detector::fetch_device($dev_id)</code> for each -- sequentially, or in forked workers under <code>-P</code> (<a href="#parallel-fetch--p-n">Parallel fetch (-P N)</a>).</p>
 <h3 id="the-per-device-pipeline-fetch_device">The per-device pipeline (<code>fetch_device</code>)</h3>
@@ -710,7 +713,7 @@
 <section id="the-device-table-format">
 <div class="section-kicker">04</div>
 <h2>The device table format</h2>
-<p>The device table is a line-oriented text file (one or more, via <code>-devices=</code>; individual lines can also be injected with <code>-line=</code>). Blank lines and <code>#</code> comment lines are ignored. There are four line types, recognised by prefix.</p>
+<p>The device table is a line-oriented text file (one or more, via <code>-devices=</code>; individual lines can also be injected with <code>-line=</code>). Blank lines and <code>#</code> comment lines are ignored. There are four line types, recognized by prefix.</p>
 <h3 id="device-line">Device line</h3>
 <pre><code>&lt;model&gt;  &lt;dev_id&gt;  &lt;host&gt;  &lt;opt1=val1,opt2=val2,...&gt;</code></pre>
 <ul><li><code>&lt;model&gt;</code> -- a registered model label (e.g. <code>cisco-ios</code>, <code>generic</code>).</li><li><code>&lt;dev_id&gt;</code> -- the unique device id. Must match <code>^[\w.-]+$</code> and must not be only dots. It is the directory name under the repository and the key in every status/lock/result structure. <strong>A device id is never user-free-form: it is validated at load time.</strong></li><li><code>&lt;host&gt;</code> -- hostname or IP used to connect.</li><li>the option list -- comma-separated <code>key=value</code> pairs. A value may be double-quoted to contain a comma or spaces (e.g. <code>pass=&quot;a,b c&quot;</code>). A value of the form <code>$TAG</code> is a directory-allowlist tag, expanded for directory-valued options.</li></ul>
@@ -729,9 +732,9 @@
 <h3 id="pw-line-credential-aliases"><code>pw:</code> line (credential aliases)</h3>
 <pre><code>pw:  user  $Alias  &lt;username&gt;
 pw:  pass  $Alias  &lt;secret&gt;</code></pre>
-<p>A <code>pw:</code> line registers a named credential alias, the same way a <code>directory:</code> line registers a <code>$TAG</code>. <code>parse_pw_line</code> validates the <code>kind</code> (<code>user</code> or <code>pass</code>), the alias name (<code>^\$[A-Za-z_][A-Za-z0-9_]*$</code> &#8212; <code>$</code> then a letter or <code>_</code>, never a leading digit), rejects duplicates and any clash with a <code>directory:</code> <code>$TAG</code>, and dequotes the value through <code>Abstract::dequote_value</code>; <code>pass</code> values are masked in logs.</p>
-<p>A credential-slot value is interpreted by the <strong>first character of its raw token</strong> (<code>Abstract::_expand_pw_alias</code>, reached via <code>_resolve_alias</code>): a leading <code>&quot;</code> is a quoted, fully-verbatim literal (dequoted, <strong>never</strong> an alias); a leading <code>$</code> matching the name grammar is an <strong>alias reference</strong> (resolved, <strong>kind-checked</strong> &#8212; <code>user</code>/<code>snmp_user</code> take <code>user</code> aliases; <code>pass</code>/<code>enable</code>/<code>snmp_community</code>/ <code>snmp_write_community</code>/<code>snmp_authpass</code>/<code>snmp_privpass</code> take <code>pass</code> aliases; an undefined or wrong-kind alias logs an error and yields <code>undef</code>); anything else is a verbatim literal with a <strong>first-character-only</strong> de-escape (<code>_deescape_first</code>: leading <code>\$</code>&#8594;<code>$</code>, leading <code>\\</code>&#8594;<code>\</code>, interior untouched). So the two ways to write a <code>$</code>-leading literal are <code>\$value</code> or <code>&quot;$value&quot;</code>. To keep the quoted-ness available to the resolver, <code>parse_options</code> stores credential slots&#x27; <strong>raw token</strong> (quotes intact) &#8212; it skips <code>dequote_value</code> for the <code>%PW_SLOT_KIND</code> options and the resolver does the dequote.</p>
-<p>Malformed <code>pw:</code> lines accumulate in <code>@pw_errors</code> (accessors <code>pw_errors</code> / <code>pw_present</code> / <code>pw_alias</code> / <code>pw_rows</code>); like <code>directory:</code> errors they abort the run (<code>exit 2</code>) before any fetch. <code>--list-credentials</code> lists the defined aliases (values masked) and lints them &#8212; malformed lines plus a cross-table check that every credential reference resolves to a defined alias of the right kind &#8212; exiting <code>2</code> on any problem, so <code>fetchconfig-web</code>&#x27;s <code>validate_table_with_fetchconfig</code> can gate saves on it.</p>
+<p>A <code>pw:</code> line registers a named credential alias, the same way a <code>directory:</code> line registers a <code>$TAG</code>. <code>parse_pw_line</code> validates the <code>kind</code> (<code>user</code> or <code>pass</code>), the alias name (<code>^\$[A-Za-z_][A-Za-z0-9_]*$</code> -- <code>$</code> then a letter or <code>_</code>, never a leading digit), rejects duplicates and any clash with a <code>directory:</code> <code>$TAG</code>, and dequotes the value through <code>Abstract::dequote_value</code>; <code>pass</code> values are masked in logs.</p>
+<p>A credential-slot value is interpreted by the <strong>first character of its raw token</strong> (<code>Abstract::_expand_pw_alias</code>, reached via <code>_resolve_alias</code>): a leading <code>&quot;</code> is a quoted, fully-verbatim literal (dequoted, <strong>never</strong> an alias); a leading <code>$</code> matching the name grammar is an <strong>alias reference</strong> (resolved, <strong>kind-checked</strong> --  <code>user</code>/<code>snmp_user</code> take <code>user</code> aliases; <code>pass</code>/<code>enable</code>/<code>snmp_community</code>/ <code>snmp_write_community</code>/<code>snmp_authpass</code>/<code>snmp_privpass</code> take <code>pass</code> aliases; an undefined or wrong-kind alias logs an error and yields <code>undef</code>); anything else is a verbatim literal with a <strong>first-character-only</strong> de-escape (<code>_deescape_first</code>: leading <code>\$</code>&#8594;<code>$</code>, leading <code>\\</code>&#8594;<code>\</code>, interior untouched). So the two ways to write a <code>$</code>-leading literal are <code>\$value</code> or <code>&quot;$value&quot;</code>. To keep the quoted-ness available to the resolver, <code>parse_options</code> stores credential slots&#x27; <strong>raw token</strong> (quotes intact) -- it skips <code>dequote_value</code> for the <code>%PW_SLOT_KIND</code> options and the resolver does the dequote.</p>
+<p>Malformed <code>pw:</code> lines accumulate in <code>@pw_errors</code> (accessors <code>pw_errors</code> / <code>pw_present</code> / <code>pw_alias</code> / <code>pw_rows</code>); like <code>directory:</code> errors they abort the run (<code>exit 2</code>) before any fetch. <code>--list-credentials</code> lists the defined aliases (values masked) and lints them -- malformed lines plus a cross-table check that every credential reference resolves to a defined alias of the right kind -- exiting <code>2</code> on any problem, so <code>fetchconfig-web</code>&#x27;s <code>validate_table_with_fetchconfig</code> can gate saves on it.</p>
 <h3 id="options-available-for-all-models">Options available for all models</h3>
 <p><code>debug</code>, <code>to</code>, <code>on_fetch_run</code>, <code>on_fetch_cat</code>, <code>timezone</code>, <code>filename_append_suffix</code>, <code>comment</code>, <code>site</code>, and the locking options (<code>lock</code>, <code>lock_dir</code>, <code>lock_retry</code>, <code>lock_retry_time</code>) are available for every model. The <strong>SNMP inventory</strong> options (<code>snmp_community</code>/<code>snmp_write_community</code>/<code>snmp_user</code>, <code>snmp_version</code>, <code>snmp_port</code>, <code>snmp_timeout</code>, <code>snmp_retries</code>, <code>snmp_max_repetitions</code>, the v3 <code>snmp_level</code>/<code>snmp_authproto</code>/<code>snmp_authpass</code>/<code>snmp_privproto</code>/<code>snmp_privpass</code>, and <code>snmp_inventory</code>/<code>snmp_inventory_level</code>/<code>snmp_inventory_history</code>/<code>snmp_fatal</code>/<code>snmp_inventory_interval</code>) are also model-independent -- the collector reads them through <code>dev_option</code> on any model (see <a href="#module-map">SNMPInventory.pm</a> and the per-device pipeline). <strong>Exception:</strong> <code>snmp_profile_file</code> is read through <code>default_option</code>, so it is <strong><code>default:</code>-only</strong> -- the only device-table option restricted to <code>default:</code> lines (a device-line value is ignored, with a warning), because the parsed vendor/model file is cached process-wide. <code>procurve-snmp</code> additionally consumes <code>snmp_community</code>/<code>snmp_write_community</code>/<code>snmp_timeout</code>/<code>snmp_version</code> as its own transport credentials via the shared <code>open_snmp_session</code>. Model-specific options (<code>user</code>, <code>pass</code>, <code>enable</code>, <code>timeout</code>, <code>repository</code>, <code>keep</code>, <code>fetch_timeout</code>, <code>changes_only</code>, ...) vary by model -- see the per-model options tables and the model sections in <code>README</code> (the DEVICE OPTIONS section). Note <code>procurve-snmp</code> no longer reads the shared <code>timeout</code> (9.80): its timeout is <code>snmp_timeout</code>.</p>
 <hr>
@@ -949,7 +952,7 @@ pw:  pass  $Alias  &lt;secret&gt;</code></pre>
   })();
 </script>
 <script type="module">
-  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.16.1/dist/mermaid.esm.min.mjs";
   mermaid.initialize({ startOnLoad: true, theme: "neutral", themeVariables: { fontFamily: "'IBM Plex Sans', ui-sans-serif, sans-serif", fontSize: "14px" } });
 </script>
 </body>

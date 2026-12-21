@@ -102,7 +102,7 @@ my ($want_help, $want_version);
 
 GetOptions(
     'community|c=s' => \$opt{community},
-    'version|v=s'   => \$opt{version},      # SNMP version: 1 | 2c | 3
+    'snmp-version|v=s' => \$opt{version},   # SNMP version: 1 | 2c | 3  (-v)
     'port|p=i'      => \$opt{port},
     'timeout|t=i'   => \$opt{timeout},
     'retries|r=i'   => \$opt{retries},
@@ -118,7 +118,7 @@ GetOptions(
     'brief|b'       => \$opt{brief},        # with -i: only components carrying a model/serial
     'profile|P=s'   => \$opt{profile},      # path to snmp-profiles.conf (default: shipped)
     'help|h|?'      => \$want_help,
-    'script-version|V' => \$want_version,
+    'version|script-version|V' => \$want_version,
 ) or usage(2);
 
 if ($want_version) { print "fc-snmp-inventory.pl $VERSION (engine fetchconfig "
@@ -133,7 +133,7 @@ my %VERMAP = ('1' => 'snmpv1', 'v1' => 'snmpv1',
               '2' => 'snmpv2c', '2c' => 'snmpv2c', 'v2c' => 'snmpv2c',
               '3' => 'snmpv3', 'v3' => 'snmpv3');
 my $ver = $VERMAP{ lc $opt{version} };
-usage(2, "invalid --version '$opt{version}' (use 1, 2c or 3)") unless $ver;
+usage(2, "invalid -v/--snmp-version '$opt{version}' (use 1, 2c or 3)") unless $ver;
 if ($ver eq 'snmpv3') {
     usage(2, "SNMPv3 requires --user") unless defined $opt{user} && length $opt{user};
     my $lvl = lc $opt{level};
@@ -442,7 +442,7 @@ It only issues SNMP reads; it never writes to the device or the dashboard DB.
 
 Options:
   -c, --community STR    SNMPv1/v2c community         (default: public)
-  -v, --version VER      SNMP version: 1 | 2c | 3     (default: 2c)
+  -v, --snmp-version VER SNMP version: 1 | 2c | 3     (default: 2c)
   -p, --port N           UDP port                     (default: 161)
   -t, --timeout SEC      per-request timeout          (default: 5)
   -r, --retries N        retries                      (default: 1)
@@ -459,7 +459,8 @@ SNMPv3 (with -v 3):
   -x, --privproto P      des | aes                    (default: aes)
   -X, --privpass STR     privacy passphrase
 
-  -V, --script-version   print this script's version (and the engine version)
+  -V, --version          print this script's version (and the engine version)
+                         (--script-version is kept as an alias)
   -h, -?, --help         this help
 
 Examples:

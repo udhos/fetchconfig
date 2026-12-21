@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fetchconfig &mdash; Changes</title>
+<title>fetchconfig -- Changes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -101,8 +101,11 @@
   .layout{
     display:flex;
     align-items:flex-start;
-    max-width:1600px;
-    margin:0 auto;
+    /* Full-width: the sidebar sits flush against the left window edge; the
+       content column keeps its own max-width and centres in the space that
+       remains to the sidebar's right. */
+    max-width:none;
+    margin:0;
   }
 
   .sidebar{
@@ -186,7 +189,7 @@
   }
 
   .content{
-    max-width:1200px;
+    max-width:1600px;
     margin:0 auto;
     padding:0 48px;
   }
@@ -211,7 +214,7 @@
   /* ---------- Hero ---------- */
   .hero{
     padding:64px 48px 48px;
-    max-width:1200px;
+    max-width:1600px;
     margin:0 auto;
     border-bottom:1px solid var(--border);
   }
@@ -470,7 +473,7 @@
 
   /* ---------- Footer ---------- */
   .page-footer{
-    max-width:1200px;margin:0 auto;padding:40px 48px 60px;
+    max-width:1600px;margin:0 auto;padding:40px 48px 60px;
     color:var(--text-faint);font-size:0.82rem;
   }
   .page-footer a{color:var(--text-muted);}
@@ -600,7 +603,7 @@
   <div class="main-col">
 
     <div class="hero">
-      <h1 class="hero-title">fetchconfig &#8212; Changes</h1>
+      <h1 class="hero-title">fetchconfig -- Changes</h1>
       
       
       
@@ -618,6 +621,8 @@
 <p>+ procurve-snmp: its SNMP options moved to the snmp_* namespace (community -&gt; snmp_community, timeout -&gt; snmp_timeout); update affected device_table lines.</p>
 <p>+ DB history outbox drain is now concurrency- and crash-safe without a lock, so two fetchconfig runs may share a repository (e.g. overlapping cron jobs). Each spool file is claimed by an atomic rename to &lt;repo&gt;/.db-&lt;pid&gt;-&lt;ts&gt;.draining.&lt;pid&gt; before it is read, so exactly one drainer processes a file (no double-apply, and no duplicate device_inventory_component rows); a failed drain renames the file back and stops in order; a file orphaned by a crashed drainer is reclaimed on a later run (dead-PID detection, with the db_max_outbox_days drop as backstop). No config or schema change.</p>
 <p>+ DEVELOPER-GUIDE: the &quot;Call graph -- core &lt;-&gt; model &lt;-&gt; Abstract&quot; diagram is now a vertical layout that renders at full size (was shrunk to unreadable width).</p>
+<p>+ CLI: every tool now prints its version with both -V and --version. fetchconfig gained -V (alongside -v / --version). fc-snmp-inventory&#x27;s -V / --script-version is now also reachable as --version; its SNMP protocol version keeps -v and its long name becomes --snmp-version (was --version). record-session.pl and generate_template.pl already accepted -V / --version.</p>
+<p>+ Docs: every command-line tool now has a railroad (syntax) diagram of its options -- fetchconfig.pl (README), fc-snmp-inventory.pl, and the template tools record-session.pl / generate_template.pl (README.generic-model). The generic-model template grammar also gained an EBNF listing and a Mermaid railroad-ebnf diagram; the doc renderer&#x27;s Mermaid pin moved to 11.16.1. Punctuation across the docs was normalized to ASCII (no em-dashes) and spelling to one convention.</p>
 <p>+ -P parallel fetch: fixed the work distribution. Workers shared one pipe and read it buffered, so one worker&#x27;s stdio buffer could slurp a chunk (starving the rest) and a chunk boundary could split a device id between two workers (a device silently skipped or misprocessed) at fleet scale. Workers now pull one whole id at a time under an exclusive lock, read unbuffered (fetchconfig::Tools::dequeue).</p>
 <p>+ --rename-device-id no longer races an in-flight backup of the same device. A fetch releases the device-table lock after parsing, so a rename could move a device&#x27;s files/.status and queue its DB rename while a backup of it was still running. The rename now also takes that device&#x27;s own backup lock (when lock=on) and refuses (exit 2, retryable) if a backup holds it.</p>
 <p>+ dump_config: a backup is no longer failed when make_path reports a benign error for a shared date directory that a concurrent -P worker created at the same instant (older File::Path); the directory existing is treated as success.</p>
@@ -666,7 +671,7 @@
 <p>+ templates/: new generic-model templates derived from the existing CLI models (all except mediant-sbc; web/SNMP models excluded). Each carries a &quot;# Note:&quot; line marking it verified or draft; drafts need real-hardware confirmation.</p>
 <p>+ generate_template.pl and contrib/windows/generate_template.py scaffold the two timing directives as commented TODOs (they cannot be inferred from a capture).</p>
 <p>+ Change-report / e-mail diff masking now covers the &quot;password encrypted &lt;hash&gt;&quot; form (e.g. Zyxel): the hash is masked, the username and keywords kept.</p>
-<p>+ Hirschmann: the re-salted &quot;users passwd ... :v1:&lt;hash&gt;:&quot; field no longer forces a save every run - the salt is canonicalised before the changes_only compare (keeping the password-derived prefix), so only a real password change is saved. New generic-model template directive &quot;canon /PATTERN/REPLACEMENT/&quot; does the same.</p>
+<p>+ Hirschmann: the re-salted &quot;users passwd ... :v1:&lt;hash&gt;:&quot; field no longer forces a save every run - the salt is canonicalized before the changes_only compare (keeping the password-derived prefix), so only a real password change is saved. New generic-model template directive &quot;canon /PATTERN/REPLACEMENT/&quot; does the same.</p>
 <p>+ Generic model: the &quot;trying (generic template)&quot; debug line now also names the template (&quot;, model &lt;name&gt;&quot;), so the log says which template a backup used.</p>
 <p>+ Docs: each shipped template now has a state-machine diagram beside it (templates/&lt;name&gt;.md/.html, Mermaid with an ASCII twin and a states table), generated from the .tmpl by tools/gen-template-docs.pl (run by &quot;make doc&quot;), indexed under &quot;Model state machines&quot; in README.template_engine.</p>
 <p>+ templates/integrity.sha1: a SHA-1 manifest of the shipped templates, generated by tools/integrity.pl during &quot;make doc&quot; (core Digest::SHA, so it works on AIX), so a viewer can tell a stock template from an edited or user-added one. Informational only; it does not affect template use.</p>
@@ -701,9 +706,9 @@
 <p>+ The helper tools now report the release version and accept -V/--version: generate_template.pl and md2html.py gained the option (record-session.pl already had it), and every script under tools/ is pinned to the fetchconfig version (9.71), so &quot;&lt;tool&gt; --version&quot; always matches the package.</p>
 <p>+ The &quot;there is no latest config&quot; notice (logged when a freshly added device has no previous backup yet) is now logged at info level, not error, and appears inside the device&#x27;s own log block (after the -----[dev]----- header) rather than before it. It is the normal first-run state, not a failure.</p>
 <p>+ record-session.pl: fixed several capture bugs found while porting the tool. Secret masking now runs once at end of session on COMPLETE lines, so a secret, a -m token, or a typed password split across two network reads is masked as a whole instead of leaking (a community that spanned a read boundary was being saved as &quot;xxxlic&quot;); the .hex still keeps the original per-read framing. Password masking now stops at the Enter even when the next command arrives in the same read (it used to mask the command too). The .txt render no longer leaks a charset select (&quot;ESC ( B&quot; shown as &quot;(B&quot;), an escape split across two reads, or telnet negotiation bytes. Over telnet the tool now answers option negotiation (accepts ECHO/SGA, offers TTYPE/NAWS); the raw IAC bytes stay in the .hex so generate_template still detects telnet captures.</p>
-<p>+ Documentation build (&quot;make doc&quot;): each *.md now regenerates BOTH its .html and its plain-text companion, so the shipped text files no longer drift out of sync with the Markdown. The title now comes from a single source: each .md&#x27;s &quot;# fetchconfig -- &lt;Subtitle&gt;&quot; H1 becomes the .html &lt;title&gt; &quot;fetchconfig &mdash; &lt;Subtitle&gt;&quot; and the text&#x27;s first line &quot;fetchconfig -- &lt;Subtitle&gt;&quot;. The four docs whose H1 used a different wording were normalised to this format. DEVELOPER-GUIDE now ships a plain-text version too, and md2html.py&#x27;s text renderer drops HTML comment blocks (the &lt;!--MERMAID--&gt; diagram sources) so only the readable ASCII diagrams remain in the text. CHANGES and DEPENDENCIES are now kept as .md too (CHANGES.md, DEPENDENCIES.md), with their text and .html forms generated the same way. Every shipped .md source is pure 7-bit ASCII.</p>
+<p>+ Documentation build (&quot;make doc&quot;): each *.md now regenerates BOTH its .html and its plain-text companion, so the shipped text files no longer drift out of sync with the Markdown. The title now comes from a single source: each .md&#x27;s &quot;# fetchconfig -- &lt;Subtitle&gt;&quot; H1 becomes the .html &lt;title&gt; &quot;fetchconfig -- &lt;Subtitle&gt;&quot; and the text&#x27;s first line &quot;fetchconfig -- &lt;Subtitle&gt;&quot;. The four docs whose H1 used a different wording were normalised to this format. DEVELOPER-GUIDE now ships a plain-text version too, and md2html.py&#x27;s text renderer drops HTML comment blocks (the &lt;!--MERMAID--&gt; diagram sources) so only the readable ASCII diagrams remain in the text. CHANGES and DEPENDENCIES are now kept as .md too (CHANGES.md, DEPENDENCIES.md), with their text and .html forms generated the same way. Every shipped .md source is pure 7-bit ASCII.</p>
 <p>+ Styled HTML documentation (new tools/render-doc.py): the .html docs now render as a sidebar/hero manual - scroll-spy navigation, numbered section kickers, callouts, styled tables, dark code blocks, IBM Plex from a CDN with a system-font fallback. README.md -&gt; README.html, X.md -&gt; X.html; the plain-text (ASCII) companions and the verbatim LICENSE still come from md2html.py. Mermaid diagrams (the &lt;!--MERMAID--&gt; blocks) render from the CDN with an embedded-SVG fallback - pre-rendered into tools/mermaid-cache/ by tools/gen-mermaid-svg.py - so the pages also work offline / on AIX; the plain-text docs keep the ASCII diagram. The HTML is 7-bit-ASCII entity-encoded (VI-safe).</p>
-<p>+ The top-level README is now the single documentation source, converted to Markdown (README.md): ALL-CAPS section headers became &quot;##&quot; sections (the in-body &quot;IMPORTANT CHANGE ...&quot; / &quot;INSTALLATION (Windows)&quot; notes became &quot;###&quot; sub-sections), and the DEVICE OPTIONS reference is now a consistent &quot;Option | Description&quot; table per module group. Its H1 is &quot;# fetchconfig -- README / Documentation&quot;, so the generated page &lt;title&gt; is &quot;fetchconfig &mdash; README / Documentation&quot; (fetchconfig-web reads the &lt;title&gt; to build its Help-menu entries). The hero carries the testers/compatibility notice as a red info box plus a pointer to the fetchconfig-web companion project. The old hand-maintained fetchconfig-documentation.html was retired in favour of README.html (generated from README.md), which added the pager_cmd option the old page was missing. (A styled fetchconfig-documentation manual was later reintroduced as a generated .md and is the current reference.)</p>
+<p>+ The top-level README is now the single documentation source, converted to Markdown (README.md): ALL-CAPS section headers became &quot;##&quot; sections (the in-body &quot;IMPORTANT CHANGE ...&quot; / &quot;INSTALLATION (Windows)&quot; notes became &quot;###&quot; sub-sections), and the DEVICE OPTIONS reference is now a consistent &quot;Option | Description&quot; table per module group. Its H1 is &quot;# fetchconfig -- README / Documentation&quot;, so the generated page &lt;title&gt; is &quot;fetchconfig -- README / Documentation&quot; (fetchconfig-web reads the &lt;title&gt; to build its Help-menu entries). The hero carries the testers/compatibility notice as a red info box plus a pointer to the fetchconfig-web companion project. The old hand-maintained fetchconfig-documentation.html was retired in favour of README.html (generated from README.md), which added the pager_cmd option the old page was missing. (A styled fetchconfig-documentation manual was later reintroduced as a generated .md and is the current reference.)</p>
 <p>+ contrib/windows/: Python ports of the two developer tools - record_session.py and generate_template.py - with the same command line and the same .hex/.txt formats as the Perl versions. build.cmd packages them into standalone record_session.exe and generate_template.exe with PyInstaller, so Windows users need no Perl, PuTTY or OpenSSH; the .py files also run on POSIX (paramiko for ssh). The notes are kept in contrib/windows/README.windows.md, from which &quot;make doc&quot; derives the README.windows text and .html like every other document.</p>
 <p>+ Licensing is now sourced from a single file, LICENSE.md: an H1 title wrapping the verbatim GNU GPL version 2 in a fenced block. &quot;make doc&quot; derives LICENSE (plain text) and LICENSE.html from it, and copies LICENSE to COPYING. The license text is preserved byte-for-byte: md2html.py now renders a document that is just a title plus one fenced block as a verbatim pass-through (no heading, no indentation, no transliteration), so LICENSE and COPYING are identical to the canonical FSF GPLv2 text; the .html keeps the text verbatim inside a &lt;pre&gt;. The license is pure 7-bit ASCII (the five form-feed page breaks are the FSF original&#x27;s).</p>
 <p>+ New LICENSE-ADDITIONS.md (with derived LICENSE-ADDITIONS text and .html): a supplemental warranty and liability disclaimer for recipients in Germany and the EU. It does not alter or restrict the GPL (it adds no term within the meaning of GPL section 6); it clarifies how the GPLv2 warranty and liability disclaimers (sections 11 and 12) apply under mandatory German/EU law - excluding liability to the maximum extent permitted, keeping the mandatory carve-outs (intent, gross negligence, injury to life/body/health, Produkthaftungsgesetz, fraudulent concealment, Kardinalpflichten) and the section 521 BGB limitation for gratuitous provision - with severability and German governing law (CISG excluded).</p>
@@ -759,7 +764,7 @@
 <p>+ Change reports. After a run fetchconfig can write an HTML change report (a summary table plus a coloured diff per changed device) to an allowlisted &quot;report&quot; directory, and embed up to email_max_diff device diffs in the summary e-mail (email_max_diff defaults to 0 - no diffs unless set) with a link to the full report. New &quot;directory: report&quot; and &quot;directory: report none&quot; allowlist entries (the allowlist, when present, now covers four types). New email: options report_dir, write_report, email_max_diff, web_report_url, report_logo (embedded, 250x50), report_days (prune, exact-name unlink) and mask_secrets. Secret masking is best effort (common forms, after diffing, both sides) - reports remain sensitive. Each report diff is an &quot;armored&quot; &lt;div data-device=...&gt; for fetchconfig-web. No new libraries (MIME::Base64 is core). report_dir should be group-owned by the web server group with the setgid bit (g+s) so reports inherit the group for fetchconfig-web; fetchconfig does not change ownership itself.</p>
 <p>+ procurve.tmpl: dropped the trailing space in the /Username:/ and /Password:/ expects - on a VT100/telnet device the space can arrive in a separate read, causing an intermittent login timeout. Validated over telnet on R.11 (menu) and K.15 (direct-to-CLI) firmware.</p>
 <p>+ SECURITY FIX: the directory: allowlist was bypassed when repository=, template_dir= or on_fetch_run= was set only on a default: line - the check read the device line only. Enforcement now validates the effective value (default + device) via a new dev_option_raw accessor.</p>
-<p>+ Template grammar: every state is now declared with the &quot;state&quot; keyword, including the per-transport entry states (e.g. &quot;state state_login_ssh&quot;), so a state header is always recognisable. An explicit &quot;-&gt; stay&quot; transition is accepted (a plain expect with no arrow still defaults to stay). The two shipped templates and generate_template.pl were updated accordingly.</p>
+<p>+ Template grammar: every state is now declared with the &quot;state&quot; keyword, including the per-transport entry states (e.g. &quot;state state_login_ssh&quot;), so a state header is always recognizable. An explicit &quot;-&gt; stay&quot; transition is accepted (a plain expect with no arrow still defaults to stay). The two shipped templates and generate_template.pl were updated accordingly.</p>
 <p>  INCOMPATIBLE grammar change - a template written for 9.64 or earlier will   no longer parse. To migrate, add the &quot;state&quot; keyword before each bare   entry-state header:       state_login_ssh        -&gt;  state state_login_ssh       state_password_ssh     -&gt;  state state_password_ssh       state_login_telnet     -&gt;  state state_login_telnet       state_password_telnet  -&gt;  state state_password_telnet   (goto targets and other states are unchanged.) Verify with   &quot;fetchconfig.pl --check-template PATH&quot;.</p>
 <p>+ generate_template.pl no longer emits the removed first_config_line_starts_with directive (it emits capture_from), and uses the new state syntax.</p>
 <p>+ Directory allowlist state is reset at each device-table load (safe for a future long-lived process).</p>

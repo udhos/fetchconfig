@@ -1570,7 +1570,7 @@ intro_body = render_body(_intro_body_lines).strip() if any(l.strip() for l in _i
 if _uses_mermaid[0]:
     mermaid_script = (
         u'<script type="module">\n'
-        u'  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.16.1/dist/mermaid.esm.min.mjs";\n'
+        u'  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";\n'
         u'  mermaid.initialize({ startOnLoad: true, theme: "neutral",'
         u' themeVariables: { fontFamily: "\'IBM Plex Sans\', ui-sans-serif, sans-serif", fontSize: "14px" } });\n'
         u'</script>'

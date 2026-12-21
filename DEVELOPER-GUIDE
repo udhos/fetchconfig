@@ -1356,7 +1356,8 @@ The Perl module dependency matrix                                    DEPENDENCIE
     NOTE: Diagrams
     The two diagrams in this guide are ASCII in the Markdown (readable on
     GitHub and offline) and rendered Mermaid in the generated HTML. The HTML
-    loads Mermaid from a pinned CDN (mermaid@11.6.0), so an internet
-    connection is needed to draw the diagrams when viewing the HTML; the
-    surrounding text needs no network.
+    loads Mermaid from a pinned CDN (mermaid@12.4.1, matching fetchconfig-web);
+    a committed fallback SVG renders the diagram offline, and Mermaid upgrades
+    it
+    live when the CDN is reachable. The surrounding text needs no network.
 

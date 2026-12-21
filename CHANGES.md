@@ -74,9 +74,9 @@
   options -- fetchconfig.pl (README), fc-snmp-inventory.pl, and the template
   tools record-session.pl / generate_template.pl (README.generic-model). The
   generic-model template grammar also gained an EBNF listing and a Mermaid
-  railroad-ebnf diagram; the doc renderer's Mermaid pin moved to 11.16.1.
-  Punctuation across the docs was normalized to ASCII (no em-dashes) and spelling
-  to one convention.
+  railroad-ebnf diagram; the doc renderer's Mermaid pin moved to 12.4.1 (matching
+  fetchconfig-web). Punctuation across the docs was normalized to ASCII (no
+  em-dashes) and spelling to one convention.
 + -P parallel fetch: fixed the work distribution. Workers shared one pipe and read
   it buffered, so one worker's stdio buffer could slurp a chunk (starving the rest)
   and a chunk boundary could split a device id between two workers (a device

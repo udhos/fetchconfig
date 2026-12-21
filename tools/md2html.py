@@ -345,7 +345,7 @@ footer { color: var(--muted); font-size: .85em; border-top: 1px solid var(--line
 
 MERMAID_HEAD = (
     '<script type="module">\n'
-    'import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.16.1/dist/mermaid.esm.min.mjs";\n'
+    'import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";\n'
     'mermaid.initialize({ startOnLoad: true, securityLevel: "strict" });\n'
     '</script>\n')
 

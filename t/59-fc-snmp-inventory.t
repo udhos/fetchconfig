@@ -21,7 +21,7 @@ eval { require Net::SNMP; 1 }
 my $probe = "$Bin/../tools/fc-snmp-inventory.pl";
 plan skip_all => "probe not found at $probe" unless -f $probe;
 
-plan tests => 7;
+plan tests => 9;
 
 # run the probe with the same perl; capture combined output and exit code.
 sub run_probe {
@@ -43,6 +43,13 @@ sub run_probe {
     is($rc, 0, '-V exits 0');
     like($out, qr/fc-snmp-inventory\.pl\s+\d+\.\d+/, '-V prints the probe version');
     like($out, qr/engine fetchconfig\s+\d+\.\d+/, '-V prints the engine version too');
+}
+
+# --- --version is an alias for -V (NOT the SNMP version, which is -v) --------
+{
+    my ($out, $rc) = run_probe('--version');
+    is($rc, 0, '--version exits 0 (prints version, does not expect a value)');
+    like($out, qr/fc-snmp-inventory\.pl\s+\d+\.\d+/, '--version prints the probe version');
 }
 
 # --- -h prints usage --------------------------------------------------------

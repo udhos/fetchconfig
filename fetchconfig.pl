@@ -58,12 +58,12 @@ my $me = basename($0);
 
 my $log = fetchconfig::Logger->new({ prefix => $me });
 
-# -v/--version (print the version only) and -h/-?/--help are handled before
-# the startup banner and before Getopt::Long, so -v/--version emits ONLY the
+# -v/-V/--version (print the version only) and -h/-?/--help are handled before
+# the startup banner and before Getopt::Long, so -v/-V/--version emits ONLY the
 # program version to STDOUT (nothing on STDERR) for scripts to parse, and
 # -h/-?/--help prints only the help.
 for my $a (@ARGV) {
-    if ($a eq '-v' || $a eq '--version') {
+    if ($a eq '-v' || $a eq '-V' || $a eq '--version') {
         print fetchconfig::Constants::version, "\n";
         exit 0;
     }
@@ -564,7 +564,7 @@ sub template_syntax_of {
 
 sub usage_text {
     my $t = '';
-    $t .= "usage: $me [-v] [-devices=file] [-line=string] [-P N]\n";
+    $t .= "usage: $me [-v|-V] [-devices=file] [-line=string] [-P N]\n";
     $t .= "       $me [-devices=file] [-line=string] -g dev_id [-n N] [-f file]\n";
     $t .= "       $me [-devices=file] [-line=string] -g dev_id -n N -m M [-f file]\n";
     $t .= "       $me [-devices=file] [-line=string] -l dev_id [-f file]\n";

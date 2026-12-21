@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fetchconfig &mdash; Supplemental Disclaimer</title>
+<title>fetchconfig -- Supplemental Disclaimer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -101,8 +101,11 @@
   .layout{
     display:flex;
     align-items:flex-start;
-    max-width:1600px;
-    margin:0 auto;
+    /* Full-width: the sidebar sits flush against the left window edge; the
+       content column keeps its own max-width and centres in the space that
+       remains to the sidebar's right. */
+    max-width:none;
+    margin:0;
   }
 
   .sidebar{
@@ -186,7 +189,7 @@
   }
 
   .content{
-    max-width:1200px;
+    max-width:1600px;
     margin:0 auto;
     padding:0 48px;
   }
@@ -211,7 +214,7 @@
   /* ---------- Hero ---------- */
   .hero{
     padding:64px 48px 48px;
-    max-width:1200px;
+    max-width:1600px;
     margin:0 auto;
     border-bottom:1px solid var(--border);
   }
@@ -470,7 +473,7 @@
 
   /* ---------- Footer ---------- */
   .page-footer{
-    max-width:1200px;margin:0 auto;padding:40px 48px 60px;
+    max-width:1600px;margin:0 auto;padding:40px 48px 60px;
     color:var(--text-faint);font-size:0.82rem;
   }
   .page-footer a{color:var(--text-muted);}
@@ -556,7 +559,7 @@
   <div class="main-col">
 
     <div class="hero">
-      <h1 class="hero-title">fetchconfig &#8212; Supplemental Disclaimer</h1>
+      <h1 class="hero-title">fetchconfig -- Supplemental Disclaimer</h1>
       <p class="lede">fetchconfig is distributed under the GNU General Public License, Version 2 (the &quot;GPL&quot;; see the accompanying LICENSE file). The GPL already disclaims all warranty (GPL section 11) and limits liability &quot;to the extent permitted by applicable law&quot; (GPL section 12).</p>
       
       

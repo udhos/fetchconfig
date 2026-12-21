@@ -18,7 +18,7 @@ remain authoritative for their topics and are referenced from here:
   inventory probe: it drives `SNMPInventory::collect` so its output matches what
   the inventory feature stores, and shows which `snmp-profiles.conf` directive
   matched -- the tool for onboarding a device or vendor the inventory does not
-  yet recognise.
+  yet recognize.
 - `DEPENDENCIES` -- the Perl module dependency matrix.
 
 Where this guide found those documents lacking a detail an extender needs,
@@ -85,7 +85,7 @@ deliberate design rule -- understand it before adding per-device behaviour.
 `fetchconfig.pl` loads every `-devices=` file and every `-line=` argument and
 calls `Detector::parse()` on each line. `parse()`:
 
-1. recognises the line type (`email:`, `directory:`, `default:`, or a device
+1. recognizes the line type (`email:`, `directory:`, `default:`, or a device
    line -- see [The device table format](#the-device-table-format)),
 2. for a device line, resolves the model, merges `default:` options with the
    device's own options into a fresh `$dev_opt_tab`, validates (`dev_id`
@@ -129,7 +129,7 @@ For each device, `fetch_device()` performs, in order:
    show-config command, and returns the written backup path (or undef on
    failure). On `debug=on`, the session is captured to `<dev_id>.debug`.
 8. **SNMP inventory** (only when enabled for the device -- a community/user, and
-   `snmp_inventory` not off; see [SNMPInventory.pm](#the-module-map)). First the
+   `snmp_inventory` not off; see [SNMPInventory.pm](#module-map)). First the
    `snmp_inventory_interval` gate: if set and the last successful inventory (read
    from this device's `.status` via `_status_inventory`, keyed on `inventory_at`)
    is younger than the interval, the SNMP read is skipped and the prior result is
@@ -491,7 +491,7 @@ option "exists" as soon as something reads it.
 
 The device table is a line-oriented text file (one or more, via `-devices=`;
 individual lines can also be injected with `-line=`). Blank lines and `#`
-comment lines are ignored. There are four line types, recognised by prefix.
+comment lines are ignored. There are four line types, recognized by prefix.
 
 ### Device line
 
@@ -567,7 +567,7 @@ pw:  pass  $Alias  <secret>
 
 A `pw:` line registers a named credential alias, the same way a `directory:` line
 registers a `$TAG`. `parse_pw_line` validates the `kind` (`user` or `pass`), the
-alias name (`^\$[A-Za-z_][A-Za-z0-9_]*$` — `$` then a letter or `_`, never a
+alias name (`^\$[A-Za-z_][A-Za-z0-9_]*$` -- `$` then a letter or `_`, never a
 leading digit), rejects duplicates and any clash with a `directory:` `$TAG`, and
 dequotes the value through `Abstract::dequote_value`; `pass` values are masked in
 logs.
@@ -575,7 +575,7 @@ logs.
 A credential-slot value is interpreted by the **first character of its raw token**
 (`Abstract::_expand_pw_alias`, reached via `_resolve_alias`): a leading `"` is a
 quoted, fully-verbatim literal (dequoted, **never** an alias); a leading `$`
-matching the name grammar is an **alias reference** (resolved, **kind-checked** —
+matching the name grammar is an **alias reference** (resolved, **kind-checked** -- 
 `user`/`snmp_user` take `user` aliases; `pass`/`enable`/`snmp_community`/
 `snmp_write_community`/`snmp_authpass`/`snmp_privpass` take `pass` aliases; an
 undefined or wrong-kind alias logs an error and yields `undef`); anything else is a
@@ -583,14 +583,14 @@ verbatim literal with a **first-character-only** de-escape (`_deescape_first`:
 leading `\$`→`$`, leading `\\`→`\`, interior untouched). So the two ways to write a
 `$`-leading literal are `\$value` or `"$value"`. To keep the quoted-ness available
 to the resolver, `parse_options` stores credential slots' **raw token** (quotes
-intact) — it skips `dequote_value` for the `%PW_SLOT_KIND` options and the resolver
+intact) -- it skips `dequote_value` for the `%PW_SLOT_KIND` options and the resolver
 does the dequote.
 
 Malformed `pw:` lines accumulate in `@pw_errors` (accessors `pw_errors` /
 `pw_present` / `pw_alias` / `pw_rows`); like `directory:` errors they abort the run
 (`exit 2`) before any fetch. `--list-credentials` lists the defined aliases (values
-masked) and lints them — malformed lines plus a cross-table check that every
-credential reference resolves to a defined alias of the right kind — exiting `2` on
+masked) and lints them -- malformed lines plus a cross-table check that every
+credential reference resolves to a defined alias of the right kind -- exiting `2` on
 any problem, so `fetchconfig-web`'s `validate_table_with_fetchconfig` can gate saves
 on it.
 
@@ -604,7 +604,7 @@ The **SNMP inventory** options (`snmp_community`/`snmp_write_community`/`snmp_us
 the v3 `snmp_level`/`snmp_authproto`/`snmp_authpass`/`snmp_privproto`/`snmp_privpass`,
 and `snmp_inventory`/`snmp_inventory_level`/`snmp_inventory_history`/`snmp_fatal`/`snmp_inventory_interval`) are
 also model-independent -- the collector reads them through `dev_option` on any model
-(see [SNMPInventory.pm](#the-module-map) and the per-device pipeline). **Exception:**
+(see [SNMPInventory.pm](#module-map) and the per-device pipeline). **Exception:**
 `snmp_profile_file` is read through `default_option`, so it is **`default:`-only** --
 the only device-table option restricted to `default:` lines (a device-line value is
 ignored, with a warning), because the parsed vendor/model file is cached process-wide. `procurve-snmp` additionally consumes
@@ -1277,6 +1277,6 @@ pruning uses real elapsed time, independent of this display convention.)
 > [!note] Diagrams
 > The two diagrams in this guide are ASCII in the Markdown (readable on
 > GitHub and offline) and rendered Mermaid in the generated HTML. The HTML
-> loads Mermaid from a pinned CDN (`mermaid@11.6.0`), so an internet
-> connection is needed to draw the diagrams when viewing the HTML; the
-> surrounding text needs no network.
+> loads Mermaid from a pinned CDN (`mermaid@12.4.1`, matching fetchconfig-web);
+> a committed fallback SVG renders the diagram offline, and Mermaid upgrades it
+> live when the CDN is reachable. The surrounding text needs no network.

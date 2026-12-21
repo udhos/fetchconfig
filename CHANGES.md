@@ -65,6 +65,18 @@
   config or schema change.
 + DEVELOPER-GUIDE: the "Call graph -- core <-> model <-> Abstract" diagram is now
   a vertical layout that renders at full size (was shrunk to unreadable width).
++ CLI: every tool now prints its version with both -V and --version. fetchconfig
+  gained -V (alongside -v / --version). fc-snmp-inventory's -V / --script-version
+  is now also reachable as --version; its SNMP protocol version keeps -v and its
+  long name becomes --snmp-version (was --version). record-session.pl and
+  generate_template.pl already accepted -V / --version.
++ Docs: every command-line tool now has a railroad (syntax) diagram of its
+  options -- fetchconfig.pl (README), fc-snmp-inventory.pl, and the template
+  tools record-session.pl / generate_template.pl (README.generic-model). The
+  generic-model template grammar also gained an EBNF listing and a Mermaid
+  railroad-ebnf diagram; the doc renderer's Mermaid pin moved to 12.4.1 (matching
+  fetchconfig-web). Punctuation across the docs was normalized to ASCII (no
+  em-dashes) and spelling to one convention.
 + -P parallel fetch: fixed the work distribution. Workers shared one pipe and read
   it buffered, so one worker's stdio buffer could slurp a chunk (starving the rest)
   and a chunk boundary could split a device id between two workers (a device
@@ -233,7 +245,7 @@ those marked "# Note: Verified on real hardware." have already been checked.
 + Change-report / e-mail diff masking now covers the "password encrypted <hash>"
   form (e.g. Zyxel): the hash is masked, the username and keywords kept.
 + Hirschmann: the re-salted "users passwd ... :v1:<hash>:" field no longer forces
-  a save every run - the salt is canonicalised before the changes_only compare
+  a save every run - the salt is canonicalized before the changes_only compare
   (keeping the password-derived prefix), so only a real password change is saved.
   New generic-model template directive "canon /PATTERN/REPLACEMENT/" does the same.
 + Generic model: the "trying (generic template)" debug line now also names the
@@ -378,7 +390,7 @@ those marked "# Note: Verified on real hardware." have already been checked.
   .html and its plain-text companion, so the shipped text files no longer
   drift out of sync with the Markdown. The title now comes from a single
   source: each .md's "# fetchconfig -- <Subtitle>" H1 becomes the .html
-  <title> "fetchconfig &mdash; <Subtitle>" and the text's first line
+  <title> "fetchconfig -- <Subtitle>" and the text's first line
   "fetchconfig -- <Subtitle>". The four docs whose H1 used a different
   wording were normalised to this format. DEVELOPER-GUIDE now ships a
   plain-text version too, and md2html.py's text renderer drops HTML comment
@@ -403,7 +415,7 @@ those marked "# Note: Verified on real hardware." have already been checked.
   sub-sections), and the DEVICE OPTIONS reference is now a consistent
   "Option | Description" table per module group. Its H1 is
   "# fetchconfig -- README / Documentation", so the generated page <title> is
-  "fetchconfig &mdash; README / Documentation" (fetchconfig-web reads the
+  "fetchconfig -- README / Documentation" (fetchconfig-web reads the
   <title> to build its Help-menu entries). The hero carries the
   testers/compatibility notice as a
   red info box plus a pointer to the fetchconfig-web companion project. The old
@@ -691,7 +703,7 @@ those marked "# Note: Verified on real hardware." have already been checked.
 
 + Template grammar: every state is now declared with the "state" keyword,
   including the per-transport entry states (e.g. "state state_login_ssh"),
-  so a state header is always recognisable. An explicit "-> stay" transition
+  so a state header is always recognizable. An explicit "-> stay" transition
   is accepted (a plain expect with no arrow still defaults to stay). The two
   shipped templates and generate_template.pl were updated accordingly.
 

@@ -236,8 +236,11 @@ STYLE = r"""<style>
   .layout{
     display:flex;
     align-items:flex-start;
-    max-width:1600px;
-    margin:0 auto;
+    /* Full-width: the sidebar sits flush against the left window edge; the
+       content column keeps its own max-width and centres in the space that
+       remains to the sidebar's right. */
+    max-width:none;
+    margin:0;
   }
 
   .sidebar{
@@ -321,7 +324,7 @@ STYLE = r"""<style>
   }
 
   .content{
-    max-width:1200px;
+    max-width:1600px;
     margin:0 auto;
     padding:0 48px;
   }
@@ -346,7 +349,7 @@ STYLE = r"""<style>
   /* ---------- Hero ---------- */
   .hero{
     padding:64px 48px 48px;
-    max-width:1200px;
+    max-width:1600px;
     margin:0 auto;
     border-bottom:1px solid var(--border);
   }
@@ -605,7 +608,7 @@ STYLE = r"""<style>
 
   /* ---------- Footer ---------- */
   .page-footer{
-    max-width:1200px;margin:0 auto;padding:40px 48px 60px;
+    max-width:1600px;margin:0 auto;padding:40px 48px 60px;
     color:var(--text-faint);font-size:0.82rem;
   }
   .page-footer a{color:var(--text-muted);}
@@ -689,7 +692,7 @@ if _looks_like_license(README_IN):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fetchconfig &mdash; {title}</title>
+<title>fetchconfig -- {title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -706,7 +709,7 @@ if _looks_like_license(README_IN):
 </head>
 <body>
 <div class="license-wrap">
-  <h1 class="hero-title">fetchconfig &mdash; {title}</h1>
+  <h1 class="hero-title">fetchconfig -- {title}</h1>
   <pre class="license-text">{body}</pre>
 </div>
 </body>
@@ -1489,15 +1492,15 @@ _intro_body_lines = intro[_kk:]
 # generic doc: its hero title comes from the H1 itself and the app-specific
 # warnings/stats are omitted.
 is_app_doc = _h1.lower().startswith('fetchconfig')
-# The hero shows the FULL document title at one size ("fetchconfig -- <subtitle>",
-# with the dash normalised to an em dash) - not the brand big with the subtitle as
-# a small eyebrow above it. There is no separate eyebrow line.
-hero_title_plain = re.sub(r'\s*(?:--|\u2014)\s*', u' \u2014 ', _h1.strip(), count=1)
+# The hero shows the FULL document title at one size ("fetchconfig -- <subtitle>")
+# - not the brand big with the subtitle as a small eyebrow above it. There is no
+# separate eyebrow line. The separator is kept ASCII ("--"), matching the docs.
+hero_title_plain = re.sub(r'\s*(?:--|\u2014)\s*', u' -- ', _h1.strip(), count=1)
 eyebrow = ''
 # Browser <title>: "<brand> -- <subtitle>".
 _sm = re.match(r'^(.*?)\s*(?:--|\u2014)\s*(.+)$', _h1)
 if _sm:
-    page_title = html.escape(_sm.group(1).strip()) + ' &mdash; ' + html.escape(_sm.group(2).strip())
+    page_title = html.escape(_sm.group(1).strip()) + ' -- ' + html.escape(_sm.group(2).strip())
 else:
     page_title = html.escape(_h1.strip() or 'Documentation')
 hero_title = html.escape(hero_title_plain)
@@ -1567,7 +1570,7 @@ intro_body = render_body(_intro_body_lines).strip() if any(l.strip() for l in _i
 if _uses_mermaid[0]:
     mermaid_script = (
         u'<script type="module">\n'
-        u'  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";\n'
+        u'  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";\n'
         u'  mermaid.initialize({ startOnLoad: true, theme: "neutral",'
         u' themeVariables: { fontFamily: "\'IBM Plex Sans\', ui-sans-serif, sans-serif", fontSize: "14px" } });\n'
         u'</script>'
